@@ -1,0 +1,104 @@
+.cookie-notice[hidden], #cookie-settings[hidden] {
+  display: none;
+}
+
+.cookie-notice {
+  position: fixed;
+  z-index: 20;
+  inset-inline-start: clamp(14px, 3vw, 44px);
+  inset-block-end: calc(clamp(14px, 3vw, 32px) + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+  box-sizing: border-box;
+  width: min(540px, calc(100% - 28px));
+  padding: 18px 20px;
+  overflow: auto;
+  max-height: 65vh;
+  max-height: 65dvh;
+  border: 1px solid #4d779a;
+  border-radius: 20px;
+  background: #10243a;
+  color: #fff;
+  box-shadow: 0 14px 42px #10243a45;
+}
+
+.cookie-notice h2 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+.cookie-notice p, .cookie-notice a {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cookie-notice p {
+  margin: 0 0 5px;
+  color: #d7e9f8;
+}
+
+.cookie-notice a {
+  color: #91d8ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-notice button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #ff923b;
+  color: #10243a;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-notice button:hover {
+  background: #ffaf6d;
+}
+
+.cookie-notice :focus-visible {
+  outline: 2px solid #91d8ff;
+  outline-offset: 3px;
+}
+
+#cookie-settings {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .cookie-notice {
+    width: calc(100% - 28px);
+    max-width: 540px;
+  }
+
+  body:has(#back-to-top:not([hidden])) .cookie-notice {
+    inset-block-end: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .cookie-notice {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+}
