@@ -32,11 +32,18 @@ export function initializePageNavigation() {
   const previous = document.getElementById('cases-previous');
   const next = document.getElementById('cases-next');
   const picker = document.getElementById('case-picker');
+  const arrows = document.getElementById('case-arrows');
+  const viewToggle = document.getElementById('cases-view-toggle');
+  const viewCollapse = document.getElementById('cases-view-collapse');
+  const scrollHelp = document.getElementById('cases-scroll-help');
+  const scrollbar = document.getElementById('cases-scrollbar');
   const counter = document.getElementById('case-counter');
   const announcement = document.getElementById('cases-announcement');
+  const expandLabel = viewToggle?.textContent;
   let visible = 1;
   let starts = [0];
   let activeStart = 0;
+  let expanded = false;
 
   const step = () => cards.length > 1 ? cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left : track.clientWidth;
   const position = () => track.scrollLeft / (step() || 1);
@@ -47,6 +54,7 @@ export function initializePageNavigation() {
   };
 
   function updateControls() {
+    if (expanded) return;
     activeStart = Math.max(0, Math.min(cards.length - visible, Math.round(position())));
     const end = Math.min(cards.length, activeStart + visible);
     previous.disabled = track.scrollLeft < 2;
@@ -55,26 +63,73 @@ export function initializePageNavigation() {
     const range = first === end ? `${first}` : `${first}–${end}`;
     counter.textContent = `${range} из ${cards.length}`;
     const message = first === end ? `Кейс ${first} из ${cards.length}.` : `Кейсы ${range} из ${cards.length}.`;
+    if (scrollbar) {
+      scrollbar.value = activeStart;
+      scrollbar.setAttribute('aria-valuetext', message);
+    }
     if (announcement.textContent !== message) announcement.textContent = message;
   }
 
   function refreshLayout() {
+    if (expanded) return;
     visible = Math.min(cards.length, parseInt(getComputedStyle(track).getPropertyValue('--visible-cases'), 10) || 1);
     starts = getCasePageStarts(cards.length, visible);
     controls.hidden = starts.length <= 1;
+    if (scrollbar) {
+      scrollbar.max = Math.max(0, cards.length - visible);
+      // Overlay scrollbars do not reserve height and may disappear when idle.
+      scrollbar.hidden = starts.length <= 1 || track.offsetHeight - track.clientHeight > 1;
+    }
     goTo(Math.min(activeStart, Math.max(0, cards.length - visible)), false);
     updateControls();
   }
 
+  function setExpanded(showAll) {
+    expanded = showAll;
+    track.classList.toggle('cases-track--expanded', expanded);
+    track.tabIndex = expanded ? -1 : 0;
+    viewToggle.setAttribute('aria-expanded', String(expanded));
+    viewToggle.textContent = expanded ? 'Свернуть список кейсов' : expandLabel;
+    arrows.hidden = expanded;
+    scrollHelp.hidden = expanded;
+    viewCollapse.hidden = !expanded;
+
+    if (expanded) {
+      scrollbar.hidden = true;
+      track.removeAttribute('aria-roledescription');
+      track.removeAttribute('aria-describedby');
+      announcement.textContent = `Показаны все ${cards.length} кейсов.`;
+    } else {
+      track.setAttribute('aria-roledescription', 'карусель');
+      track.setAttribute('aria-describedby', scrollHelp.id);
+      refreshLayout();
+    }
+  }
+
+  if (viewToggle && viewCollapse && arrows && scrollHelp && scrollbar) {
+    viewToggle.addEventListener('click', () => setExpanded(!expanded));
+    viewCollapse.addEventListener('click', () => {
+      setExpanded(false);
+      viewToggle.focus();
+    });
+  }
+  scrollbar?.addEventListener('input', () => goTo(Number(scrollbar.value), false));
   previous.addEventListener('click', () => goTo(getAdjacentCaseStart(starts, position(), -1)));
   next.addEventListener('click', () => goTo(getAdjacentCaseStart(starts, position(), 1)));
   picker.addEventListener('change', () => {
     if (picker.value === '') return;
-    goTo(Math.min(Number(picker.value), Math.max(0, cards.length - visible)), false);
+    const index = Number(picker.value);
+    if (expanded) {
+      const card = cards[index];
+      card.tabIndex = -1;
+      card.focus();
+    } else {
+      goTo(Math.min(index, Math.max(0, cards.length - visible)), false);
+    }
     picker.value = '';
   });
   track.addEventListener('keydown', event => {
-    if (event.target !== track) return;
+    if (expanded || event.target !== track) return;
     const directions = { ArrowLeft: -1, ArrowRight: 1 };
     if (directions[event.key]) {
       event.preventDefault();

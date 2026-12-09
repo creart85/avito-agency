@@ -1,6 +1,6 @@
 import { profile, services, packages } from './data.js?v=20261117-vk';
 import { calculateEstimate, buildEstimateText, parseQuantity, formatMoney } from './calculator.js';
-import { initializePageNavigation } from './navigation.js?v=20261209';
+import { initializePageNavigation } from './navigation.js?v=20261209-3';
 import { initializeCaseGalleries } from './gallery.js?v=20261117-cases';
 
 const catalog = { services, packages };

@@ -33,15 +33,19 @@ export function renderCasesSection(studies = caseStudies) {
           <option value="">Найти кейс по нише</option>
 ${studies.map((study, index) => `          <option value="${index}">${escapeHtml(study.category)}</option>`).join('\n')}
         </select>
-        <div class="case-arrows">
+        <button class="case-view-toggle" type="button" id="cases-view-toggle" aria-controls="cases-track" aria-expanded="false">Показать все ${studies.length} кейсов</button>
+        <div class="case-arrows" id="case-arrows">
           <button type="button" id="cases-previous" aria-label="Предыдущие кейсы" aria-controls="cases-track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
           <span class="case-counter" id="case-counter" aria-hidden="true"></span>
           <button type="button" id="cases-next" aria-label="Следующие кейсы" aria-controls="cases-track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
         </div>
       </div>
-      <div class="cases-track" id="cases-track" role="group" aria-roledescription="карусель" aria-label="Результаты клиентских проектов" tabindex="0">
+      <p class="case-scroll-help" id="cases-scroll-help">Листайте кейсы влево и вправо. Полоса прокрутки под карточками.</p>
+      <div class="cases-track" id="cases-track" role="group" aria-roledescription="карусель" aria-label="Результаты клиентских проектов" aria-describedby="cases-scroll-help" tabindex="0">
 ${studies.map(renderCaseStudy).join('\n')}
       </div>
+      <input class="case-scrollbar" id="cases-scrollbar" type="range" min="0" max="0" value="0" aria-label="Прокрутить кейсы" aria-controls="cases-track" hidden>
+      <button class="case-view-toggle case-view-toggle--bottom" type="button" id="cases-view-collapse" aria-controls="cases-track" hidden>Свернуть список кейсов</button>
       <p class="sr-only" id="cases-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
       <p class="case-note">Это результаты отдельных проектов за указанные периоды. Продажи, договоры, доход и закрытие позиций приведены по данным клиентов. Показатели вашего бизнеса зависят от спроса, предложения, бюджета и обработки обращений.</p>
       <div class="cases-contact"><div><h3>Обсудим вашу задачу</h3><p>Расскажите, что нужно бизнесу: обращения, продажи, загрузка специалистов или сотрудники. Я предложу подход к продвижению и буду лично контролировать работу над проектом.</p></div><a class="button button-primary" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Обсудить мой проект <span aria-hidden="true">↗</span></a></div>

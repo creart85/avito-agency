@@ -1,0 +1,115 @@
+.cases-section--detailed {
+  --case-scroll-thumb: #53738e;
+  --case-scroll-rail: #d7e5f1;
+}
+
+.cases-section--detailed .case-picker {
+  flex: 1 1 210px;
+  max-width: 340px;
+}
+
+.cases-section--detailed .case-arrows { margin-inline-start: auto; }
+
+.case-view-toggle {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #aac9df;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.case-view-toggle:hover {
+  border-color: var(--blue);
+  background: var(--soft-blue);
+}
+
+.case-view-toggle--bottom { margin-block-start: 16px; }
+
+.case-scroll-help {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cases-section--detailed .cases-track {
+  scrollbar-width: auto;
+  scrollbar-color: var(--case-scroll-thumb) var(--case-scroll-rail);
+}
+
+.cases-section--detailed .cases-track::-webkit-scrollbar {
+  display: block;
+  height: 14px;
+}
+
+.cases-track::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background: var(--case-scroll-rail);
+}
+
+.cases-track::-webkit-scrollbar-thumb {
+  border: 2px solid var(--case-scroll-rail);
+  border-radius: 8px;
+  background: var(--case-scroll-thumb);
+}
+
+.cases-track:focus-visible,
+.cases-track .case:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.cases-section--detailed .cases-track--expanded {
+  display: grid;
+  grid-template-columns: repeat(var(--visible-cases), minmax(0, 1fr));
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.case-scrollbar {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.case-scrollbar::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 8px;
+  background: var(--case-scroll-rail);
+}
+
+.case-scrollbar::-moz-range-track {
+  height: 12px;
+  border-radius: 8px;
+  background: var(--case-scroll-rail);
+}
+
+.case-scrollbar::-webkit-slider-thumb {
+  width: 38px;
+  height: 12px;
+  border: 0;
+  border-radius: 8px;
+  appearance: none;
+  background: var(--case-scroll-thumb);
+}
+
+.case-scrollbar::-moz-range-thumb {
+  width: 38px;
+  height: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--case-scroll-thumb);
+}
+
+@media (max-width: 650px) {
+  .cases-section--detailed .case-picker { max-width: none; }
+  .cases-section--detailed .case-arrows { margin-inline-start: 0; }
+}
