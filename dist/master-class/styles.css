@@ -223,6 +223,27 @@ body { margin: 0; line-height: 1.55; }
 .speaker-copy h2 { margin-bottom: .85rem; }
 .speaker-copy p { max-width: 27rem; color: var(--muted); font-size: clamp(1.0625rem, 1.9vw, 1.3rem); }
 
+.speaker-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.speaker-contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 650;
+  text-underline-offset: .23em;
+  white-space: nowrap;
+}
+
+.speaker-contacts a:hover { color: #ffe454; }
+
 @media (max-width: 54rem) {
   .hero-stage { display: block; min-height: 0; }
   .hero-content { padding-block: 2.75rem 1.75rem; }
