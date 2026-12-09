@@ -30,11 +30,18 @@ if (notice && dismiss) {
     settings?.setAttribute('aria-expanded', String(open));
   }
 
-  dismiss.addEventListener('click', () => {
-    rememberAcknowledgement();
+  function closeNotice() {
     setOpen(false);
     if (reopenedFromFooter) settings.focus({ preventScroll: true });
     reopenedFromFooter = false;
+  }
+
+  dismiss.addEventListener('click', () => {
+    rememberAcknowledgement();
+    closeNotice();
+  });
+  notice.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeNotice();
   });
 
   if (settings) {

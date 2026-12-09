@@ -1,6 +1,6 @@
 import { profile, services, packages } from './data.js?v=20261117-vk';
 import { calculateEstimate, buildEstimateText, parseQuantity, formatMoney } from './calculator.js';
-import { initializePageNavigation } from './navigation.js';
+import { initializePageNavigation } from './navigation.js?v=20261209';
 import { initializeCaseGalleries } from './gallery.js?v=20261117-cases';
 
 const catalog = { services, packages };
@@ -69,6 +69,16 @@ function updateEstimate() {
   byId('estimate-selection').innerHTML = result.lines.length ? result.lines.map(line => `
     <div class="estimate-line"><div><strong>${escapeHtml(line.name)}</strong><small>${line.quantity} × ${formatMoney(line.price, line.from)}${line.period === 'ежемесячно' ? ' / мес.' : ''}</small></div><button type="button" class="remove-line" data-remove="${line.id}" aria-label="Убрать: ${escapeHtml(line.name)}">×</button></div>`).join('') : '<p class="estimate-empty">Выберите пакет или услуги — здесь появится ваш расчёт.</p>';
   for (const [id, value] of [['total-onetime', result.oneTime], ['total-monthly', result.monthly], ['total-first', result.firstMonth]]) byId(id).textContent = result.valid ? formatMoney(value, result.from) : '—';
+  byId('estimate-quick').hidden = result.valid && !result.hasSelection;
+  byId('total-quick').textContent = byId('total-first').textContent;
+  const otherModeHasSelection = state.mode === 'packages'
+    ? Object.values(state.quantities).some(value => parseQuantity(value).value > 0)
+    : Boolean(state.launchId || state.monthlyId);
+  const modeNote = byId('calculator-mode-note');
+  modeNote.hidden = !otherModeHasSelection;
+  modeNote.textContent = state.mode === 'packages'
+    ? 'Расчёт отдельных услуг сохранён в соседней вкладке.'
+    : 'Расчёт пакетов сохранён в соседней вкладке.';
   byId('estimate-announcement').textContent = !result.valid ? 'Расчёт недоступен. Проверьте количество услуг.' : !result.hasSelection ? 'Смета пуста. Выберите пакет или услуги.' : `Смета обновлена. Разово: ${formatMoney(result.oneTime, result.from)}. Ежемесячно: ${formatMoney(result.monthly, result.from)}. Первый месяц: ${formatMoney(result.firstMonth, result.from)}.`;
   byId('estimate-status').textContent = result.valid ? 'Расчёт предварительный. Итоговую стоимость согласуем после обсуждения задачи.' : 'Проверьте количество услуг: нужно целое число от 0. При слишком большом количестве уменьшите его.';
   byId('estimate-status').classList.toggle('is-error', !result.valid);
@@ -138,12 +148,15 @@ byId('estimate-selection').addEventListener('click', event => {
   const button = event.target.closest('[data-remove]');
   if (!button) return;
   const id = button.dataset.remove;
+  const index = [...byId('estimate-selection').querySelectorAll('[data-remove]')].indexOf(button);
   if (state.mode === 'packages') {
     const type = packages.find(item => item.id === id).type;
     state[type === 'launch' ? 'launchId' : 'monthlyId'] = '';
     document.querySelector(`input[name="${type}"][value=""]`).checked = true;
   } else { delete state.quantities[id]; byId(`quantity-${id}`).value = '0'; }
   updateEstimate();
+  const remaining = byId('estimate-selection').querySelectorAll('[data-remove]');
+  (remaining[Math.min(index, remaining.length - 1)] || byId('estimate-title')).focus({ preventScroll: true });
 });
 byId('reset-estimate').addEventListener('click', () => {
   if (state.mode === 'packages') {
@@ -154,6 +167,7 @@ byId('reset-estimate').addEventListener('click', () => {
     document.querySelectorAll('[data-quantity]').forEach(input => input.value = '0');
   }
   updateEstimate();
+  byId('estimate-title').focus({ preventScroll: true });
 });
 byId('service-search').addEventListener('input', searchServices);
 byId('clear-search').addEventListener('click', () => { byId('service-search').value = ''; searchServices(); byId('service-search').focus(); });
@@ -176,5 +190,6 @@ byId('copy-estimate').addEventListener('click', async () => {
   }
 });
 updateEstimate();
+byId('calculator-layout').hidden = false;
 initializePageNavigation();
 initializeCaseGalleries();

@@ -27,12 +27,21 @@ export function renderCaseStudy(study) {
 export function renderCasesSection(studies = caseStudies) {
   if (new Set(studies.map(study => study.id)).size !== studies.length) throw new Error('Duplicate case IDs');
   return `    <section class="cases-section cases-section--detailed" id="cases" aria-labelledby="cases-title"><div class="container">
-      <div class="section-heading"><div><p class="section-label">02 / РЕЗУЛЬТАТЫ КЛИЕНТОВ</p><h2 id="cases-title">Обращения, продажи<br>и закрытые позиции.</h2></div><p>${studies.length} проектов в товарах, услугах и найме. Показываю задачу клиента, свою работу и результат, а цифры дополняю снимками статистики.</p></div>
-      <p class="cases-help">Листайте кейсы стрелками или свайпом. Откройте «Подробнее о кейсе», чтобы прочитать историю проекта.</p>
+      <div class="section-heading"><h2 id="cases-title">Кейсы на Авито</h2><p>${studies.length} проектов в товарах, услугах и найме. По каждому можно посмотреть результат и статистику.</p></div>
+      <div class="case-controls" id="case-controls" hidden>
+        <select class="case-picker" id="case-picker" aria-label="Перейти к кейсу" aria-controls="cases-track">
+          <option value="">Найти кейс по нише</option>
+${studies.map((study, index) => `          <option value="${index}">${escapeHtml(study.category)}</option>`).join('\n')}
+        </select>
+        <div class="case-arrows">
+          <button type="button" id="cases-previous" aria-label="Предыдущие кейсы" aria-controls="cases-track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+          <span class="case-counter" id="case-counter" aria-hidden="true"></span>
+          <button type="button" id="cases-next" aria-label="Следующие кейсы" aria-controls="cases-track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
       <div class="cases-track" id="cases-track" role="group" aria-roledescription="карусель" aria-label="Результаты клиентских проектов" tabindex="0">
 ${studies.map(renderCaseStudy).join('\n')}
       </div>
-      <div class="case-controls" id="case-controls" hidden><span class="case-counter" id="case-counter" aria-hidden="true"></span><div class="case-dots" id="case-dots" role="group" aria-label="Страницы кейсов"></div><div class="case-arrows"><button type="button" id="cases-previous" aria-label="Предыдущие кейсы" aria-controls="cases-track">←</button><button type="button" id="cases-next" aria-label="Следующие кейсы" aria-controls="cases-track">→</button></div></div>
       <p class="sr-only" id="cases-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
       <p class="case-note">Это результаты отдельных проектов за указанные периоды. Продажи, договоры, доход и закрытие позиций приведены по данным клиентов. Показатели вашего бизнеса зависят от спроса, предложения, бюджета и обработки обращений.</p>
       <div class="cases-contact"><div><h3>Обсудим вашу задачу</h3><p>Расскажите, что нужно бизнесу: обращения, продажи, загрузка специалистов или сотрудники. Я предложу подход к продвижению и буду лично контролировать работу над проектом.</p></div><a class="button button-primary" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Обсудить мой проект <span aria-hidden="true">↗</span></a></div>

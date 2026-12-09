@@ -89,16 +89,16 @@
     max-width: 540px;
   }
 
-  body:has(#back-to-top:not([hidden])) .cookie-notice {
-    inset-block-end: calc(76px + env(safe-area-inset-bottom));
-  }
+  body:has(.cookie-notice:not([hidden])) #back-to-top { visibility: hidden; }
 }
 
 @media (max-width: 480px) {
   .cookie-notice {
-    grid-template-columns: 1fr;
-    justify-items: start;
-    gap: 10px;
-    padding: 14px 16px;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
   }
+  .cookie-notice h2 { font-size: 16px; }
+  .cookie-notice p { margin-bottom: 0; }
+  .cookie-notice button { padding-inline: 10px; }
 }
