@@ -1,0 +1,246 @@
+:root {
+  color-scheme: dark;
+  --page: #171719;
+  --surface: #222224;
+  --line: #444447;
+  --text: #faf9f7;
+  --muted: #d3d0cb;
+  --accent: #ffd600;
+  --gutter: clamp(1rem, 5vw, 4rem);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; line-height: 1.55; }
+
+:where(h1, h2, h3, p) { margin: 0; }
+
+::selection { color: #171719; background: var(--accent); }
+
+:where(a, button, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.shell {
+  width: min(73rem, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+.hero {
+  background: #151517;
+  border-bottom: 1px solid #363638;
+}
+
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, 46vw, 43rem);
+  max-width: 105rem;
+  margin-inline: auto;
+}
+
+.hero-portrait {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+}
+
+.hero-content { padding-block: 4rem; }
+
+.hero-copy { max-width: min(56%, 39rem); }
+
+.hero h1 {
+  font-size: clamp(2.85rem, 5.2vw, 4.65rem);
+  font-weight: 750;
+  letter-spacing: -.038em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.hero-subtitle {
+  margin-top: 1.375rem;
+  color: var(--accent);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 650;
+}
+
+.hero-instruction {
+  max-width: 27rem;
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.hero-action { margin-top: 1.75rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 3rem;
+  padding: .65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button[hidden] { display: none; }
+.button-primary { background: var(--accent); color: #171719; }
+.button-primary:hover { background: #ffe454; }
+.button-primary:active { background: #edc800; }
+
+.arrow-icon {
+  width: .56rem;
+  height: .56rem;
+  margin-top: -.25rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.copy-icon { position: relative; width: 1rem; height: 1rem; flex: none; }
+.copy-icon::before, .copy-icon::after {
+  position: absolute;
+  width: .66rem;
+  height: .71rem;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  content: "";
+}
+.copy-icon::before { top: 0; left: 0; border-right-color: transparent; border-bottom-color: transparent; }
+.copy-icon::after { right: 0; bottom: 0; }
+
+.prompts {
+  margin-block: clamp(2.75rem, 6vw, 5.5rem) 0;
+  scroll-margin-top: 1.25rem;
+}
+
+.prompts h2, .speaker h2 {
+  font-size: clamp(1.85rem, 3.5vw, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+
+.prompt-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .55rem;
+  margin-block: 1.25rem .75rem;
+}
+
+.prompt-tab {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: .65rem 1rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.prompt-tab:hover { color: var(--text); border-color: #8d8a81; }
+.prompt-tab[aria-selected="true"] { color: var(--accent); background: #2b281c; border-color: #b6a14b; }
+
+.prompt-panel {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: .875rem;
+  background: var(--surface);
+  scroll-margin-top: 7rem;
+}
+
+.prompt-panel + .prompt-panel:not([hidden]) { margin-top: .75rem; }
+.prompt-panel[hidden] + .prompt-panel:not([hidden]) { margin-top: 0; }
+
+.prompt-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.prompt-intro { flex: 1 1 23rem; min-width: 0; }
+.prompt-intro h3 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.15; letter-spacing: -.025em; }
+.prompt-intro p { margin-top: .5rem; color: var(--muted); }
+.prompt-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; }
+.chatgpt-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); text-underline-offset: .23em; }
+.chatgpt-link:hover { color: var(--accent); }
+
+.copy-status {
+  min-height: 1.45em;
+  margin-block: .6rem .35rem;
+  color: var(--accent);
+  font-size: .9375rem;
+}
+
+.prompt-text {
+  overflow: auto;
+  max-height: 25rem;
+  margin: 0;
+  padding: clamp(.85rem, 2.3vw, 1.65rem);
+  border-radius: .5rem;
+  background: #19191b;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+  scrollbar-color: #817d70 #19191b;
+}
+
+.prompt-text > span { display: block; max-width: 72ch; }
+
+.speaker {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  margin-block: clamp(3rem, 7vw, 6.25rem);
+}
+
+.speaker-portrait { display: block; width: 100%; height: auto; border-radius: .875rem; }
+.speaker-copy h2 { margin-bottom: .85rem; }
+.speaker-copy p { max-width: 27rem; color: var(--muted); font-size: clamp(1.0625rem, 1.9vw, 1.3rem); }
+
+@media (max-width: 54rem) {
+  .hero-stage { display: block; min-height: 0; }
+  .hero-content { padding-block: 2.75rem 1.75rem; }
+  .hero-copy { max-width: 35rem; }
+  .hero h1 { font-size: clamp(2.02rem, 8.3vw, 3.75rem); text-wrap: pretty; }
+  .hero-subtitle { margin-top: 1.125rem; }
+  .hero-action { margin-top: 1.25rem; }
+  .hero-portrait { position: static; aspect-ratio: 16 / 9; height: auto; max-height: 26rem; }
+}
+
+@media (max-width: 48rem) {
+  .prompt-tabs { grid-template-columns: minmax(0, 1fr); }
+  .prompt-tab { min-height: 3rem; padding-inline: .8rem; }
+  .prompt-panel { scroll-margin-top: 18.5rem; }
+}
+
+@media (max-width: 39rem) {
+  .hero-portrait { aspect-ratio: 4 / 3; }
+  .prompt-text { max-height: 19rem; }
+  .speaker { grid-template-columns: minmax(0, 1fr); }
+}
