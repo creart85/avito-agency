@@ -1,6 +1,7 @@
-import { profile, services, packages } from './data.js?v=20261216-prices';
-import { calculateEstimate, buildEstimateText, parseQuantity, formatMoney } from './calculator.js';
-import { initializePageNavigation } from './navigation.js?v=20261209-3';
+import { profile, services, packages } from './data.js?v=20261216-packages';
+import { calculateEstimate, buildEstimateText, parseQuantity, formatMoney } from './calculator.js?v=20261216-packages';
+import { initializePageNavigation } from './navigation.js?v=20261216-home';
+import { initializeJourney } from './journey.js?v=20261217';
 import { initializeCaseGalleries } from './gallery.js?v=20261117-cases';
 
 const catalog = { services, packages };
@@ -17,22 +18,64 @@ document.querySelectorAll('[data-contact]').forEach(link => {
   if (type === 'email') link.textContent = profile.email;
 });
 
-const packageShort = {
-  'launch-basic': '1 аккаунт · 1 направление · 1 город',
-  'launch-expanded': '1 аккаунт · до 2 городов · файл до 50 строк',
-  'monthly-base': 'До 50 объявлений · 1 город',
-  'monthly-growth': 'До 150 объявлений · до 3 городов',
-  'monthly-scale': 'До 400 объявлений · до 5 городов'
-};
+const monthlyPackages = packages.filter(item => item.type === 'monthly');
+byId('monthly-rates').innerHTML = monthlyPackages.map(item => `
+  <button type="button" class="rate-row" data-monthly="${item.id}" aria-pressed="false" aria-controls="calculator">
+    <span class="rate-name">${escapeHtml(item.name)}</span>
+    <span class="rate-limit">${escapeHtml(item.limits)}</span>
+    <span class="rate-example">${escapeHtml(item.example)}</span>
+    <span class="rate-price">${formatMoney(item.price)}<span class="sr-only"> в месяц, выбрать для расчёта</span></span>
+  </button>`).join('');
 
-byId('package-options').innerHTML = [['launch', 'Запуск проекта', 'Подготовка аккаунта и первых объявлений. Разовая работа.', 'Запуск пока не нужен'], ['monthly', 'Ежемесячное ведение', 'Сопровождение уже подготовленного аккаунта.', 'Ведение пока не нужно']].map(([type, title, description, none]) => `
-  <fieldset class="package-fieldset"><legend>${title}</legend><p>${description}</p>
-    <label class="none-choice"><input type="radio" name="${type}" value="" checked>${none}</label>
-    <div class="package-grid ${type === 'monthly' ? 'monthly' : ''}">${packages.filter(item => item.type === type).map(item => `
-      <div class="package-card"><label class="package-choice"><input type="radio" name="${type}" value="${item.id}" aria-label="${type === 'launch' ? 'Запуск' : 'Ведение'}: ${escapeHtml(item.name)}"><span class="package-name">${escapeHtml(item.name)}</span><span class="package-price">${formatMoney(item.price, true)}<small>${type === 'launch' ? 'разово' : 'в месяц'}</small></span><span class="package-short">${packageShort[item.id]}</span></label>
-        <details class="package-details"><summary>Что входит</summary><dl><dt>Задача</dt><dd>${escapeHtml(item.description)}</dd><dt>Состав работ</dt><dd>${escapeHtml(item.included)}</dd><dt>Лимиты</dt><dd>${escapeHtml(item.limits)}</dd><dt>Не включено</dt><dd>${escapeHtml(item.excluded)}</dd><dt>Условия</dt><dd>${escapeHtml(item.note)}</dd></dl></details>
-      </div>`).join('')}</div>
-  </fieldset>`).join('');
+const packageGroups = [
+  { type: 'launch', title: 'Разовый запуск', empty: 'Выберите вариант', none: 'Запуск пока не нужен' },
+  { type: 'monthly', title: 'Ежемесячное ведение', empty: 'Выберите один из шести пакетов', none: 'Ведение пока не нужно' }
+];
+
+function renderPackageOption(item) {
+  const isLaunch = item.type === 'launch';
+  return `
+    <div class="plan-option">
+      <label class="plan-label">
+        <input type="radio" name="${item.type}" value="${item.id}">
+        <span class="plan-name">${escapeHtml(item.name)}</span>
+        <span class="plan-price">${formatMoney(item.price, isLaunch)}</span>
+        <span class="plan-limit">${escapeHtml(item.limits)}</span>
+      </label>
+      ${isLaunch ? `<details class="package-details">
+        <summary>Что входит</summary>
+        <dl>
+          <dt>Задача</dt><dd>${escapeHtml(item.description)}</dd>
+          <dt>Состав работ</dt><dd>${escapeHtml(item.included)}</dd>
+          <dt>Не включено</dt><dd>${escapeHtml(item.excluded)}</dd>
+          <dt>Условия</dt><dd>${escapeHtml(item.note)}</dd>
+        </dl>
+      </details>` : ''}
+    </div>`;
+}
+
+byId('package-options').innerHTML = packageGroups.map(({ type, title, none }) => `
+  <details class="plan-picker" id="${type}-options">
+    <summary><strong>${title}</strong><span id="${type}-selected"></span></summary>
+    <fieldset>
+      <legend class="sr-only">${title}</legend>
+      <label class="plan-label"><input type="radio" name="${type}" value="" checked>${none}</label>
+      ${packages.filter(item => item.type === type).map(renderPackageOption).join('')}
+    </fieldset>
+  </details>`).join('');
+
+function syncPackageSelection() {
+  for (const { type, empty } of packageGroups) {
+    const item = packages.find(plan => plan.id === state[`${type}Id`]);
+    byId(`${type}-selected`).textContent = item
+      ? `${item.name} · ${formatMoney(item.price, type === 'launch')}`
+      : empty;
+    byId(`${type}-options`).classList.toggle('has-selection', Boolean(item));
+  }
+  for (const row of byId('monthly-rates').children) {
+    row.setAttribute('aria-pressed', String(row.dataset.monthly === state.monthlyId));
+  }
+}
 
 const categories = [...new Set(services.map(item => item.category))];
 byId('service-count').textContent = services.length;
@@ -48,6 +91,7 @@ byId('service-options').innerHTML = categories.map((category, index) => `
     </div></details>`).join('');
 
 function updateEstimate() {
+  syncPackageSelection();
   currentResult = calculateEstimate(state, catalog);
   const result = currentResult;
   document.querySelectorAll('[data-quantity]').forEach(input => {
@@ -68,8 +112,10 @@ function updateEstimate() {
     badge.textContent = `выбрано ${selected}`;
   });
   byId('estimate-selection').innerHTML = result.lines.length ? result.lines.map(line => `
-    <div class="estimate-line"><div><strong>${escapeHtml(line.name)}</strong><small>${line.quantity} × ${formatMoney(line.price, line.from)}${line.period === 'ежемесячно' ? ' / мес.' : ''}</small></div><button type="button" class="remove-line" data-remove="${line.id}" aria-label="Убрать: ${escapeHtml(line.name)}">×</button></div>`).join('') : '<p class="estimate-empty">Выберите пакет или услуги — здесь появится ваш расчёт.</p>';
-  for (const [id, value] of [['total-onetime', result.oneTime], ['total-monthly', result.monthly], ['total-first', result.firstMonth]]) byId(id).textContent = result.valid ? formatMoney(value, result.from) : '—';
+    <div class="estimate-line"><div><strong>${escapeHtml(line.name)}</strong><small>${line.quantity} × ${formatMoney(line.price, line.from)}${line.period === 'ежемесячно' ? ' / мес.' : ''}</small></div><button type="button" class="remove-line" data-remove="${line.id}" aria-label="Убрать: ${escapeHtml(line.name)}">×</button></div>`).join('') : '';
+  byId('total-onetime').textContent = result.valid ? formatMoney(result.oneTime, result.from) : '—';
+  byId('total-monthly').textContent = result.valid ? formatMoney(result.monthly) : '—';
+  byId('total-first').textContent = result.valid ? formatMoney(result.firstMonth, result.from) : '—';
   byId('estimate-quick').hidden = result.valid && !result.hasSelection;
   byId('total-quick').textContent = byId('total-first').textContent;
   const otherModeHasSelection = state.mode === 'packages'
@@ -80,8 +126,18 @@ function updateEstimate() {
   modeNote.textContent = state.mode === 'packages'
     ? 'Расчёт отдельных услуг сохранён в соседней вкладке.'
     : 'Расчёт пакетов сохранён в соседней вкладке.';
-  byId('estimate-announcement').textContent = !result.valid ? 'Расчёт недоступен. Проверьте количество услуг.' : !result.hasSelection ? 'Смета пуста. Выберите пакет или услуги.' : `Смета обновлена. Разово: ${formatMoney(result.oneTime, result.from)}. Ежемесячно: ${formatMoney(result.monthly, result.from)}. Первый месяц: ${formatMoney(result.firstMonth, result.from)}.`;
-  byId('estimate-status').textContent = result.valid ? 'Расчёт предварительный. Итоговую стоимость согласуем после обсуждения задачи.' : 'Проверьте количество услуг: нужно целое число от 0. При слишком большом количестве уменьшите его.';
+  byId('estimate-announcement').textContent = result.valid && result.hasSelection
+    ? `Смета обновлена. Разово: ${byId('total-onetime').textContent}. Ежемесячно: ${byId('total-monthly').textContent}. Первый месяц: ${byId('total-first').textContent}.`
+    : '';
+  const estimateStatus = byId('estimate-status');
+  if (!result.valid) {
+    estimateStatus.textContent = 'Проверьте количество услуг. Введите целое число от 0 или уменьшите слишком большое значение.';
+  } else {
+    estimateStatus.textContent = result.hasSelection
+      ? 'Предварительный расчёт. Рекламный бюджет и сторонние сервисы оплачиваются отдельно.'
+      : 'Выберите пакет или услуги для расчёта.';
+  }
+  byId('estimate-actions').hidden = !result.hasSelection || !result.valid;
   byId('estimate-status').classList.toggle('is-error', !result.valid);
   byId('copy-estimate').disabled = !result.valid || !result.hasSelection;
   byId('reset-estimate').disabled = !result.hasSelection && result.valid;
@@ -121,6 +177,21 @@ function searchServices() {
 }
 
 document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+byId('monthly-rates').addEventListener('click', event => {
+  const row = event.target.closest('[data-monthly]');
+  if (!row) return;
+  state.monthlyId = row.dataset.monthly;
+  document.querySelector(`input[name="monthly"][value="${state.monthlyId}"]`).checked = true;
+  setMode('packages');
+  byId('monthly-options').open = false;
+  window.location.hash = 'calculator';
+  byId('calculator-title').focus({ preventScroll: true });
+});
+
+function followServicesLink() {
+  if (window.location.hash === '#services') setMode('services');
+}
+window.addEventListener('hashchange', followServicesLink);
 byId('package-options').addEventListener('change', event => {
   if (event.target.matches('input[type="radio"]')) {
     state[event.target.name === 'launch' ? 'launchId' : 'monthlyId'] = event.target.value;
@@ -172,11 +243,9 @@ byId('reset-estimate').addEventListener('click', () => {
 });
 byId('service-search').addEventListener('input', searchServices);
 byId('clear-search').addEventListener('click', () => { byId('service-search').value = ''; searchServices(); byId('service-search').focus(); });
-document.querySelectorAll('[data-category]').forEach(link => link.addEventListener('click', () => {
-  setMode('services');
-  byId('service-search').value = link.dataset.category;
-  searchServices();
-}));
+document.querySelectorAll('a[href="#services"]').forEach(link => {
+  link.addEventListener('click', () => setMode('services'));
+});
 byId('copy-estimate').addEventListener('click', async () => {
   const text = buildEstimateText(currentResult);
   if (!text) return;
@@ -191,6 +260,8 @@ byId('copy-estimate').addEventListener('click', async () => {
   }
 });
 updateEstimate();
+followServicesLink();
 byId('calculator-layout').hidden = false;
 initializePageNavigation();
 initializeCaseGalleries();
+initializeJourney();

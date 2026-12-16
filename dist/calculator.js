@@ -29,7 +29,13 @@ export function calculateEstimate(state = {}, { services, packages }) {
       if (!id) continue;
       const item = packages.find(item => item.id === id && item.type === type);
       if (!item) { errors[key] = 'Выберите пакет из списка.'; continue; }
-      addLine({ ...item, name: `${type === 'launch' ? 'Запуск' : 'Ведение'}: ${item.name}`, unit: type === 'launch' ? 'пакет' : 'месяц', period: type === 'launch' ? 'разово' : 'ежемесячно' }, 1, true);
+      const isLaunch = type === 'launch';
+      addLine({
+        ...item,
+        name: `${isLaunch ? 'Запуск' : 'Ведение'}: ${item.name}`,
+        unit: isLaunch ? 'пакет' : 'месяц',
+        period: isLaunch ? 'разово' : 'ежемесячно'
+      }, 1, isLaunch);
     }
   } else if (mode === 'services') {
     for (const [id, input] of Object.entries(state.quantities ?? {})) {
@@ -53,19 +59,19 @@ export function calculateEstimate(state = {}, { services, packages }) {
   const firstMonth = oneTime + monthly;
   if (![oneTime, monthly, firstMonth].every(Number.isSafeInteger)) errors.total = 'Сумма слишком велика для точного расчёта.';
   const valid = Object.keys(errors).length === 0;
-  return { mode, valid, errors, lines, oneTime: valid ? oneTime : null, monthly: valid ? monthly : null, firstMonth: valid ? firstMonth : null, from: mode === 'packages' && lines.length > 0, hasSelection: lines.length > 0 };
+  return { mode, valid, errors, lines, oneTime: valid ? oneTime : null, monthly: valid ? monthly : null, firstMonth: valid ? firstMonth : null, from: lines.some(line => line.from), hasSelection: lines.length > 0 };
 }
 
 export function buildEstimateText(result) {
   if (!result.valid || !result.hasSelection) return '';
   return [
     'Предварительный расчёт · Артур Гатин',
-    result.mode === 'packages' ? 'Готовые пакеты' : 'Отдельные услуги',
+    result.mode === 'packages' ? 'Пакеты и запуск' : 'Отдельные услуги',
     '',
     ...result.lines.map(line => `${line.name}\n${line.quantity} × ${formatMoney(line.price, line.from)} / ${line.unit} = ${formatMoney(line.amount, line.from)} (${line.period})`),
     '',
     `Разово: ${formatMoney(result.oneTime, result.from)}`,
-    `Ежемесячно: ${formatMoney(result.monthly, result.from)}`,
+    `Ежемесячно: ${formatMoney(result.monthly)}`,
     `Первый месяц: ${formatMoney(result.firstMonth, result.from)}`,
     '',
     'Рекламный бюджет Авито, платные опции и подписки сторонних сервисов оплачиваются отдельно.',

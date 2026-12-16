@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Продвижение товаров и услуг на Авито. Артур Гатин: анализ спроса, объявления, запуск и ведение. Кейсы и расчёт стоимости услуг онлайн.">
-  <meta name="theme-color" content="#f4f9ff">
+  <meta name="theme-color" content="#12243b">
   <meta name="application-name" content="artur-gatin-avito-draft">
   <meta name="robots" content="index, follow">
   <title>Продвижение на Авито — агентство Артура Гатина</title>
@@ -27,47 +27,40 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Агентство Артура Гатина — продвижение на Авито","url":"https://creart85.github.io/avito-agency/dist/","inLanguage":"ru-RU"}</script>
   <link rel="icon" type="image/png" href="./assets/logo-original.png">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./brand.css">
   <link rel="stylesheet" href="./gallery.css">
-  <link rel="stylesheet" href="./hooks.css">
-  <link rel="stylesheet" href="./contact-path.css?v=20261117-vk">
-  <link rel="stylesheet" href="./photo-story.css">
-  <link rel="stylesheet" href="./cases-refresh.css">
-  <link rel="stylesheet" href="./materials.css">
-  <link rel="stylesheet" href="./registered-brand.css">
-  <link rel="stylesheet" href="./agency-theme.css?v=20261209-4">
-  <link rel="stylesheet" href="./case-access.css?v=20261209-3">
+  <link rel="stylesheet" href="./home.css?v=20261217">
+  <link rel="stylesheet" href="./journey.css?v=20261217">
+  <link rel="stylesheet" href="./cases-refresh.css?v=20261216-grid">
+  <link rel="stylesheet" href="./pricing.css">
   <link rel="stylesheet" href="./site-cookies.css?v=20261209">
-  <script type="module" src="./app.js?v=20261216-prices"></script>
-  <script type="module" src="./material-menu.js?v=20261209-3"></script>
+  <script type="module" src="./app.js?v=20261217-home"></script>
+  <script type="module" src="./home-menu.js"></script>
   <script type="module" src="./site-cookies.js?v=20261209"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
-  <header class="header">
-    <div class="container header-inner">
-      <a class="brand brand-registered" href="#" aria-label="Артур Гатин — начало страницы"><img class="brand-wordmark" src="./assets/brand/artur-gatin-wordmark.png" width="1870" height="315" alt="Артур Гатин"><small>ПРОДВИЖЕНИЕ НА АВИТО</small></a>
-      <nav aria-label="Основная навигация">
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="agency-logo" href="#" aria-label="Артур Гатин — начало страницы">
+        <img src="./assets/brand/artur-gatin-wordmark.png" width="1870" height="315" alt="Артур Гатин">
+        <span>Агентство продвижения</span>
+      </a>
+      <button class="menu-switch" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Открыть меню" hidden>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-open-icon" d="M3 5h18M3 12h18M3 19h18"/>
+          <path class="menu-close-icon" d="M5 5l14 14M5 19 19 5"/>
+        </svg>
+      </button>
+      <nav class="agency-nav" id="primary-nav" aria-label="Основная навигация">
+        <a href="#approach">Как работаем</a>
         <a href="#cases">Кейсы</a>
-        <a href="#services">Услуги</a>
-        <a href="#calculator">Цены</a>
-        <a class="nav-about" href="#about">Обо мне</a>
-        <details class="nav-materials" id="nav-materials">
-          <summary>Материалы <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="nav-downloads" aria-label="Скачать материалы в PDF">
-            <a href="./assets/materials/avito-account-checklist.pdf?v=20261117-vk" download="Чек-лист-Авито-Артур-Гатин.pdf">Скачать чек-лист <span>PDF</span></a>
-            <a href="./assets/materials/agency-presentation.pdf?v=20261117-vk" download="Для-отправки-о-компании-Артур-Гатин.pdf">Скачать презентацию <span>PDF</span></a>
-          </div>
-        </details>
+        <a href="#packages">Пакеты</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#about">Обо мне</a>
+        <a class="nav-contact" href="#contact">Связаться</a>
       </nav>
-      <a class="header-contact" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Написать ВКонтакте</a>
-      <a class="header-mobile" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer" aria-label="Написать Артуру ВКонтакте">Написать в VK</a>
     </div>
   </header>
-  <a class="quick-checklist" href="./assets/materials/avito-account-checklist.pdf?v=20261117-vk" download="Чек-лист-Авито-Артур-Гатин.pdf" aria-label="Скачать чек-лист оформления аккаунта в PDF">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-    <span>Чек-лист</span>
-  </a>
   <aside id="cookie-notice" class="cookie-notice" aria-labelledby="cookie-notice-title" hidden>
     <div>
       <h2 id="cookie-notice-title" tabindex="-1">Файлы cookie</h2>
@@ -76,332 +69,724 @@
     <button type="button" data-cookie-dismiss>Понятно</button>
   </aside>
   <main id="main">
-    <section class="hero hero-hook hero-photos container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title" tabindex="-1">Продвижение <b class="hero-channel">на Авито</b> <span>для бизнеса</span></h1>
-        <p class="hero-description">Готовим объявления, запускаем продвижение и ведём аккаунты на Авито. Работаем с товарами, услугами и наймом.</p>
-        <div class="hero-actions"><a class="button button-primary" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Написать ВКонтакте</a><a class="button button-outline" href="#calculator">Рассчитать стоимость</a></div>
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="container intro-layout">
+        <div class="intro-heading">
+          <p class="section-label">Продвижение для бизнеса</p>
+          <h1 id="hero-title" tabindex="-1">Авито как <span>система продаж</span></h1>
+        </div>
+        <div class="intro-copy">
+          <p>Помогаю получать целевые обращения <span>в вашу компанию напрямую с Авито.</span> <span>От запуска объявлений до еженедельной аналитики.</span></p>
+          <div class="intro-actions">
+            <a class="agency-cta" href="#packages">Посмотреть пакеты <span aria-hidden="true">↗</span></a>
+            <a class="intro-secondary" href="#cases">Смотреть кейсы <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <figure class="intro-photo">
+          <img src="./assets/people/artur-studio-960.webp"
+               srcset="./assets/people/artur-studio-480.webp 480w, ./assets/people/artur-studio-960.webp 960w, ./assets/people/artur-studio-1440.webp 1440w"
+               sizes="(max-width: 650px) 28vw, (max-width: 1440px) 32vw, 456px"
+               width="960" height="1440" alt="Артур Гатин, руководитель агентства по продвижению на Авито" fetchpriority="high">
+          <figcaption>Артур Гатин</figcaption>
+        </figure>
       </div>
-      <figure class="hero-visual photo-hero">
-        <img class="photo-hero-image" src="./assets/people/artur-studio-960.webp" srcset="./assets/people/artur-studio-480.webp 480w, ./assets/people/artur-studio-960.webp 960w, ./assets/people/artur-studio-1440.webp 1440w" sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 850px) 620px, 560px" width="960" height="1440" alt="Артур Гатин в белой рубашке — собственник агентства по продвижению на Авито" fetchpriority="high">
-        <figcaption><div><strong>Артур Гатин</strong><p>Собственник агентства</p></div></figcaption>
-      </figure>
-      <p class="hero-proof"><span><strong>150+</strong> проектов</span><span>По всей России</span><span>Договор и ЭДО</span></p>
+    </section>
+
+    <section class="journey" id="approach" aria-labelledby="journey-title">
+      <div class="container journey-heading">
+        <p class="journey-label">01 / Как это работает</p>
+        <h2 id="journey-title">Как покупатель приходит к вам</h2>
+        <p class="journey-lead">От поиска на Авито до сделки с вашей компанией.</p>
+      </div>
+      <div class="journey-diagram">
+        <div class="journey-back" aria-hidden="true">
+          <svg class="journey-trace" viewBox="44 287 1028 310" preserveAspectRatio="none">
+            <path d="M44 469C128 468 162 419 234 421C330 425 355 558 489 562S670 406 778 425S896 581 1072 504V682H44Z" fill="#1d3551" opacity=".36"/>
+            <path d="M44 485C128 484 162 435 234 437C330 441 355 574 489 578S670 422 778 441S896 597 1072 520" fill="none" stroke="#8aacc4" opacity=".16"/>
+          </svg>
+          <svg class="journey-search" viewBox="-11 -2 170 97"><use href="./assets/brand/journey-art.svg#bgSearch"></use></svg>
+          <svg class="journey-message" viewBox="-2 -2 112 78"><use href="./assets/brand/journey-art.svg#bgContact"></use></svg>
+          <svg class="journey-order" viewBox="-2 -2 131 95"><use href="./assets/brand/journey-art.svg#bgOrder"></use></svg>
+        </div>
+        <div class="journey-route" aria-hidden="true">
+          <svg class="journey-wide" viewBox="44 287 1028 310" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="journey-route-color">
+                <stop stop-color="#fc994c"/><stop offset=".56" stop-color="#7dbcf7"/><stop offset="1" stop-color="#ffd094"/>
+              </linearGradient>
+            </defs>
+            <path d="M44 402C124 402 133 376 172 376C294 376 365 481 526 481S730 376 864 376C952 376 997 441 1072 432" fill="none" stroke="url(#journey-route-color)" stroke-width="3"/>
+          </svg>
+          <svg class="journey-narrow" viewBox="1100 314 85 310" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="journey-phone-color" x1="0" y1="0" x2=".25" y2="1">
+                <stop stop-color="#fc994c"/><stop offset=".57" stop-color="#7dbcf7"/><stop offset="1" stop-color="#ffd094"/>
+              </linearGradient>
+            </defs>
+            <path d="M1100 330Q1147 340 1147 366C1147 407 1163 430 1163 469S1147 529 1147 572Q1147 617 1179 651" fill="none" stroke="url(#journey-phone-color)" stroke-width="2.5"/>
+          </svg>
+          <span class="journey-node journey-node-search"><svg viewBox="0 0 24 24"><use href="./assets/brand/agency-icons.svg#search"></use></svg></span>
+          <span class="journey-node journey-node-message"><svg viewBox="0 0 24 24"><use href="./assets/brand/agency-icons.svg#inquiry"></use></svg></span>
+          <span class="journey-node journey-node-deal"><svg viewBox="0 0 24 24"><use href="./assets/brand/agency-icons.svg#deal"></use></svg></span>
+        </div>
+        <ol class="journey-steps">
+          <li>
+            <span class="journey-label">01 / Поиск</span>
+            <h3>Находит вас на Авито</h3>
+            <p>Готовим объявления под запросы покупателей.</p>
+          </li>
+          <li>
+            <span class="journey-label">02 / Обращение</span>
+            <h3>Пишет или звонит</h3>
+            <p>Напрямую в вашу компанию.</p>
+          </li>
+          <li>
+            <span class="journey-label">03 / Сделка</span>
+            <h3>Ваша команда продаёт</h3>
+            <p>Мы смотрим, какие объявления приносят целевые обращения.</p>
+          </li>
+        </ol>
+      </div>
+      <svg class="journey-shore" aria-hidden="true" viewBox="44 582 1028 100" preserveAspectRatio="none">
+        <path d="M44 634Q300 703 559 640T1072 620V682H44Z" fill="#edf3f7"/>
+        <path d="M44 624Q300 693 559 630T1072 610" fill="none" stroke="#66849e" opacity=".45"/>
+      </svg>
+    </section>
+    <svg class="journey-link" viewBox="0 0 1440 92" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M20 64H1420" stroke="#8da7b7" opacity=".36"/>
+      <path d="M20 64C190 64 145 -35 346 15S606 82 845 48S1112 68 1236 82S1368 47 1420 17" stroke="#56a8ad" stroke-width="2.4" opacity=".65"/>
+      <circle cx="658" cy="65" r="6" fill="#edf3f7" stroke="#56a8ad" stroke-width="2.5"/>
+    </svg>
+
+    <section class="approach-examples" id="approach-examples" aria-labelledby="examples-title">
+      <h2 class="container" id="examples-title">Как мы ведём ваш аккаунт <span>на Авито<svg viewBox="0 0 174 14" fill="none" aria-hidden="true"><path d="M4 10Q83 -1 170 8" stroke="#fa913b" stroke-width="5" stroke-linecap="round"/><path d="M20 12Q96 4 158 11" stroke="#fa913b" stroke-width="1.5" stroke-linecap="round"/></svg></span></h2>
+      <div class="container example-grid">
+        <figure>
+          <img src="./assets/hooks/road-v2.webp" width="960" height="640" loading="lazy" decoding="async" alt="Покупатели идут по дорожке к открытой двери магазина">
+          <figcaption>
+            <h3>Прокладываю клиентам с Авито дорогу к вашему бизнесу</h3>
+            <p>Начинаем с того, как покупатели ищут ваш товар или услугу на Авито.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/hooks/net-v2.webp" width="960" height="640" loading="lazy" decoding="async" alt="На удочке одно письмо, а в сети целая охапка писем от покупателей">
+          <figcaption>
+            <h3>Одно объявление — удочка. Система продвижения — сеть.</h3>
+            <p>Для разных запросов подбираем свои заголовки, фотографии и тексты.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/hooks/flow-v2.webp" width="960" height="640" loading="lazy" decoding="async" alt="Отдельные капли собираются в ручей, по которому плывёт бумажный кораблик">
+          <figcaption>
+            <h3>От капель к потоку</h3>
+            <p>Каждую неделю смотрим, какие объявления приносят целевые звонки и сообщения, и решаем, куда направить рекламный бюджет.</p>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- CASES:START -->
     <section class="cases-section cases-section--detailed" id="cases" aria-labelledby="cases-title"><div class="container">
-      <div class="section-heading"><h2 id="cases-title">Кейсы на Авито</h2><p>17 проектов в товарах, услугах и найме. По каждому можно посмотреть результат и статистику.</p></div>
-      <div class="case-controls" id="case-controls" hidden>
-        <select class="case-picker" id="case-picker" aria-label="Перейти к кейсу" aria-controls="cases-track">
-          <option value="">Найти кейс по нише</option>
-          <option value="0">Ворота и маркизы · Крым</option>
-          <option value="1">Косметология · Иркутск</option>
-          <option value="2">Бурение скважин · Оренбург</option>
-          <option value="3">Бухгалтерские услуги</option>
-          <option value="4">Готовая мебель · Новосибирск</option>
-          <option value="5">Мототехника · Нижний Новгород и Владимир</option>
-          <option value="6">Найм для сети продуктовых магазинов</option>
-          <option value="7">Найм электромонтажников</option>
-          <option value="8">Найм на склады Ozon</option>
-          <option value="9">Найм для пищевого производства</option>
-          <option value="10">Медицинское оборудование · Самара</option>
-          <option value="11">Промышленные станки</option>
-          <option value="12">Разработка сайтов и SEO · Москва</option>
-          <option value="13">Репетитор по математике</option>
-          <option value="14">Полуприцепы · Продажа спецтехники</option>
-          <option value="15">Юрист для онлайн-бизнеса</option>
-          <option value="16">Банкротство и реструктуризация</option>
-        </select>
-        <button class="case-view-toggle" type="button" id="cases-view-toggle" aria-controls="cases-track" aria-expanded="false">Показать все 17 кейсов</button>
-        <div class="case-arrows" id="case-arrows">
-          <button type="button" id="cases-previous" aria-label="Предыдущие кейсы" aria-controls="cases-track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-          <span class="case-counter" id="case-counter" aria-hidden="true"></span>
-          <button type="button" id="cases-next" aria-label="Следующие кейсы" aria-controls="cases-track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+      <div class="cases-heading">
+        <div>
+          <p class="section-label">02 / Результаты</p>
+          <h2 id="cases-title">Кейсы на Авито</h2>
+          <p class="cases-intro">Товары, услуги и найм. Цифры из кабинетов Авито.</p>
         </div>
+        <button class="case-view-toggle" type="button" id="cases-view-toggle" aria-controls="cases-track" aria-expanded="false" hidden>Все 17 кейсов</button>
       </div>
-      <p class="case-scroll-help" id="cases-scroll-help">Листайте кейсы влево и вправо. Полоса прокрутки под карточками.</p>
-      <div class="cases-track" id="cases-track" role="group" aria-roledescription="карусель" aria-label="Результаты клиентских проектов" aria-describedby="cases-scroll-help" tabindex="0">
-        <article class="case" data-case-id="gates-crimea" aria-labelledby="case-gates-crimea-category case-gates-crimea-label">
-          <p class="case-category" id="case-gates-crimea-category">Ворота и маркизы · Крым</p>
-          <div class="case-number">32</div>
-          <h3 id="case-gates-crimea-label">обращения по 124,1 ₽</h3>
-          <p class="case-summary">28 января – 3 февраля. Покупатели присылали размеры и материал, чтобы получить расчёт изготовления.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/gates-crimea-01.jpg" data-gallery="gates" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Ворота и маркизы · Крым, 2 снимка"><img src="./assets/case-studies/gates-crimea-01.jpg" width="1280" height="727" loading="lazy" decoding="async" alt="Ворота и маркизы · Крым: 28 января – 3 февраля · 32 контакта · 124,1 ₽ за контакт. Недельный срез."><span>Статистика Авито <span>2 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлекать в Крыму обращения на изготовление и установку ворот и маркиз.</p><h4>Что я сделал</h4><p>Я продвигал направление на Авито. В обращениях приходила конкретика: размеры, материал и вопрос о стоимости изготовления.</p><h4>Результат в цифрах</h4><p>28 января – 3 февраля: 32 контакта по 124,1 ₽. За 5 января – 3 февраля: 98 контактов. Средний доход с клиента, по данным проекта: 30 000 ₽.</p><h4>Что получил клиент</h4><p>Клиент получал запросы, с которыми можно переходить к расчёту заказа: «Нужны ворота такого размера, из такого материала. Сколько это будет стоить?»</p></div></details>
-          <span class="case-foot">Средний доход с клиента 30 000 ₽ указан по данным проекта.</span>
+      <svg class="cases-route" viewBox="0 0 1260 42" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M12 27 Q169 1 381 23 T676 26 T859 25 T1248 8" stroke="#80b8c2" stroke-width="2"/>
+        <g fill="#edf3f7" stroke-width="2.5">
+          <circle cx="35" cy="23.6" r="4.6" stroke="#438e99"/>
+          <circle cx="465" cy="30.6" r="4.6" stroke="#6e9ecb"/>
+          <circle cx="891" cy="27.3" r="4.6" stroke="#d19b54"/>
+        </g>
+      </svg>
+      <div id="case-controls" hidden>
+        <label for="case-picker">Перейти к кейсу по нише</label>
+        <select id="case-picker" aria-controls="cases-track">
+          <option value="">Выберите нишу</option>
+          <option value="0">Медицинское оборудование · Самара</option>
+          <option value="1">Банкротство и реструктуризация</option>
+          <option value="2">Найм на склады Ozon</option>
+          <option value="3">Ворота и маркизы · Крым</option>
+          <option value="4">Косметология · Иркутск</option>
+          <option value="5">Бурение скважин · Оренбург</option>
+          <option value="6">Бухгалтерские услуги</option>
+          <option value="7">Готовая мебель · Новосибирск</option>
+          <option value="8">Мототехника · Нижний Новгород и Владимир</option>
+          <option value="9">Найм для сети продуктовых магазинов</option>
+          <option value="10">Найм электромонтажников</option>
+          <option value="11">Найм для пищевого производства</option>
+          <option value="12">Промышленные станки</option>
+          <option value="13">Разработка сайтов и SEO · Москва</option>
+          <option value="14">Репетитор по математике</option>
+          <option value="15">Полуприцепы · Продажа спецтехники</option>
+          <option value="16">Юрист для онлайн-бизнеса</option>
+        </select>
+      </div>
+      <div class="cases-track" id="cases-track" data-featured-count="3">
+        <article class="case" id="case-medical-equipment" data-case-id="medical-equipment" aria-label="Медицинское оборудование · Самара">
+          <details class="case-story">
+            <summary>
+              <span class="case-sector">Товары<svg width="26" height="26" aria-hidden="true"><use href="./assets/brand/agency-icons.svg#cases"></use></svg></span>
+              <span class="case-name">Медоборудование</span>
+              <strong class="case-result">38 контактов</strong>
+              <span class="case-period">1–21 октября · 413,6 ₽ за контакт</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>1–21 октября. Перестроил объявления; по данным клиента, Авито стало каналом, который приносил продажи.</p>
+              <h3>Задача клиента</h3><p>Сделать Авито результативным каналом привлечения покупателей медицинского оборудования.</p><h3>Что я сделал</h3><p>Я перестроил объявления самарской компании по продаже медицинского оборудования.</p><h3>Результат в цифрах</h3><p>1–21 октября: 38 контактов по 413,6 ₽. В отдельном периоде 12 октября – 10 ноября: 49 контактов по 449,3 ₽.</p><h3>Что получил клиент</h3><p>По данным клиента, Авито стало источником продаж медицинского оборудования.</p>
+              <p class="case-source">Продажи сообщены клиентом; пересекающиеся периоды не суммируются.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/medical-equipment-01.png" data-gallery="medical" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Медицинское оборудование · Самара, 4 снимка">
+            <img src="./assets/case-studies/medical-equipment-01.png" width="1596" height="683" loading="lazy" decoding="async" alt="Медицинское оборудование · Самара: 1–21 октября · 38 контактов по 413,6 ₽ за три недели.">
+            <span>Статистика Авито <span>4 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="cosmetology" aria-labelledby="case-cosmetology-category case-cosmetology-label">
-          <p class="case-category" id="case-cosmetology-category">Косметология · Иркутск</p>
-          <div class="case-number">41</div>
-          <h3 id="case-cosmetology-label">обращение на мезотерапию</h3>
-          <p class="case-summary">17 февраля – 18 марта. Расходы на объявление 4 648 ₽; другие направления продвигались отдельно.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/cosmetology-01.jpg" data-gallery="cosmetology" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Косметология · Иркутск, 3 снимка"><img src="./assets/case-studies/cosmetology-01.jpg" width="1280" height="904" loading="lazy" decoding="async" alt="Косметология · Иркутск: 17 февраля – 18 марта · мезотерапия: 41 контакт при расходах 4 648 ₽."><span>Статистика Авито <span>3 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлекать обращения как на мезотерапию, так и на дорогостоящие косметологические процедуры.</p><h4>Что я сделал</h4><p>Я продвигал разные направления отдельными объявлениями: мезотерапию, контурную пластику, ботокс и золотые нити.</p><h4>Результат в цифрах</h4><p>17 февраля – 18 марта: 41 контакт на объявление о мезотерапии при расходах 4 648 ₽. За тот же период: 29 контактов на объявление о контурной пластике, ботоксе и нитях. Отдельный сводный период 28 февраля – 29 марта: 63 контакта по 152,3 ₽.</p><h4>Что получил клиент</h4><p>Авито давало обращения по нескольким направлениям услуг, включая дорогие процедуры. Результаты отдельных объявлений помогали оценивать каждое направление.</p></div></details>
-          <span class="case-foot">Контакты отдельных объявлений и сводки не суммируются.</span>
+        <article class="case" id="case-bankruptcy-law" data-case-id="bankruptcy-law" aria-label="Банкротство и реструктуризация">
+          <details class="case-story">
+            <summary>
+              <span class="case-sector">Услуги<svg width="26" height="26" aria-hidden="true"><use href="./assets/brand/agency-icons.svg#cases"></use></svg></span>
+              <span class="case-name">Банкротство</span>
+              <strong class="case-result">175 контактов</strong>
+              <span class="case-period">11 октября – 10 ноября · 236,8 ₽ за контакт</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>11 октября – 10 ноября. Средняя стоимость контакта 236,8 ₽; обращения пришли из 1 669 просмотров.</p>
+              <h3>Задача клиента</h3><p>Привлекать обращения по банкротству и реструктуризации кредитов и долгов.</p><h3>Что я сделал</h3><p>Я продвигал юридические услуги на Авито.</p><h3>Результат в цифрах</h3><p>11 октября – 10 ноября: 175 контактов по 236,8 ₽. Из 1 669 просмотров в контакт перешли 10,5%.</p><h3>Что получил клиент</h3><p>Для направления с длинным циклом принятия решения сформирован поток обращений. Клиент получил потенциальных заказчиков, с которыми можно продолжать работу по сложным юридическим вопросам.</p>
+              <p class="case-source">Контакты потенциальных клиентов по юридическим услугам.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/bankruptcy-law-01.jpg" data-gallery="bankruptcylaw" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Банкротство и реструктуризация, 2 снимка">
+            <img src="./assets/case-studies/bankruptcy-law-01.jpg" width="1228" height="668" loading="lazy" decoding="async" alt="Банкротство и реструктуризация: 11 октября – 10 ноября · статистика клиента: 175 контактов по 236,8 ₽, конверсия 10,5%.">
+            <span>Статистика Авито <span>2 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="water-drilling" aria-labelledby="case-water-drilling-category case-water-drilling-label">
-          <p class="case-category" id="case-water-drilling-category">Бурение скважин · Оренбург</p>
-          <div class="case-number">28</div>
-          <h3 id="case-water-drilling-label">контактов в период запуска</h3>
-          <p class="case-summary">17–25 июля. Средняя стоимость обращения 910,5 ₽; работа с проектом продолжалась две недели.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/water-drilling-01.png" data-gallery="drilling" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Бурение скважин · Оренбург, 2 снимка"><img src="./assets/case-studies/water-drilling-01.png" width="1136" height="608" loading="lazy" decoding="async" alt="Бурение скважин · Оренбург: 17–25 июля · сводка аккаунта: 28 контактов по 910,5 ₽."><span>Статистика Авито <span>2 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Получить обращения на бурение скважин на воду.</p><h4>Что я сделал</h4><p>Я запустил продвижение на Авито. Работа с проектом продолжалась две недели.</p><h4>Результат в цифрах</h4><p>17–25 июля: 28 контактов по 910,5 ₽. Отдельное объявление за 22–28 июля: 7 контактов из 18 просмотров, конверсия 38,89%.</p><h4>Что получил клиент</h4><p>Уже в период запуска клиент получил поток обращений. Отдельное объявление показало, что предложение способно приводить к контакту почти четырёх из десяти просмотревших именно эту карточку.</p></div></details>
-          <span class="case-foot">Конверсия 38,89% относится к отдельному объявлению, а не ко всему аккаунту.</span>
+        <article class="case" id="case-ozon-recruitment" data-case-id="ozon-recruitment" aria-label="Найм на склады Ozon">
+          <details class="case-story">
+            <summary>
+              <span class="case-sector">Найм<svg width="26" height="26" aria-hidden="true"><use href="./assets/brand/agency-icons.svg#cases"></use></svg></span>
+              <span class="case-name">Склады Ozon</span>
+              <strong class="case-result">1 263 контакта</strong>
+              <span class="case-period">29 августа – 3 сентября · 88,1 ₽ за контакт</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>124,1 ₽ до подключения и 88,1 ₽ после. За 29 августа – 3 сентября получено 1 263 контакта.</p>
+              <h3>Задача клиента</h3><p>Привлекать кандидатов на складские вакансии с меньшей стоимостью обращения.</p><h3>Что я сделал</h3><p>Я подключился к продвижению в конце августа.</p><h3>Результат в цифрах</h3><p>За 7–21 августа стоимость контакта составляла 124,1 ₽. После подключения, за 29 августа – 3 сентября, получили 1 263 контакта по 88,1 ₽. Снижение стоимости контакта: около 29%.</p><h3>Что получил клиент</h3><p>После подключения стоимость контакта снизилась с 124,1 ₽ до 88,1 ₽. За 29 августа – 3 сентября получено 1 263 контакта.</p>
+              <p class="case-source">Сравнивается стоимость одного контакта за периоды разной длительности.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/ozon-recruitment-02.jpg" data-gallery="ozon" data-gallery-index="1" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Найм на склады Ozon, 2 снимка">
+            <img src="./assets/case-studies/ozon-recruitment-02.jpg" width="987" height="569" loading="lazy" decoding="async" alt="Найм на склады Ozon: 29 августа – 3 сентября · после подключения: 1 263 контакта по 88,1 ₽. Около 29% ниже стоимость одного контакта.">
+            <span>Статистика Авито <span>2 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="accounting" aria-labelledby="case-accounting-category case-accounting-label">
-          <p class="case-category" id="case-accounting-category">Бухгалтерские услуги</p>
-          <div class="case-number">69 000<small> ₽</small></div>
-          <h3 id="case-accounting-label">договоры в первый месяц</h3>
-          <p class="case-summary">За 1–30 апреля получено 199 контактов по 106,1 ₽. По данным клиента, заключены долгосрочные договоры с пролонгацией.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/accounting-01.png" data-gallery="accounting" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Бухгалтерские услуги, 1 снимок"><img src="./assets/case-studies/accounting-01.png" width="1217" height="843" loading="lazy" decoding="async" alt="Бухгалтерские услуги: 1–30 апреля · 199 контактов по 106,1 ₽ · конверсия 20,3%. Снимок показывает обращения, данные о договорах сообщил клиент."><span>Статистика Авито <span>1 снимок ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлекать клиентов на бухгалтерское сопровождение и долгосрочное сотрудничество.</p><h4>Что я сделал</h4><p>Я запустил продвижение бухгалтерских услуг на Авито. В первый месяц вышел на конверсию из просмотра в контакт 20,3%.</p><h4>Результат в цифрах</h4><p>1–30 апреля: 199 контактов по 106,1 ₽, конверсия 20,3%. По данным клиента, в первый месяц заключены долгосрочные договоры на 69 000 ₽ с пролонгацией.</p><h4>Что получил клиент</h4><p>В первый месяц клиент заключил долгосрочные договоры на сопровождение с пролонгацией.</p></div></details>
-          <span class="case-foot">Сумма договоров первого месяца указана по данным клиента.</span>
+        <article class="case" id="case-gates-crimea" data-case-id="gates-crimea" aria-label="Ворота и маркизы · Крым">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Ворота и маркизы · Крым</span>
+              <strong class="case-result">32</strong>
+              <span class="case-period">обращения по 124,1 ₽</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>28 января – 3 февраля. Покупатели присылали размеры и материал, чтобы получить расчёт изготовления.</p>
+              <h3>Задача клиента</h3><p>Привлекать в Крыму обращения на изготовление и установку ворот и маркиз.</p><h3>Что я сделал</h3><p>Я продвигал направление на Авито. В обращениях приходила конкретика: размеры, материал и вопрос о стоимости изготовления.</p><h3>Результат в цифрах</h3><p>28 января – 3 февраля: 32 контакта по 124,1 ₽. За 5 января – 3 февраля: 98 контактов. Средний доход с клиента, по данным проекта: 30 000 ₽.</p><h3>Что получил клиент</h3><p>Клиент получал запросы, с которыми можно переходить к расчёту заказа: «Нужны ворота такого размера, из такого материала. Сколько это будет стоить?»</p>
+              <p class="case-source">Средний доход с клиента 30 000 ₽ указан по данным проекта.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/gates-crimea-01.jpg" data-gallery="gates" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Ворота и маркизы · Крым, 2 снимка">
+            <img src="./assets/case-studies/gates-crimea-01.jpg" width="1280" height="727" loading="lazy" decoding="async" alt="Ворота и маркизы · Крым: 28 января – 3 февраля · 32 контакта · 124,1 ₽ за контакт. Недельный срез.">
+            <span>Статистика Авито <span>2 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="furniture-novosibirsk" aria-labelledby="case-furniture-novosibirsk-category case-furniture-novosibirsk-label">
-          <p class="case-category" id="case-furniture-novosibirsk-category">Готовая мебель · Новосибирск</p>
-          <div class="case-number">608</div>
-          <h3 id="case-furniture-novosibirsk-label">контактов за два месяца</h3>
-          <p class="case-summary">1 октября – 30 ноября. Средняя стоимость контакта 489,1 ₽, объявления получили 28 295 просмотров.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/furniture-novosibirsk-01.jpg" data-gallery="furniture" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Готовая мебель · Новосибирск, 3 снимка"><img src="./assets/case-studies/furniture-novosibirsk-01.jpg" width="567" height="535" loading="lazy" decoding="async" alt="Готовая мебель · Новосибирск: 1 октября – 30 ноября · 608 контактов по 489,1 ₽ за два месяца."><span>Статистика Авито <span>3 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлекать покупателей мебели в Новосибирске.</p><h4>Что я сделал</h4><p>Я продвигал мебельную компанию на Авито.</p><h4>Результат в цифрах</h4><p>1 октября – 30 ноября: 608 контактов по средней стоимости 489,1 ₽. Объявления получили 28 295 просмотров и 2 509 добавлений в избранное.</p><h4>Что получил клиент</h4><p>Компания получила более шестисот обращений за два месяца. Средняя стоимость контакта за весь этот период осталась ниже 500 ₽.</p></div></details>
-          <span class="case-foot">Общий период и отдельные месяцы показаны разными снимками.</span>
+        <article class="case" id="case-cosmetology" data-case-id="cosmetology" aria-label="Косметология · Иркутск">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Косметология · Иркутск</span>
+              <strong class="case-result">41</strong>
+              <span class="case-period">обращение на мезотерапию</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>17 февраля – 18 марта. Расходы на объявление 4 648 ₽; другие направления продвигались отдельно.</p>
+              <h3>Задача клиента</h3><p>Привлекать обращения как на мезотерапию, так и на дорогостоящие косметологические процедуры.</p><h3>Что я сделал</h3><p>Я продвигал разные направления отдельными объявлениями: мезотерапию, контурную пластику, ботокс и золотые нити.</p><h3>Результат в цифрах</h3><p>17 февраля – 18 марта: 41 контакт на объявление о мезотерапии при расходах 4 648 ₽. За тот же период: 29 контактов на объявление о контурной пластике, ботоксе и нитях. Отдельный сводный период 28 февраля – 29 марта: 63 контакта по 152,3 ₽.</p><h3>Что получил клиент</h3><p>Авито давало обращения по нескольким направлениям услуг, включая дорогие процедуры. Результаты отдельных объявлений помогали оценивать каждое направление.</p>
+              <p class="case-source">Контакты отдельных объявлений и сводки не суммируются.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/cosmetology-01.jpg" data-gallery="cosmetology" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Косметология · Иркутск, 3 снимка">
+            <img src="./assets/case-studies/cosmetology-01.jpg" width="1280" height="904" loading="lazy" decoding="async" alt="Косметология · Иркутск: 17 февраля – 18 марта · мезотерапия: 41 контакт при расходах 4 648 ₽.">
+            <span>Статистика Авито <span>3 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="motorcycles" aria-labelledby="case-motorcycles-category case-motorcycles-label">
-          <p class="case-category" id="case-motorcycles-category">Мототехника · Нижний Новгород и Владимир</p>
-          <div class="case-number">50<small>%</small></div>
-          <h3 id="case-motorcycles-label">рост продаж с 10 до 15</h3>
-          <p class="case-summary">По данным клиента, продажи выросли с июля к августу. Стоимость контакта удержали в пределах 1 000 ₽ и добавили новую локацию.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/motorcycles-01.jpg" data-gallery="motorcycles" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Мототехника · Нижний Новгород и Владимир, 3 снимка"><img src="./assets/case-studies/motorcycles-01.jpg" width="1231" height="821" loading="lazy" decoding="async" alt="Мототехника · Нижний Новгород и Владимир: 1–30 июня · 130 контактов по 626,6 ₽. Сводка аккаунта."><span>Статистика Авито <span>3 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Удержать стоимость контакта в пределах 1 000 ₽ и развивать продажи мототехники.</p><h4>Что я сделал</h4><p>Я подключился к продвижению, добился участия в программе софинансирования Авито. При содействии менеджера площадки добавил Владимир к исходной локации в Нижнем Новгороде.</p><h4>Результат в цифрах</h4><p>Июль: 119 контактов по 999,3 ₽. 1–29 августа: 115 контактов по 924,6 ₽. По данным клиента, продажи выросли с 10 в июле до 15 в августе, то есть на 50%.</p><h4>Что получил клиент</h4><p>Задача по цене контакта выполнена. Вместе с продвижением клиент получил дополнительную географию присутствия и поддержку площадки через софинансирование.</p></div></details>
-          <span class="case-foot">Продажи сообщил клиент; на снимках показаны контакты Авито.</span>
+        <article class="case" id="case-water-drilling" data-case-id="water-drilling" aria-label="Бурение скважин · Оренбург">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Бурение скважин · Оренбург</span>
+              <strong class="case-result">28</strong>
+              <span class="case-period">контактов в период запуска</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>17–25 июля. Средняя стоимость обращения 910,5 ₽; работа с проектом продолжалась две недели.</p>
+              <h3>Задача клиента</h3><p>Получить обращения на бурение скважин на воду.</p><h3>Что я сделал</h3><p>Я запустил продвижение на Авито. Работа с проектом продолжалась две недели.</p><h3>Результат в цифрах</h3><p>17–25 июля: 28 контактов по 910,5 ₽. Отдельное объявление за 22–28 июля: 7 контактов из 18 просмотров, конверсия 38,89%.</p><h3>Что получил клиент</h3><p>Уже в период запуска клиент получил поток обращений. Отдельное объявление показало, что предложение способно приводить к контакту почти четырёх из десяти просмотревших именно эту карточку.</p>
+              <p class="case-source">Конверсия 38,89% относится к отдельному объявлению, а не ко всему аккаунту.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/water-drilling-01.png" data-gallery="drilling" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Бурение скважин · Оренбург, 2 снимка">
+            <img src="./assets/case-studies/water-drilling-01.png" width="1136" height="608" loading="lazy" decoding="async" alt="Бурение скважин · Оренбург: 17–25 июля · сводка аккаунта: 28 контактов по 910,5 ₽.">
+            <span>Статистика Авито <span>2 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="retail-recruitment" aria-labelledby="case-retail-recruitment-category case-retail-recruitment-label">
-          <p class="case-category" id="case-retail-recruitment-category">Найм для сети продуктовых магазинов</p>
-          <div class="case-number case-number-wide">80→98<small>%</small></div>
-          <h3 id="case-retail-recruitment-label">доля закрытых позиций</h3>
-          <p class="case-summary">Саратовская и Ульяновская области. Поток вырос с 783 контактов за сентябрь до 1 738 за 10 января – 10 февраля.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/retail-recruitment-01.png" data-gallery="recruitment" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Найм для сети продуктовых магазинов, 3 снимка"><img src="./assets/case-studies/retail-recruitment-01.png" width="1211" height="827" loading="lazy" decoding="async" alt="Найм для сети продуктовых магазинов: 1–30 сентября · 783 контакта по 153,7 ₽. На снимках показаны обращения кандидатов."><span>Статистика Авито <span>3 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Существенно увеличить поток кандидатов для сети продуктовых магазинов в Саратовской и Ульяновской областях.</p><h4>Что я сделал</h4><p>Я подключился к продвижению вакансий в сентябре и нарастил поток обращений.</p><h4>Результат в цифрах</h4><p>Сентябрь: 783 контакта. 10 января – 10 февраля: 1 738 контактов по 146,4 ₽. По словам руководителя найма, доля закрытых позиций выросла с 80% до 98%.</p><h4>Что получил клиент</h4><p>По словам руководителя найма, сеть вышла на рекордный для неё уровень закрытия позиций.</p></div></details>
-          <span class="case-foot">Долю закрытых позиций сообщил руководитель найма.</span>
+        <article class="case" id="case-accounting" data-case-id="accounting" aria-label="Бухгалтерские услуги">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Бухгалтерские услуги</span>
+              <strong class="case-result">69 000 ₽</strong>
+              <span class="case-period">договоры в первый месяц</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>За 1–30 апреля получено 199 контактов по 106,1 ₽. По данным клиента, заключены долгосрочные договоры с пролонгацией.</p>
+              <h3>Задача клиента</h3><p>Привлекать клиентов на бухгалтерское сопровождение и долгосрочное сотрудничество.</p><h3>Что я сделал</h3><p>Я запустил продвижение бухгалтерских услуг на Авито. В первый месяц вышел на конверсию из просмотра в контакт 20,3%.</p><h3>Результат в цифрах</h3><p>1–30 апреля: 199 контактов по 106,1 ₽, конверсия 20,3%. По данным клиента, в первый месяц заключены долгосрочные договоры на 69 000 ₽ с пролонгацией.</p><h3>Что получил клиент</h3><p>В первый месяц клиент заключил долгосрочные договоры на сопровождение с пролонгацией.</p>
+              <p class="case-source">Сумма договоров первого месяца указана по данным клиента.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/accounting-01.png" data-gallery="accounting" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Бухгалтерские услуги, 1 снимок">
+            <img src="./assets/case-studies/accounting-01.png" width="1217" height="843" loading="lazy" decoding="async" alt="Бухгалтерские услуги: 1–30 апреля · 199 контактов по 106,1 ₽ · конверсия 20,3%. Снимок показывает обращения, данные о договорах сообщил клиент.">
+            <span>Статистика Авито <span>1 снимок ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="electricians-recruitment" aria-labelledby="case-electricians-recruitment-category case-electricians-recruitment-label">
-          <p class="case-category" id="case-electricians-recruitment-category">Найм электромонтажников</p>
-          <div class="case-number">588</div>
-          <h3 id="case-electricians-recruitment-label">контактов на вакансии</h3>
-          <p class="case-summary">7 мая – 11 июня 2026 года. Средняя стоимость контакта 206,9 ₽; объявления получили 14 365 просмотров.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/electricians-recruitment-03.jpg" data-gallery="electricians" data-gallery-index="2" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Найм электромонтажников, 4 снимка"><img src="./assets/case-studies/electricians-recruitment-03.jpg" width="1221" height="730" loading="lazy" decoding="async" alt="Найм электромонтажников: 7 мая – 11 июня 2026 · 588 контактов по 206,9 ₽. Включает предыдущие срезы."><span>Статистика Авито <span>4 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Увеличить поток кандидатов на вакансии электромонтажников.</p><h4>Что я сделал</h4><p>Я подключился к продвижению в мае и масштабировал поток обращений.</p><h4>Результат в цифрах</h4><p>7 мая – 11 июня 2026: 588 контактов по 206,9 ₽. За этот период объявления получили 14 365 просмотров, конверсия в контакт составила 4,1%.</p><h4>Что получил клиент</h4><p>Работодатель получил сотни обращений для дальнейшего отбора кандидатов на специализированные вакансии.</p></div></details>
-          <span class="case-foot">Периоды на снимках вложенные; контакты не складываются.</span>
+        <article class="case" id="case-furniture-novosibirsk" data-case-id="furniture-novosibirsk" aria-label="Готовая мебель · Новосибирск">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Готовая мебель · Новосибирск</span>
+              <strong class="case-result">608</strong>
+              <span class="case-period">контактов за два месяца</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>1 октября – 30 ноября. Средняя стоимость контакта 489,1 ₽, объявления получили 28 295 просмотров.</p>
+              <h3>Задача клиента</h3><p>Привлекать покупателей мебели в Новосибирске.</p><h3>Что я сделал</h3><p>Я продвигал мебельную компанию на Авито.</p><h3>Результат в цифрах</h3><p>1 октября – 30 ноября: 608 контактов по средней стоимости 489,1 ₽. Объявления получили 28 295 просмотров и 2 509 добавлений в избранное.</p><h3>Что получил клиент</h3><p>Компания получила более шестисот обращений за два месяца. Средняя стоимость контакта за весь этот период осталась ниже 500 ₽.</p>
+              <p class="case-source">Общий период и отдельные месяцы показаны разными снимками.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/furniture-novosibirsk-01.jpg" data-gallery="furniture" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Готовая мебель · Новосибирск, 3 снимка">
+            <img src="./assets/case-studies/furniture-novosibirsk-01.jpg" width="567" height="535" loading="lazy" decoding="async" alt="Готовая мебель · Новосибирск: 1 октября – 30 ноября · 608 контактов по 489,1 ₽ за два месяца.">
+            <span>Статистика Авито <span>3 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="ozon-recruitment" aria-labelledby="case-ozon-recruitment-category case-ozon-recruitment-label">
-          <p class="case-category" id="case-ozon-recruitment-category">Найм на склады Ozon</p>
-          <div class="case-number">29<small>%</small></div>
-          <h3 id="case-ozon-recruitment-label">снижение стоимости контакта</h3>
-          <p class="case-summary">124,1 ₽ до подключения и 88,1 ₽ после. За 29 августа – 3 сентября получено 1 263 контакта.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/ozon-recruitment-02.jpg" data-gallery="ozon" data-gallery-index="1" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Найм на склады Ozon, 2 снимка"><img src="./assets/case-studies/ozon-recruitment-02.jpg" width="987" height="569" loading="lazy" decoding="async" alt="Найм на склады Ozon: 29 августа – 3 сентября · после подключения: 1 263 контакта по 88,1 ₽. Около 29% ниже стоимость одного контакта."><span>Статистика Авито <span>2 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлекать кандидатов на складские вакансии с меньшей стоимостью обращения.</p><h4>Что я сделал</h4><p>Я подключился к продвижению в конце августа.</p><h4>Результат в цифрах</h4><p>За 7–21 августа стоимость контакта составляла 124,1 ₽. После подключения, за 29 августа – 3 сентября, получили 1 263 контакта по 88,1 ₽. Снижение стоимости контакта: около 29%.</p><h4>Что получил клиент</h4><p>После подключения стоимость контакта снизилась с 124,1 ₽ до 88,1 ₽. За 29 августа – 3 сентября получено 1 263 контакта.</p></div></details>
-          <span class="case-foot">Сравнивается стоимость одного контакта за периоды разной длительности.</span>
+        <article class="case" id="case-motorcycles" data-case-id="motorcycles" aria-label="Мототехника · Нижний Новгород и Владимир">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Мототехника · Нижний Новгород и Владимир</span>
+              <strong class="case-result">50%</strong>
+              <span class="case-period">рост продаж с 10 до 15</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>По данным клиента, продажи выросли с июля к августу. Стоимость контакта удержали в пределах 1 000 ₽ и добавили новую локацию.</p>
+              <h3>Задача клиента</h3><p>Удержать стоимость контакта в пределах 1 000 ₽ и развивать продажи мототехники.</p><h3>Что я сделал</h3><p>Я подключился к продвижению, добился участия в программе софинансирования Авито. При содействии менеджера площадки добавил Владимир к исходной локации в Нижнем Новгороде.</p><h3>Результат в цифрах</h3><p>Июль: 119 контактов по 999,3 ₽. 1–29 августа: 115 контактов по 924,6 ₽. По данным клиента, продажи выросли с 10 в июле до 15 в августе, то есть на 50%.</p><h3>Что получил клиент</h3><p>Задача по цене контакта выполнена. Вместе с продвижением клиент получил дополнительную географию присутствия и поддержку площадки через софинансирование.</p>
+              <p class="case-source">Продажи сообщил клиент; на снимках показаны контакты Авито.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/motorcycles-01.jpg" data-gallery="motorcycles" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Мототехника · Нижний Новгород и Владимир, 3 снимка">
+            <img src="./assets/case-studies/motorcycles-01.jpg" width="1231" height="821" loading="lazy" decoding="async" alt="Мототехника · Нижний Новгород и Владимир: 1–30 июня · 130 контактов по 626,6 ₽. Сводка аккаунта.">
+            <span>Статистика Авито <span>3 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="food-production-recruitment" aria-labelledby="case-food-production-recruitment-category case-food-production-recruitment-label">
-          <p class="case-category" id="case-food-production-recruitment-category">Найм для пищевого производства</p>
-          <div class="case-number">2 389</div>
-          <h3 id="case-food-production-recruitment-label">контактов по 76,9 ₽</h3>
-          <p class="case-summary">18 июня – 17 июля 2026 года. Продвигал вакансии комплектовщиков, грузчиков, сортировщиков и водителей.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/food-production-recruitment-01.jpg" data-gallery="foodproduction" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Найм для пищевого производства, 1 снимок"><img src="./assets/case-studies/food-production-recruitment-01.jpg" width="1218" height="794" loading="lazy" decoding="async" alt="Найм для пищевого производства: 18 июня – 17 июля 2026 · 2 389 контактов по 76,9 ₽ · 52 208 просмотров, конверсия 4,6%. Общая статистика группы вакансий."><span>Статистика Авито <span>1 снимок ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлекать сотрудников для производителя и поставщика полуфабрикатов сетевым ресторанам.</p><h4>Что я сделал</h4><p>Я продвигал складские вакансии комплектовщиков, грузчиков и сортировщиков, а также вакансии водителей категорий B, C и CE.</p><h4>Результат в цифрах</h4><p>18 июня – 17 июля 2026: 2 389 контактов по 76,9 ₽. Объявления набрали 52 208 просмотров; конверсия в контакт составила 4,6%.</p><h4>Что получил клиент</h4><p>Клиент получил большой поток обращений сразу по нескольким направлениям найма при средней стоимости контакта ниже 80 ₽.</p></div></details>
-          <span class="case-foot">Общий результат группы вакансий, а не каждой профессии отдельно.</span>
+        <article class="case" id="case-retail-recruitment" data-case-id="retail-recruitment" aria-label="Найм для сети продуктовых магазинов">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Найм для сети продуктовых магазинов</span>
+              <strong class="case-result">80→98%</strong>
+              <span class="case-period">доля закрытых позиций</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>Саратовская и Ульяновская области. Поток вырос с 783 контактов за сентябрь до 1 738 за 10 января – 10 февраля.</p>
+              <h3>Задача клиента</h3><p>Существенно увеличить поток кандидатов для сети продуктовых магазинов в Саратовской и Ульяновской областях.</p><h3>Что я сделал</h3><p>Я подключился к продвижению вакансий в сентябре и нарастил поток обращений.</p><h3>Результат в цифрах</h3><p>Сентябрь: 783 контакта. 10 января – 10 февраля: 1 738 контактов по 146,4 ₽. По словам руководителя найма, доля закрытых позиций выросла с 80% до 98%.</p><h3>Что получил клиент</h3><p>По словам руководителя найма, сеть вышла на рекордный для неё уровень закрытия позиций.</p>
+              <p class="case-source">Долю закрытых позиций сообщил руководитель найма.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/retail-recruitment-01.png" data-gallery="recruitment" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Найм для сети продуктовых магазинов, 3 снимка">
+            <img src="./assets/case-studies/retail-recruitment-01.png" width="1211" height="827" loading="lazy" decoding="async" alt="Найм для сети продуктовых магазинов: 1–30 сентября · 783 контакта по 153,7 ₽. На снимках показаны обращения кандидатов.">
+            <span>Статистика Авито <span>3 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="medical-equipment" aria-labelledby="case-medical-equipment-category case-medical-equipment-label">
-          <p class="case-category" id="case-medical-equipment-category">Медицинское оборудование · Самара</p>
-          <div class="case-number">38</div>
-          <h3 id="case-medical-equipment-label">контактов по 413,6 ₽</h3>
-          <p class="case-summary">1–21 октября. Перестроил объявления; по данным клиента, Авито стало каналом, который приносил продажи.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/medical-equipment-01.png" data-gallery="medical" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Медицинское оборудование · Самара, 4 снимка"><img src="./assets/case-studies/medical-equipment-01.png" width="1596" height="683" loading="lazy" decoding="async" alt="Медицинское оборудование · Самара: 1–21 октября · 38 контактов по 413,6 ₽ за три недели."><span>Статистика Авито <span>4 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Сделать Авито результативным каналом привлечения покупателей медицинского оборудования.</p><h4>Что я сделал</h4><p>Я перестроил объявления самарской компании по продаже медицинского оборудования.</p><h4>Результат в цифрах</h4><p>1–21 октября: 38 контактов по 413,6 ₽. В отдельном периоде 12 октября – 10 ноября: 49 контактов по 449,3 ₽.</p><h4>Что получил клиент</h4><p>По данным клиента, Авито стало источником продаж медицинского оборудования.</p></div></details>
-          <span class="case-foot">Продажи сообщены клиентом; пересекающиеся периоды не суммируются.</span>
+        <article class="case" id="case-electricians-recruitment" data-case-id="electricians-recruitment" aria-label="Найм электромонтажников">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Найм электромонтажников</span>
+              <strong class="case-result">588</strong>
+              <span class="case-period">контактов на вакансии</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>7 мая – 11 июня 2026 года. Средняя стоимость контакта 206,9 ₽; объявления получили 14 365 просмотров.</p>
+              <h3>Задача клиента</h3><p>Увеличить поток кандидатов на вакансии электромонтажников.</p><h3>Что я сделал</h3><p>Я подключился к продвижению в мае и масштабировал поток обращений.</p><h3>Результат в цифрах</h3><p>7 мая – 11 июня 2026: 588 контактов по 206,9 ₽. За этот период объявления получили 14 365 просмотров, конверсия в контакт составила 4,1%.</p><h3>Что получил клиент</h3><p>Работодатель получил сотни обращений для дальнейшего отбора кандидатов на специализированные вакансии.</p>
+              <p class="case-source">Периоды на снимках вложенные; контакты не складываются.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/electricians-recruitment-03.jpg" data-gallery="electricians" data-gallery-index="2" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Найм электромонтажников, 4 снимка">
+            <img src="./assets/case-studies/electricians-recruitment-03.jpg" width="1221" height="730" loading="lazy" decoding="async" alt="Найм электромонтажников: 7 мая – 11 июня 2026 · 588 контактов по 206,9 ₽. Включает предыдущие срезы.">
+            <span>Статистика Авито <span>4 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="industrial-equipment" aria-labelledby="case-industrial-equipment-category case-industrial-equipment-label">
-          <p class="case-category" id="case-industrial-equipment-category">Промышленные станки</p>
-          <div class="case-number">270</div>
-          <h3 id="case-industrial-equipment-label">контактов по 465,3 ₽</h3>
-          <p class="case-summary">16 января – 16 апреля. Продвигал продажу станков и услуги с использованием демонстрационного оборудования.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/industrial-equipment-01.png" data-gallery="industrial" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Промышленные станки, 1 снимок"><img src="./assets/case-studies/industrial-equipment-01.png" width="982" height="728" loading="lazy" decoding="async" alt="Промышленные станки: 16 января – 16 апреля · 270 контактов по 465,3 ₽ · 11 861 просмотр. Продажа станков и услуги с их использованием."><span>Статистика Авито <span>1 снимок ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлекать покупателей станков и заказы для демонстрационного оборудования, чтобы оно не простаивало.</p><h4>Что я сделал</h4><p>Для производителя станков с программным обеспечением, резидента Сколково, я объединил два направления: продажу оборудования и услуги с его использованием.</p><h4>Результат в цифрах</h4><p>16 января – 16 апреля: 270 контактов по 465,3 ₽. Объявления получили 11 861 просмотр.</p><h4>Что получил клиент</h4><p>Продвижение работало сразу на две бизнес-задачи: продажу станков и привлечение заказов на услуги. Демонстрационное оборудование получило отдельное направление продвижения.</p></div></details>
-          <span class="case-foot">Два направления продвижения внутри одного проекта.</span>
+        <article class="case" id="case-food-production-recruitment" data-case-id="food-production-recruitment" aria-label="Найм для пищевого производства">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Найм для пищевого производства</span>
+              <strong class="case-result">2 389</strong>
+              <span class="case-period">контактов по 76,9 ₽</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>18 июня – 17 июля 2026 года. Продвигал вакансии комплектовщиков, грузчиков, сортировщиков и водителей.</p>
+              <h3>Задача клиента</h3><p>Привлекать сотрудников для производителя и поставщика полуфабрикатов сетевым ресторанам.</p><h3>Что я сделал</h3><p>Я продвигал складские вакансии комплектовщиков, грузчиков и сортировщиков, а также вакансии водителей категорий B, C и CE.</p><h3>Результат в цифрах</h3><p>18 июня – 17 июля 2026: 2 389 контактов по 76,9 ₽. Объявления набрали 52 208 просмотров; конверсия в контакт составила 4,6%.</p><h3>Что получил клиент</h3><p>Клиент получил большой поток обращений сразу по нескольким направлениям найма при средней стоимости контакта ниже 80 ₽.</p>
+              <p class="case-source">Общий результат группы вакансий, а не каждой профессии отдельно.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/food-production-recruitment-01.jpg" data-gallery="foodproduction" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Найм для пищевого производства, 1 снимок">
+            <img src="./assets/case-studies/food-production-recruitment-01.jpg" width="1218" height="794" loading="lazy" decoding="async" alt="Найм для пищевого производства: 18 июня – 17 июля 2026 · 2 389 контактов по 76,9 ₽ · 52 208 просмотров, конверсия 4,6%. Общая статистика группы вакансий.">
+            <span>Статистика Авито <span>1 снимок ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="web-seo" aria-labelledby="case-web-seo-category case-web-seo-label">
-          <p class="case-category" id="case-web-seo-category">Разработка сайтов и SEO · Москва</p>
-          <div class="case-number">4,3<small>×</small></div>
-          <h3 id="case-web-seo-label">ниже стоимость контакта в аккаунте</h3>
-          <p class="case-summary">С 5 821,7 ₽ за 1–8 июня до 1 342,7 ₽ за 16–22 июня. Отдельное объявление давало обращения по 977,36 ₽.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/web-seo-03.jpg" data-gallery="webseo" data-gallery-index="2" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Разработка сайтов и SEO · Москва, 4 снимка"><img src="./assets/case-studies/web-seo-03.jpg" width="1182" height="664" loading="lazy" decoding="async" alt="Разработка сайтов и SEO · Москва: 16–22 июня · сводка аккаунта: 17 контактов по 1 342,7 ₽. Стоимость одного контакта более чем в четыре раза ниже первого среза."><span>Статистика Авито <span>4 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Снизить стоимость обращения на разработку сайтов и SEO-продвижение.</p><h4>Что я сделал</h4><p>Я подключился к продвижению услуг клиента на Авито.</p><h4>Результат в цифрах</h4><p>До начала работы, 1–8 июня: 5 821,7 ₽ за контакт. 16–22 июня: 17 контактов по 1 342,7 ₽. Отдельное объявление за 17–23 июня: 13 контактов по 977,36 ₽ при конверсии 21,31%.</p><h4>Что получил клиент</h4><p>В сводке аккаунта стоимость контакта снизилась с 5 821,7 ₽ до 1 342,7 ₽ между указанными периодами. Отдельное объявление за 17–23 июня получило 13 контактов по 977,36 ₽.</p></div></details>
-          <span class="case-foot">977,36 ₽ и конверсия 21,31% относятся только к отдельному объявлению.</span>
+        <article class="case" id="case-industrial-equipment" data-case-id="industrial-equipment" aria-label="Промышленные станки">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Промышленные станки</span>
+              <strong class="case-result">270</strong>
+              <span class="case-period">контактов по 465,3 ₽</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>16 января – 16 апреля. Продвигал продажу станков и услуги с использованием демонстрационного оборудования.</p>
+              <h3>Задача клиента</h3><p>Привлекать покупателей станков и заказы для демонстрационного оборудования, чтобы оно не простаивало.</p><h3>Что я сделал</h3><p>Для производителя станков с программным обеспечением, резидента Сколково, я объединил два направления: продажу оборудования и услуги с его использованием.</p><h3>Результат в цифрах</h3><p>16 января – 16 апреля: 270 контактов по 465,3 ₽. Объявления получили 11 861 просмотр.</p><h3>Что получил клиент</h3><p>Продвижение работало сразу на две бизнес-задачи: продажу станков и привлечение заказов на услуги. Демонстрационное оборудование получило отдельное направление продвижения.</p>
+              <p class="case-source">Два направления продвижения внутри одного проекта.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/industrial-equipment-01.png" data-gallery="industrial" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Промышленные станки, 1 снимок">
+            <img src="./assets/case-studies/industrial-equipment-01.png" width="982" height="728" loading="lazy" decoding="async" alt="Промышленные станки: 16 января – 16 апреля · 270 контактов по 465,3 ₽ · 11 861 просмотр. Продажа станков и услуги с их использованием.">
+            <span>Статистика Авито <span>1 снимок ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="math-tutor" aria-labelledby="case-math-tutor-category case-math-tutor-label">
-          <p class="case-category" id="case-math-tutor-category">Репетитор по математике</p>
-          <div class="case-number">78</div>
-          <h3 id="case-math-tutor-label">контактов, расписание заполнено</h3>
-          <p class="case-summary">3 апреля – 3 июня. Свободные часы заняли постоянные занятия с учениками; затем заработали рекомендации.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/math-tutor-01.jpg" data-gallery="mathtutor" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Репетитор по математике, 1 снимок"><img src="./assets/case-studies/math-tutor-01.jpg" width="1229" height="696" loading="lazy" decoding="async" alt="Репетитор по математике: 3 апреля – 3 июня · 78 контактов, 1 092 просмотра, конверсия 7,1%. Данные о расписании и постоянных занятиях сообщил клиент."><span>Статистика Авито <span>1 снимок ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлечь учеников и занять свободные часы в расписании.</p><h4>Что я сделал</h4><p>Я продвигал индивидуальные занятия по математике на Авито.</p><h4>Результат в цифрах</h4><p>3 апреля – 3 июня: 78 контактов. По итогам работы репетитор полностью заполнил свободное время постоянными занятиями с учениками.</p><h4>Что получил клиент</h4><p>Задача была решена в понятном для клиента результате: свободных мест в расписании не осталось. Затем заработали рекомендации, и на момент описания кейса дальнейшее продвижение на Авито уже не требовалось.</p></div></details>
-          <span class="case-foot">Заполненное расписание описывает результат на момент кейса.</span>
+        <article class="case" id="case-web-seo" data-case-id="web-seo" aria-label="Разработка сайтов и SEO · Москва">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Разработка сайтов и SEO · Москва</span>
+              <strong class="case-result">4,3×</strong>
+              <span class="case-period">ниже стоимость контакта в аккаунте</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>С 5 821,7 ₽ за 1–8 июня до 1 342,7 ₽ за 16–22 июня. Отдельное объявление давало обращения по 977,36 ₽.</p>
+              <h3>Задача клиента</h3><p>Снизить стоимость обращения на разработку сайтов и SEO-продвижение.</p><h3>Что я сделал</h3><p>Я подключился к продвижению услуг клиента на Авито.</p><h3>Результат в цифрах</h3><p>До начала работы, 1–8 июня: 5 821,7 ₽ за контакт. 16–22 июня: 17 контактов по 1 342,7 ₽. Отдельное объявление за 17–23 июня: 13 контактов по 977,36 ₽ при конверсии 21,31%.</p><h3>Что получил клиент</h3><p>В сводке аккаунта стоимость контакта снизилась с 5 821,7 ₽ до 1 342,7 ₽ между указанными периодами. Отдельное объявление за 17–23 июня получило 13 контактов по 977,36 ₽.</p>
+              <p class="case-source">977,36 ₽ и конверсия 21,31% относятся только к отдельному объявлению.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/web-seo-03.jpg" data-gallery="webseo" data-gallery-index="2" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Разработка сайтов и SEO · Москва, 4 снимка">
+            <img src="./assets/case-studies/web-seo-03.jpg" width="1182" height="664" loading="lazy" decoding="async" alt="Разработка сайтов и SEO · Москва: 16–22 июня · сводка аккаунта: 17 контактов по 1 342,7 ₽. Стоимость одного контакта более чем в четыре раза ниже первого среза.">
+            <span>Статистика Авито <span>4 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="semitrailers" aria-labelledby="case-semitrailers-category case-semitrailers-label">
-          <p class="case-category" id="case-semitrailers-category">Полуприцепы · Продажа спецтехники</p>
-          <div class="case-number">13</div>
-          <h3 id="case-semitrailers-label">продаж за май</h3>
-          <p class="case-summary">По данным клиента, новый канал дал 9 продаж в апреле и 13 в мае при среднем чеке около 4 млн ₽.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/semitrailers-02.png" data-gallery="machinery" data-gallery-index="1" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Полуприцепы · Продажа спецтехники, 3 снимка"><img src="./assets/case-studies/semitrailers-02.png" width="1225" height="768" loading="lazy" decoding="async" alt="Полуприцепы · Продажа спецтехники: 1–31 мая 2025 · 44 контакта по 4 989,5 ₽. На снимке 13 целевых действий; 13 продаж за май отдельно подтверждены клиентом."><span>Статистика Авито <span>3 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Запустить новый канал продаж для компании, которая раньше не работала на Авито.</p><h4>Что я сделал</h4><p>Я подключился к продвижению в апреле и начал получать обращения с площадки.</p><h4>Результат в цифрах</h4><p>По данным клиента: 9 продаж в апреле и 13 в мае. Средний чек около 4 млн ₽. Стоимость привлечения одной продажи около 50 000 ₽ с учётом продвижения, моей работы и зарплаты менеджера.</p><h4>Что получил клиент</h4><p>Новый канал принёс сделки, по данным клиента. В стоимость одной продажи входили продвижение, моя работа и зарплата менеджера.</p></div></details>
-          <span class="case-foot">Около 50 000 ₽ на продажу с учётом продвижения, моей работы и зарплаты менеджера.</span>
+        <article class="case" id="case-math-tutor" data-case-id="math-tutor" aria-label="Репетитор по математике">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Репетитор по математике</span>
+              <strong class="case-result">78</strong>
+              <span class="case-period">контактов, расписание заполнено</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>3 апреля – 3 июня. Свободные часы заняли постоянные занятия с учениками; затем заработали рекомендации.</p>
+              <h3>Задача клиента</h3><p>Привлечь учеников и занять свободные часы в расписании.</p><h3>Что я сделал</h3><p>Я продвигал индивидуальные занятия по математике на Авито.</p><h3>Результат в цифрах</h3><p>3 апреля – 3 июня: 78 контактов. По итогам работы репетитор полностью заполнил свободное время постоянными занятиями с учениками.</p><h3>Что получил клиент</h3><p>Задача была решена в понятном для клиента результате: свободных мест в расписании не осталось. Затем заработали рекомендации, и на момент описания кейса дальнейшее продвижение на Авито уже не требовалось.</p>
+              <p class="case-source">Заполненное расписание описывает результат на момент кейса.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/math-tutor-01.jpg" data-gallery="mathtutor" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Репетитор по математике, 1 снимок">
+            <img src="./assets/case-studies/math-tutor-01.jpg" width="1229" height="696" loading="lazy" decoding="async" alt="Репетитор по математике: 3 апреля – 3 июня · 78 контактов, 1 092 просмотра, конверсия 7,1%. Данные о расписании и постоянных занятиях сообщил клиент.">
+            <span>Статистика Авито <span>1 снимок ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="online-business-lawyer" aria-labelledby="case-online-business-lawyer-category case-online-business-lawyer-label">
-          <p class="case-category" id="case-online-business-lawyer-category">Юрист для онлайн-бизнеса</p>
-          <div class="case-number">1,5<small>×</small></div>
-          <h3 id="case-online-business-lawyer-label">доход к стартовым затратам</h3>
-          <p class="case-summary">По данным клиента, доход первого месяца в полтора раза превысил расходы на продвижение и мою работу.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/online-business-lawyer-01.png" data-gallery="onlinelawyer" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Юрист для онлайн-бизнеса, 1 снимок"><img src="./assets/case-studies/online-business-lawyer-01.png" width="1231" height="751" loading="lazy" decoding="async" alt="Юрист для онлайн-бизнеса: 7 марта – 6 апреля 2026 · 18 637,34 ₽ собственных средств на площадке и 17 364,66 ₽ бонусами. Снимок показывает расходы, а не контакты или доход; соотношение дохода и затрат сообщил клиент."><span>Статистика Авито <span>1 снимок ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Запустить Авито как новый источник клиентов на юридические услуги для онлайн-бизнеса.</p><h4>Что я сделал</h4><p>Я продвигал договоры-оферты, политику конфиденциальности и другие юридические услуги. Для запуска использовал программу софинансирования Авито.</p><h4>Результат в цифрах</h4><p>7 марта – 6 апреля 2026: 18 637,34 ₽ собственных средств на площадке и 17 364,66 ₽ использованных бонусов. По данным клиента, в первый месяц заработанная сумма в 1,5 раза превысила расходы на продвижение и мою работу.</p><h4>Что получил клиент</h4><p>После запуска клиенту понадобились помощники для обработки обращений и дальнейшего развития канала.</p></div></details>
-          <span class="case-foot">Доход и состав затрат запуска указаны по данным клиента.</span>
+        <article class="case" id="case-semitrailers" data-case-id="semitrailers" aria-label="Полуприцепы · Продажа спецтехники">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Полуприцепы · Продажа спецтехники</span>
+              <strong class="case-result">13</strong>
+              <span class="case-period">продаж за май</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>По данным клиента, новый канал дал 9 продаж в апреле и 13 в мае при среднем чеке около 4 млн ₽.</p>
+              <h3>Задача клиента</h3><p>Запустить новый канал продаж для компании, которая раньше не работала на Авито.</p><h3>Что я сделал</h3><p>Я подключился к продвижению в апреле и начал получать обращения с площадки.</p><h3>Результат в цифрах</h3><p>По данным клиента: 9 продаж в апреле и 13 в мае. Средний чек около 4 млн ₽. Стоимость привлечения одной продажи около 50 000 ₽ с учётом продвижения, моей работы и зарплаты менеджера.</p><h3>Что получил клиент</h3><p>Новый канал принёс сделки, по данным клиента. В стоимость одной продажи входили продвижение, моя работа и зарплата менеджера.</p>
+              <p class="case-source">Около 50 000 ₽ на продажу с учётом продвижения, моей работы и зарплаты менеджера.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/semitrailers-02.png" data-gallery="machinery" data-gallery-index="1" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Полуприцепы · Продажа спецтехники, 3 снимка">
+            <img src="./assets/case-studies/semitrailers-02.png" width="1225" height="768" loading="lazy" decoding="async" alt="Полуприцепы · Продажа спецтехники: 1–31 мая 2025 · 44 контакта по 4 989,5 ₽. На снимке 13 целевых действий; 13 продаж за май отдельно подтверждены клиентом.">
+            <span>Статистика Авито <span>3 снимка ↗</span></span>
+          </a>
         </article>
-        <article class="case" data-case-id="bankruptcy-law" aria-labelledby="case-bankruptcy-law-category case-bankruptcy-law-label">
-          <p class="case-category" id="case-bankruptcy-law-category">Банкротство и реструктуризация</p>
-          <div class="case-number">175</div>
-          <h3 id="case-bankruptcy-law-label">контактов при конверсии 10,5%</h3>
-          <p class="case-summary">11 октября – 10 ноября. Средняя стоимость контакта 236,8 ₽; обращения пришли из 1 669 просмотров.</p>
-          <div class="case-evidence"><a class="case-preview" href="./assets/case-studies/bankruptcy-law-01.jpg" data-gallery="bankruptcylaw" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Банкротство и реструктуризация, 2 снимка"><img src="./assets/case-studies/bankruptcy-law-01.jpg" width="1228" height="668" loading="lazy" decoding="async" alt="Банкротство и реструктуризация: 11 октября – 10 ноября · статистика клиента: 175 контактов по 236,8 ₽, конверсия 10,5%."><span>Статистика Авито <span>2 снимка ↗</span></span></a></div>
-          <details class="case-story"><summary>Подробнее о кейсе</summary><div class="case-story-body"><h4>Задача клиента</h4><p>Привлекать обращения по банкротству и реструктуризации кредитов и долгов.</p><h4>Что я сделал</h4><p>Я продвигал юридические услуги на Авито.</p><h4>Результат в цифрах</h4><p>11 октября – 10 ноября: 175 контактов по 236,8 ₽. Из 1 669 просмотров в контакт перешли 10,5%.</p><h4>Что получил клиент</h4><p>Для направления с длинным циклом принятия решения сформирован поток обращений. Клиент получил потенциальных заказчиков, с которыми можно продолжать работу по сложным юридическим вопросам.</p></div></details>
-          <span class="case-foot">Контакты потенциальных клиентов по юридическим услугам.</span>
+        <article class="case" id="case-online-business-lawyer" data-case-id="online-business-lawyer" aria-label="Юрист для онлайн-бизнеса">
+          <details class="case-story">
+            <summary>
+              <span class="case-name">Юрист для онлайн-бизнеса</span>
+              <strong class="case-result">1,5×</strong>
+              <span class="case-period">доход к стартовым затратам</span>
+              <span class="case-action"><span class="case-open">Смотреть кейс</span><span class="case-close">Свернуть кейс</span><span aria-hidden="true">↓</span></span>
+            </summary>
+            <div class="case-story-body">
+              <p>По данным клиента, доход первого месяца в полтора раза превысил расходы на продвижение и мою работу.</p>
+              <h3>Задача клиента</h3><p>Запустить Авито как новый источник клиентов на юридические услуги для онлайн-бизнеса.</p><h3>Что я сделал</h3><p>Я продвигал договоры-оферты, политику конфиденциальности и другие юридические услуги. Для запуска использовал программу софинансирования Авито.</p><h3>Результат в цифрах</h3><p>7 марта – 6 апреля 2026: 18 637,34 ₽ собственных средств на площадке и 17 364,66 ₽ использованных бонусов. По данным клиента, в первый месяц заработанная сумма в 1,5 раза превысила расходы на продвижение и мою работу.</p><h3>Что получил клиент</h3><p>После запуска клиенту понадобились помощники для обработки обращений и дальнейшего развития канала.</p>
+              <p class="case-source">Доход и состав затрат запуска указаны по данным клиента.</p>
+            </div>
+          </details>
+          <a class="case-preview" href="./assets/case-studies/online-business-lawyer-01.png" data-gallery="onlinelawyer" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть статистику Авито: Юрист для онлайн-бизнеса, 1 снимок">
+            <img src="./assets/case-studies/online-business-lawyer-01.png" width="1231" height="751" loading="lazy" decoding="async" alt="Юрист для онлайн-бизнеса: 7 марта – 6 апреля 2026 · 18 637,34 ₽ собственных средств на площадке и 17 364,66 ₽ бонусами. Снимок показывает расходы, а не контакты или доход; соотношение дохода и затрат сообщил клиент.">
+            <span>Статистика Авито <span>1 снимок ↗</span></span>
+          </a>
         </article>
       </div>
-      <input class="case-scrollbar" id="cases-scrollbar" type="range" min="0" max="0" value="0" aria-label="Прокрутить кейсы" aria-controls="cases-track" hidden>
-      <button class="case-view-toggle case-view-toggle--bottom" type="button" id="cases-view-collapse" aria-controls="cases-track" hidden>Свернуть список кейсов</button>
-      <p class="sr-only" id="cases-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
-      <p class="case-note">Это результаты отдельных проектов за указанные периоды. Продажи, договоры, доход и закрытие позиций приведены по данным клиентов. Показатели вашего бизнеса зависят от спроса, предложения, бюджета и обработки обращений.</p>
-      <div class="cases-contact"><div><h3>Обсудим вашу задачу</h3><p>Расскажите, что нужно бизнесу: обращения, продажи, загрузка специалистов или сотрудники. Я предложу подход к продвижению и буду лично контролировать работу над проектом.</p></div><a class="button button-primary" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Обсудить мой проект <span aria-hidden="true">↗</span></a></div>
+      <div id="cases-end" hidden>
+        <button class="case-view-toggle" type="button" id="cases-view-collapse" aria-controls="cases-track">Свернуть список кейсов</button>
+        <p>Показатели относятся к указанным периодам. Данные о продажах, договорах, доходе и закрытии вакансий предоставили клиенты.</p>
+      </div>
     </div></section>
     <!-- CASES:END -->
+    <svg class="section-wave" viewBox="0 0 1440 58" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="to-packages"><stop stop-color="#ffb478"/><stop offset=".5" stop-color="#99c5ec"/><stop offset="1" stop-color="#ffb478"/></linearGradient>
+      </defs>
+      <rect width="1440" height="58" fill="#edf3f7"/>
+      <path d="M0 26Q192 59 418 29T892 23T1440 27V58H0Z" fill="#fff"/>
+      <path d="M0 26Q192 59 418 29T892 23T1440 27" fill="none" stroke="url(#to-packages)" stroke-width="2"/>
+    </svg>
 
-    <section class="section container" id="services" aria-labelledby="services-title">
-      <div class="section-heading"><div><h2 id="services-title">Услуги агентства</h2></div><a class="text-link" href="#calculator">Все услуги и цены <span aria-hidden="true">↗</span></a></div>
-      <div class="service-directions">
-        <a href="#calculator" data-category="Аналитика и стратегия"><span class="direction-index">01</span><h3>Разобраться<br>и спланировать</h3><p>Аудит аккаунта, анализ спроса и конкурентов, стратегия и медиаплан.</p><span class="direction-link">Аналитика и стратегия <span aria-hidden="true">↗</span></span></a>
-        <a href="#calculator" data-category="Контент и оформление"><span class="direction-index">02</span><h3>Упаковать<br>предложение</h3><p>Тексты объявлений, креативы, баннеры, видео и оформление профиля.</p><span class="direction-link">Контент и оформление <span aria-hidden="true">↗</span></span></a>
-        <a href="#calculator" data-category="Размещение и продвижение"><span class="direction-index">03</span><h3>Запустить<br>продвижение</h3><p>Размещение, автозагрузка, рекламные настройки и работа с бюджетом.</p><span class="direction-link">Размещение и продвижение <span aria-hidden="true">↗</span></span></a>
-        <a href="#calculator" data-category="Сопровождение и автоматизация"><span class="direction-index">04</span><h3>Развивать<br>и улучшать</h3><p>Мониторинг, отчётность, скрипты переписки, аудит обработки лидов и автоответчики.</p><span class="direction-link">Сопровождение <span aria-hidden="true">↗</span></span></a>
+    <section class="pricing" id="packages" aria-labelledby="packages-title">
+      <div class="container">
+        <div class="pricing-heading">
+          <div>
+            <p class="section-label">03 / Ежемесячное ведение</p>
+            <h2 id="packages-title">Подберите пакет по масштабу</h2>
+            <p class="pricing-lead">Одно объявление в одном городе — одно размещение. Цены указаны за один аккаунт.</p>
+          </div>
+          <svg class="pricing-steps" viewBox="0 0 270 112" fill="none" aria-hidden="true">
+            <path d="M7 103H66V70H124V39H180V10H262" stroke="#ffe8d4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <g stroke="#b86a30" stroke-width="2.25" fill="#fff">
+              <path d="M7 103H66V70H124V39H180V10H262" fill="none"/>
+              <circle cx="66" cy="70" r="5"/><circle cx="124" cy="39" r="5"/>
+              <circle cx="180" cy="10" r="5"/><circle cx="262" cy="10" r="5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="rate-list" role="group" aria-label="Выбрать пакет для расчёта">
+          <div class="rate-columns" aria-hidden="true">
+            <span>Пакет</span><span>Объём работ</span><span>Кому подойдёт</span><span>Цена в месяц</span>
+          </div>
+          <div id="monthly-rates"></div>
+        </div>
+        <div class="pricing-scope">
+          <h3>Что входит во все пакеты</h3>
+          <p>На старте анализируем спрос, аудиторию и конкурентов. Разрабатываем стратегию, оформляем профиль и баннеры, пишем тексты, создаём креативы по вашим фото и ведём объявления.</p>
+          <p>Раз в месяц повторяем анализ конкурентов. Каждую неделю присылаем отчёт с разбором предыдущей стратегии и планом изменений.</p>
+          <p>Рекламный бюджет оплачивается отдельно. Для массового размещения вы предоставляете фотографии, разложенные по позициям, и полные характеристики. Если материалов нет или их нужно разобрать, составим отдельную смету.</p>
+          <p>Для нескольких аккаунтов, разных направлений бизнеса или объёма свыше 8 000 размещений <a data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">рассчитаем стоимость индивидуально</a>.</p>
+        </div>
       </div>
     </section>
 
-    <section class="calculator-section" id="calculator" aria-labelledby="calculator-title"><div class="container">
-      <div class="section-heading"><div><h2 id="calculator-title">Калькулятор стоимости</h2></div><p class="calculator-intro">Запуск оплачивается разово, ведение — ежемесячно. Можно выбрать один этап, оба или отдельную услугу.<a class="calculator-help-link" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Помочь с выбором формата? <span aria-hidden="true">↗</span></a></p></div>
-      <div class="calculator-layout" id="calculator-layout" hidden>
-        <div class="calculator-workspace">
-          <a class="estimate-quick" id="estimate-quick" href="#estimate" hidden>
-            <span>Первый месяц <strong id="total-quick">0 ₽</strong></span>
-            <span class="estimate-quick-action">К смете <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></span>
+    <svg class="section-wave" viewBox="0 0 1440 58" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="to-estimate"><stop stop-color="#ffb478"/><stop offset=".5" stop-color="#99c5ec"/><stop offset="1" stop-color="#ffb478"/></linearGradient>
+      </defs>
+      <rect width="1440" height="58" fill="#fff"/>
+      <path d="M0 38Q204 0 447 26T937 25T1440 21V58H0Z" fill="#edf3f7"/>
+      <path d="M0 38Q204 0 447 26T937 25T1440 21" fill="none" stroke="url(#to-estimate)" stroke-width="2"/>
+    </svg>
+
+    <section class="calculator-section" id="calculator" aria-labelledby="calculator-title">
+      <div class="container">
+        <div class="pricing-heading">
+          <div>
+            <p class="section-label">04 / Расчёт</p>
+            <h2 id="calculator-title" tabindex="-1">Калькулятор стоимости</h2>
+            <p class="pricing-lead">Выберите ежемесячное ведение, разовый запуск или отдельные услуги.</p>
+          </div>
+          <svg class="pricing-formula" viewBox="0 0 248 60" fill="none" aria-hidden="true">
+            <rect x="1" y="2" width="56" height="54" rx="11" stroke="#7097bf" fill="#e1edfa"/>
+            <use href="./assets/brand/agency-icons.svg#estimate" x="13" y="13" width="32" height="32" color="#315b9a"/>
+            <circle cx="86" cy="29" r="13" stroke="#69adac" fill="#e4f3f2" stroke-width="2"/>
+            <path d="M80 29h12m-6-6v12" stroke="#337e80" stroke-linecap="round" stroke-width="2"/>
+            <rect x="116" y="2" width="56" height="54" rx="11" stroke="#dc7c36" fill="#fff2e4"/>
+            <use href="./assets/brand/agency-icons.svg#weekly" x="128" y="13" width="32" height="32" color="#315b9a"/>
+            <path d="M191 29H243m-10-9 10 9-10 9" stroke="#7695a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="calculator-layout" id="calculator-layout" hidden>
+          <div class="calculator-workspace">
+            <a class="estimate-quick" id="estimate-quick" href="#estimate" hidden>
+              <span>Первый месяц <strong id="total-quick">0 ₽</strong></span>
+              <span>К смете ↓</span>
+            </a>
+            <div class="mode-switch" id="services" role="group" aria-label="Способ расчёта">
+              <button type="button" data-mode="packages" aria-pressed="true" aria-controls="packages-panel">Пакеты и запуск</button>
+              <button type="button" data-mode="services" aria-pressed="false" aria-controls="services-panel">Отдельные услуги <span id="service-count"></span></button>
+            </div>
+            <p class="calculator-mode-note" id="calculator-mode-note" hidden></p>
+            <div id="packages-panel"><div id="package-options"></div></div>
+            <div id="services-panel" hidden>
+              <div class="search-box">
+                <svg width="20" height="20" aria-hidden="true"><use href="./assets/brand/agency-icons.svg#search"></use></svg>
+                <input id="service-search" type="search" placeholder="Найти услугу" aria-label="Поиск услуг">
+                <button type="button" id="clear-search" aria-label="Очистить поиск" hidden>×</button>
+              </div>
+              <p class="quantity-help">Укажите количество в единицах, указанных у услуги. Для ежемесячных работ — за один месяц.</p>
+              <p id="search-status" class="sr-only" role="status"></p>
+              <div id="service-options"></div>
+              <p id="no-results" class="no-results" hidden>Ничего не нашлось. Попробуйте другое название или очистите поиск.</p>
+            </div>
+          </div>
+          <aside class="estimate" id="estimate" aria-labelledby="estimate-title" tabindex="-1">
+            <div class="estimate-header">
+              <h3 id="estimate-title" tabindex="-1">Ваша смета</h3>
+              <button type="button" id="reset-estimate" aria-label="Сбросить текущий расчёт" disabled>Сбросить</button>
+            </div>
+            <div id="estimate-selection"></div>
+            <div class="estimate-totals">
+              <div><span>Разовые работы</span><strong id="total-onetime">0 ₽</strong></div>
+              <div><span>Ежемесячно</span><strong id="total-monthly">0 ₽</strong></div>
+              <div class="estimate-main"><span>Первый месяц</span><strong id="total-first">0 ₽</strong></div>
+            </div>
+            <p class="sr-only" id="estimate-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+            <p id="estimate-status" class="estimate-status" role="status"></p>
+            <div id="estimate-actions" hidden>
+              <button type="button" class="button button-primary copy-button" id="copy-estimate" disabled>Скопировать расчёт</button>
+              <a class="button button-outline" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Обсудить ВКонтакте</a>
+              <p id="copy-status" class="copy-status" role="status"></p>
+              <details class="manual-copy" id="manual-copy" hidden>
+                <summary>Открыть текст расчёта</summary>
+                <label class="sr-only" for="estimate-text">Текст предварительного расчёта</label>
+                <textarea id="estimate-text" readonly rows="9"></textarea>
+              </details>
+            </div>
+          </aside>
+        </div>
+        <noscript><p>Для расчёта включите JavaScript или <a href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">обсудите стоимость ВКонтакте</a>.</p></noscript>
+      </div>
+    </section>
+    <svg class="section-wave" viewBox="0 0 1440 58" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="to-profile"><stop stop-color="#ffb478"/><stop offset=".5" stop-color="#99c5ec"/><stop offset="1" stop-color="#ffb478"/></linearGradient>
+      </defs>
+      <rect width="1440" height="58" fill="#edf3f7"/>
+      <path d="M0 21Q188 54 414 26T895 28T1440 23V58H0Z" fill="#fff"/>
+      <path d="M0 21Q188 54 414 26T895 28T1440 23" fill="none" stroke="url(#to-profile)" stroke-width="2"/>
+    </svg>
+
+    <section class="profile-section" id="about" aria-labelledby="about-title">
+      <div class="container profile-grid">
+        <div class="profile-copy">
+          <p class="section-label">05 / Обо мне</p>
+          <h2 id="about-title">Артур Гатин</h2>
+          <p>Руковожу агентством по продвижению на Авито. Вместе с предпринимателями разбираю, какие объявления приводят клиентов и что происходит после первого звонка или сообщения.</p>
+          <p>Я сам организовал первую в Оренбурге конференцию, посвящённую Авито. На неё приехали предприниматели со всей Оренбургской области. В зале собралось <strong>150 человек</strong>.</p>
+        </div>
+        <svg class="profile-route" viewBox="0 0 145 210" fill="none" aria-hidden="true">
+          <linearGradient id="conference-route" x2="1" y2="1">
+            <stop stop-color="#fa913b"/><stop offset=".58" stop-color="#91b9e5"/><stop offset="1" stop-color="#efac76"/>
+          </linearGradient>
+          <path d="M8 188C45 169 4 118 66 128S113 112 139 18" stroke="url(#conference-route)" stroke-width="2.5"/>
+          <path d="M12 194C53 172 14 127 66 137S119 126 143 43" stroke="#e9ccb5" stroke-width="1.5"/>
+          <circle cx="8" cy="188" r="5" stroke="#438a93" stroke-width="2.5" fill="#fff"/>
+          <use href="./assets/brand/agency-icons.svg#geo" x="68" y="46" width="45" height="45" color="#315b9a"/>
+        </svg>
+        <figure class="profile-picture">
+          <a href="./assets/people/artur-speaking-574.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото выступления Артура Гатина в Оренбурге целиком">
+            <img src="./assets/people/artur-speaking-574.webp" srcset="./assets/people/artur-speaking-400.webp 400w, ./assets/people/artur-speaking-574.webp 574w" sizes="(max-width: 512px) 74vw, (max-width: 768px) 58vw, (max-width: 992px) 36vw, (max-width: 1440px) 32vw, 462px" width="574" height="1280" loading="lazy" decoding="async" alt="Артур Гатин с микрофоном выступает перед предпринимателями на конференции по Авито в Оренбурге">
           </a>
-          <div class="mode-switch" role="group" aria-label="Способ расчёта"><button type="button" data-mode="packages" aria-pressed="true" aria-controls="packages-panel">Готовые пакеты</button><button type="button" data-mode="services" aria-pressed="false" aria-controls="services-panel">Отдельные услуги <span id="service-count"></span></button></div>
-          <p class="calculator-mode-note" id="calculator-mode-note" hidden></p>
-          <div id="packages-panel"><div id="package-options"></div><p class="calculator-help"><span aria-hidden="true">↗</span> Несколько аккаунтов или задача за пределами лимитов? <a data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Обсудим отдельную смету.</a></p></div>
-          <div id="services-panel" hidden>
-            <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input id="service-search" type="search" placeholder="Найти услугу: аудит, креативы, отчёт…" aria-label="Поиск услуг"><button type="button" id="clear-search" aria-label="Очистить поиск" hidden>×</button></label>
-            <p class="quantity-help">Количество считается в единицах, указанных у услуги. Для ежемесячных работ — за один месяц.</p>
-            <p id="search-status" class="sr-only" role="status"></p>
-            <div id="service-options"></div><p id="no-results" class="no-results" hidden>Ничего не нашлось. Попробуйте другое название или очистите поиск.</p>
-          </div>
-        </div>
-        <aside class="estimate" id="estimate" aria-labelledby="estimate-title" tabindex="-1">
-          <div class="estimate-header"><h3 id="estimate-title" tabindex="-1">Ваша смета</h3><button type="button" id="reset-estimate" aria-label="Сбросить текущий расчёт">Сбросить</button></div>
-          <div id="estimate-selection"><p class="estimate-empty">Выберите пакет или услуги — здесь появится ваш расчёт.</p></div>
-          <div class="estimate-totals"><div><span>Разовые работы</span><strong id="total-onetime">0 ₽</strong></div><div><span>Ежемесячно</span><strong id="total-monthly">0 ₽</strong></div><div class="estimate-main"><span>Первый месяц</span><strong id="total-first">0 ₽</strong></div></div>
-          <p class="sr-only" id="estimate-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
-          <p class="estimate-month-note">Разовые работы + один месяц ведения.</p>
-          <p id="estimate-status" class="estimate-status" role="status" aria-live="polite">Расчёт предварительный. Итоговую стоимость согласуем после обсуждения задачи.</p>
-          <div class="budget-note"><span aria-hidden="true">+</span><p>Рекламный бюджет Авито и сторонние сервисы оплачиваются отдельно.</p></div>
-          <button type="button" class="button button-primary copy-button" id="copy-estimate" disabled>Скопировать расчёт <span aria-hidden="true">⧉</span></button>
-          <a class="button button-outline" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Обсудить ВКонтакте <span aria-hidden="true">↗</span></a>
-          <p id="copy-status" class="copy-status" role="status"></p>
-          <details class="manual-copy" id="manual-copy" hidden><summary>Открыть текст расчёта</summary><label class="sr-only" for="estimate-text">Текст предварительного расчёта</label><textarea id="estimate-text" readonly rows="9"></textarea><p>Можно выделить текст и скопировать его вручную.</p></details>
-        </aside>
+          <figcaption><strong>Выступаю на областной конференции по Авито</strong> Оренбург, 2025 год</figcaption>
+        </figure>
       </div>
-      <noscript><p class="calculator-help">Для расчёта включите JavaScript или <a href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">обсудите стоимость ВКонтакте</a>.</p></noscript>
-    </div></section>
-
-    <section class="section about container" id="about" aria-labelledby="about-title">
-      <div><h2 id="about-title">Сначала разбираюсь<br>в вашем бизнесе.<br><span class="muted">Потом — в кабинете.</span></h2></div>
-      <div class="about-copy"><p class="lead">Объявление — только часть системы. Важно, что вы предлагаете, кто это ищет и что происходит после первого сообщения.</p><p>Я руковожу собственным агентством и работаю с проектами в услугах, найме, промышленном оборудовании, спецтехнике и других нишах. Мои сильные стороны — аналитика, разборы аккаунтов и обучение.</p><p>Если вижу, что площадка не подходит вашей задаче, скажу об этом. В работе опираюсь на доступную статистику и понятный план действий.</p><div class="about-facts"><span>Партнёр Авито</span><span>Собственный агентский кабинет</span><span>Договор · счёт · ЭДО</span></div><p class="about-footnote">В 2025 году организовал областную конференцию по Авито для предпринимателей в Оренбурге.</p><p class="about-materials-link"><a href="#materials">Презентация агентства и чек-лист <span aria-hidden="true">↓</span></a></p></div>
-      <div class="about-photos">
-        <div class="photo-strip-heading"><p>Несколько кадров обо мне</p><span class="photo-scroll-hint">Листайте фото вправо →</span></div>
-        <div class="photo-strip" tabindex="0" role="group" aria-label="Фотографии Артура: выступление, велопрогулка и поездка">
-          <figure class="photo-moment photo-speaking"><a href="./assets/people/artur-speaking-574.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото Артура на выступлении"><img src="./assets/people/artur-speaking-574.webp" srcset="./assets/people/artur-speaking-400.webp 400w, ./assets/people/artur-speaking-574.webp 574w" sizes="(max-width: 650px) 80vw, 390px" width="574" height="1280" loading="lazy" decoding="async" alt="Артур с микрофоном на выступлении"></a><figcaption>На выступлении<span>Делюсь опытом и практикой</span></figcaption></figure>
-          <figure class="photo-moment photo-cycling"><a href="./assets/people/artur-cycling-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото Артура с велосипедом"><img src="./assets/people/artur-cycling-480.webp" srcset="./assets/people/artur-cycling-480.webp 480w, ./assets/people/artur-cycling-960.webp 960w" sizes="(max-width: 650px) 80vw, 390px" width="960" height="1440" loading="lazy" decoding="async" alt="Артур с велосипедом на улице"></a><figcaption>В движении<span>За пределами рабочего кабинета</span></figcaption></figure>
-          <figure class="photo-moment photo-outdoors"><a href="./assets/people/artur-outdoors-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото Артура в поездке"><img src="./assets/people/artur-outdoors-480.webp" srcset="./assets/people/artur-outdoors-480.webp 480w, ./assets/people/artur-outdoors-960.webp 960w" sizes="(max-width: 650px) 80vw, 390px" width="960" height="1280" loading="lazy" decoding="async" alt="Артур в поездке рядом со скалами"></a><figcaption>Новые маршруты<span>Места и впечатления вне работы</span></figcaption></figure>
+    </section>
+    <svg class="section-wave" viewBox="0 0 1440 58" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="to-contacts"><stop stop-color="#77bfbb"/><stop offset=".5" stop-color="#99c5ec"/><stop offset="1" stop-color="#77bfbb"/></linearGradient>
+      </defs>
+      <rect width="1440" height="58" fill="#fff"/>
+      <path d="M0 37Q228 0 443 23T938 24T1440 23V58H0Z" fill="#12243b"/>
+      <path d="M0 37Q228 0 443 23T938 24T1440 23" fill="none" stroke="url(#to-contacts)" stroke-width="2"/>
+    </svg>
+    <section class="get-in-touch" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-label">06 / Контакты</p>
+          <h2 id="contact-title">Обсудим вашу задачу?</h2>
+          <p class="work-terms">Работаю онлайн по всей России. Договор, расчётный счёт, ЭДО.</p>
+          <svg class="contact-route" viewBox="0 0 620 60" fill="none" aria-hidden="true">
+            <linearGradient id="contact-line"><stop stop-color="#f8a65d"/><stop offset=".57" stop-color="#78b8f1"/><stop offset="1" stop-color="#ffc783"/></linearGradient>
+            <path d="M10 10Q-9 49 82 32T255 39T433 30T610 41" stroke="url(#contact-line)" opacity=".68" stroke-width="2"/>
+            <g stroke-width="2" fill="#12243b"><circle cx="10" cy="10" r="4" stroke="#fa913b"/><circle cx="610" cy="41" r="4" stroke="#9ebabc"/></g>
+          </svg>
+        </div>
+        <div class="contact-actions">
+          <div class="contact-action">
+            <a class="agency-cta" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Написать ВКонтакте <span aria-hidden="true">↗</span></a>
+            <svg width="58" height="58" aria-hidden="true"><use href="./assets/brand/agency-icons.svg#message"></use></svg>
+          </div>
+          <div class="contact-direct">
+            <a data-contact="phone" href="tel:+79198693760">+7 919 869-37-60</a>
+            <a data-contact="email" href="mailto:creart85@yandex.ru">creart85@yandex.ru</a>
+          </div>
+          <a class="contact-qr" href="./assets/brand/vk-qr.png" target="_blank" rel="noopener noreferrer" aria-label="Увеличить QR-код для перехода в профиль Артура Гатина ВКонтакте">
+            <img src="./assets/brand/vk-qr.png" width="2277" height="2277" loading="lazy" decoding="async" alt="QR-код профиля Артура Гатина ВКонтакте">
+            <span>QR-код ВКонтакте</span>
+          </a>
         </div>
       </div>
     </section>
+  </main>
 
-    <section class="hook-section" id="approach" aria-labelledby="approach-title"><div class="container">
-      <div class="section-heading"><div><h2 id="approach-title">Авито как<br><span class="blue">система продаж.</span></h2></div><p>Соединяю аналитику, объявления и продвижение в понятный план работы с вашим бизнесом.</p></div>
-      <div class="road-story"><img src="./assets/hooks/road-v1.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Несколько дорог соединяются в один путь к вашему бизнесу"><div><p class="hook-card-label">ДОРОГА К ВАШЕМУ БИЗНЕСУ</p><h3>Прокладываю клиентам с Авито дорогу к вашему бизнесу</h3><p>Сначала изучаем спрос и предложение. Затем выстраиваем путь от поиска на Авито до обращения в вашу компанию.</p></div></div>
-      <div class="hook-cards">
-        <article class="hook-card">
-          <img src="./assets/hooks/flow-v1.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Отдельные капли собираются в непрерывный поток к вашему бизнесу">
-          <div class="hook-card-copy"><p class="hook-card-label">ПОТОК ОБРАЩЕНИЙ</p><h3>От капель к потоку.</h3><p>Помогаю превратить редкие обращения с Авито в поток заявок. Для этого работаем со спросом, объявлениями и продвижением.</p></div>
-        </article>
-        <article class="hook-card">
-          <img src="./assets/hooks/net-v1.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Удочка с одной карточкой обращения рядом с сетью, объединяющей несколько обращений">
-          <div class="hook-card-copy"><p class="hook-card-label">СИСТЕМНОЕ ПРОДВИЖЕНИЕ</p><h3>Одно объявление — удочка. Система продвижения — сеть.</h3><p>Объединяю тексты, визуалы, размещение и аналитику. Каждый инструмент решает свою задачу и работает на общий результат.</p></div>
-        </article>
+  <footer class="agency-footer">
+    <div class="container">
+      <nav class="document-links" id="materials" aria-label="Документы и материалы">
+        <a href="./assets/materials/avito-account-checklist.pdf?v=20261117-vk" target="_blank" rel="noopener noreferrer">Чек-лист Авито</a>
+        <a href="./assets/materials/agency-presentation.pdf?v=20261117-vk" target="_blank" rel="noopener noreferrer">Презентация</a>
+        <a href="#start">Порядок работы и вопросы</a>
+        <a href="#payment">Оплата</a>
+        <a href="#requisites">Реквизиты</a>
+        <a href="#privacy">Политика конфиденциальности</a>
+      </nav>
+      <div class="footer-base">
+        <p>© 2026 Артур Гатин</p>
+        <a href="#downloads">Скачать материалы</a>
+        <button type="button" id="cookie-settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Файлы cookie</button>
       </div>
-      <div class="hook-next"><a class="text-link" href="#cases">Посмотреть результаты в кейсах <span aria-hidden="true">↗</span></a></div>
-    </div></section>
 
-    <section class="creative-section" id="creatives" aria-labelledby="creatives-title"><div class="container">
-      <div class="section-heading"><div><h2 id="creatives-title">Креативы<br>моего агентства.</h2></div><p>Мои рекламные материалы о продвижении и обучении работе с Авито. Крупный заголовок, понятное предложение и единый стиль.</p></div>
-      <p class="creative-instruction" id="creative-instruction">Листайте вправо. Нажмите на изображение, чтобы открыть крупнее.</p>
-      <div class="creative-strip" tabindex="0" role="group" aria-label="Четыре рекламных креатива агентства" aria-describedby="creative-instruction">
-        <figure class="creative-item"><a href="./assets/creatives/training-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть креатив об обучении продвижению на Авито"><img src="./assets/creatives/training-480.webp" srcset="./assets/creatives/training-480.webp 480w, ./assets/creatives/training-960.webp 960w" sizes="(max-width: 650px) 82vw, (max-width: 950px) 45vw, 390px" width="960" height="960" loading="lazy" decoding="async" alt="Рекламный креатив Артура: обучение продвижению на Авито с практикой"></a><figcaption>Обучение с практикой<span>Как я представляю формат обучения</span></figcaption></figure>
-        <figure class="creative-item"><a href="./assets/creatives/results-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть креатив с результатами отдельных проектов"><img src="./assets/creatives/results-480.webp" srcset="./assets/creatives/results-480.webp 480w, ./assets/creatives/results-960.webp 960w" sizes="(max-width: 650px) 82vw, (max-width: 950px) 45vw, 390px" width="960" height="960" loading="lazy" decoding="async" alt="Креатив с результатами отдельных проектов: спецтехника, мототехника и бухгалтерские услуги"></a><figcaption>Результаты в одном кадре<span>Показатели отдельных проектов из кейсов выше</span></figcaption></figure>
-        <figure class="creative-item"><a href="./assets/creatives/audience-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть креатив о том, кому подходит обучение"><img src="./assets/creatives/audience-480.webp" srcset="./assets/creatives/audience-480.webp 480w, ./assets/creatives/audience-960.webp 960w" sizes="(max-width: 650px) 82vw, (max-width: 950px) 45vw, 390px" width="960" height="960" loading="lazy" decoding="async" alt="Рекламный креатив об обучении для бизнеса, маркетологов и тех, кто осваивает новую профессию"></a><figcaption>Понятно, для кого<span>Предложение с учётом аудитории</span></figcaption></figure>
-        <figure class="creative-item"><a href="./assets/creatives/channel-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть креатив со сравнением стоимости лида в отдельном проекте"><img src="./assets/creatives/channel-480.webp" srcset="./assets/creatives/channel-480.webp 480w, ./assets/creatives/channel-960.webp 960w" sizes="(max-width: 650px) 82vw, (max-width: 950px) 45vw, 390px" width="960" height="960" loading="lazy" decoding="async" alt="Креатив со сравнением Авито и Яндекс.Директ по результату отдельного проекта"></a><figcaption>Сравнение каналов<span>Пример рекламного креатива по результату отдельного проекта</span></figcaption></figure>
-      </div>
-      <div class="creative-next"><p>Цифры относятся к отдельным проектам. Результат вашего бизнеса зависит от спроса, предложения, бюджета и обработки обращений.</p><a class="text-link" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Обсудить подачу вашего проекта <span aria-hidden="true">↗</span></a></div>
-    </div></section>
+      <section class="info-panel" id="downloads" aria-labelledby="downloads-title" tabindex="-1">
+        <h2 id="downloads-title">Материалы для скачивания</h2>
+        <div class="download-list">
+          <a href="./assets/materials/avito-account-checklist.pdf?v=20261117-vk" download="Чек-лист-Авито-Артур-Гатин.pdf">Скачать чек-лист Авито (PDF)</a>
+          <a href="./assets/materials/agency-presentation.pdf?v=20261117-vk" download="Для-отправки-о-компании-Артур-Гатин.pdf">Скачать презентацию (PDF)</a>
+        </div>
+        <a class="panel-close" href="#materials">Свернуть</a>
+      </section>
 
-    <section class="section container" aria-labelledby="start-title"><div class="section-heading"><div><h2 id="start-title">Начнём с вашей задачи.</h2></div></div><div class="steps"><article><span>01</span><h3>Знакомимся</h3><p>Расскажите о бизнесе и о том, что сейчас происходит на Авито.</p></article><article><span>02</span><h3>Определяем объём</h3><p>Разбираемся в ситуации, выбираем формат работы и согласуем смету. Закрепляем условия договором.</p></article><article><span>03</span><h3>Работаем по плану</h3><p>Запускаем продвижение и корректируем объявления по статистике. Формат и частота отчётов зависят от выбранного пакета или согласованных работ.</p></article></div>
-      <div class="faq"><h3>Перед началом работы</h3><div><details><summary>Что подготовить для запуска?</summary><p>Описание услуг или товаров, актуальные цены, преимущества и факты о компании, ваши фото и видео. После обсуждения задачи уточню, каких материалов не хватает. Рекламный бюджет Авито оплачивается отдельно.</p></details><details><summary>Вы общаетесь с моими клиентами и продаёте?</summary><p>При работе по пакетам за переписку, звонки и продажи отвечаете вы или ваши менеджеры. Для работы с обращениями можно отдельно заказать скрипты переписки, настройку автоответчика или аудит обработки лидов.</p></details><details><summary>Запуск входит в ежемесячное ведение?</summary><p>Это два разных этапа. Подготовка и запуск оплачиваются отдельно, если другие условия не согласованы. В калькуляторе можно выбрать запуск, ведение или оба этапа.</p></details><details><summary>Это окончательная стоимость?</summary><p>Калькулятор помогает оценить порядок расходов. Пакеты имеют стоимость «от». Окончательный состав и стоимость согласуем с учётом ниши, объёма, географии и состояния аккаунта.</p></details><details><summary>Что с рекламным бюджетом?</summary><p>Платные размещения, продвижение на Авито, подписки и комиссии сторонних сервисов оплачиваются дополнительно. В стоимость моих услуг они не входят.</p></details><details><summary>Можно заказать только консультацию или аудит?</summary><p>Да. В разделе «Отдельные услуги» можно выбрать одну работу. Консультация на 60 минут стоит 5 000 ₽; её содержание и ограничения указаны в калькуляторе.</p></details></div></div>
-    </section>
+      <section class="info-panel" id="start" aria-labelledby="start-title" tabindex="-1">
+        <h2 id="start-title">Как начать работу</h2>
+        <div class="start-steps"><article><span>01</span><h3>Знакомимся</h3><p>Расскажите о бизнесе и о том, что сейчас происходит на Авито.</p></article><article><span>02</span><h3>Определяем объём</h3><p>Разбираемся в ситуации, выбираем формат работы и согласуем смету. Закрепляем условия договором.</p></article><article><span>03</span><h3>Работаем по плану</h3><p>Запускаем продвижение и корректируем объявления по статистике. Формат и частота отчётов зависят от выбранного пакета или согласованных работ.</p></article></div>
+      <div class="start-questions"><h3>Перед началом работы</h3><div><details><summary>Что подготовить для запуска?</summary><p>Описание услуг или товаров, актуальные цены, преимущества и факты о компании, ваши фото и видео. После обсуждения задачи уточню, каких материалов не хватает. Рекламный бюджет Авито оплачивается отдельно.</p></details><details><summary>Вы общаетесь с моими клиентами и продаёте?</summary><p>При работе по пакетам за переписку, звонки и продажи отвечаете вы или ваши менеджеры. Для работы с обращениями можно отдельно заказать скрипты переписки, настройку автоответчика или аудит обработки лидов.</p></details><details><summary>Запуск входит в ежемесячное ведение?</summary><p>Это два разных этапа. Подготовка и запуск оплачиваются отдельно, если другие условия не согласованы. В калькуляторе можно выбрать запуск, ведение или оба этапа.</p></details><details><summary>Это окончательная стоимость?</summary><p>Калькулятор помогает оценить порядок расходов. Цены разового запуска указаны «от», а стоимость ведения зависит от выбранного пакета. Окончательный состав и стоимость согласуем с учётом ниши, объёма, географии и состояния аккаунта.</p></details><details><summary>Что с рекламным бюджетом?</summary><p>Платные размещения, продвижение на Авито, подписки и комиссии сторонних сервисов оплачиваются дополнительно. В стоимость моих услуг они не входят.</p></details><details><summary>Можно заказать только консультацию или аудит?</summary><p>Да. В разделе «Отдельные услуги» можно выбрать одну работу. Консультация на 60 минут стоит 5 000 ₽; её содержание и ограничения указаны в калькуляторе.</p></details></div></div>
+        <a class="panel-close" href="#materials">Свернуть</a>
+      </section>
 
-    <section class="materials-section" id="materials" aria-labelledby="materials-title"><div class="container">
-      <div class="section-heading"><div><h2 id="materials-title">Полезное<br>перед стартом.</h2></div><p>Проверьте оформление аккаунта и узнайте, как строится работа с агентством. Материалы можно открыть или сохранить без регистрации.</p></div>
-      <div class="materials-grid">
-        <article class="material-card material-card--checklist" aria-labelledby="checklist-title">
-          <div class="material-preview"><img src="./assets/materials/checklist-preview.webp?v=20261117-vk" width="566" height="800" loading="lazy" decoding="async" alt="Обновлённый чек-лист: 20 пунктов в двух колонках, чистый логотип и новый аватар Артура"></div>
-          <div class="material-content"><p class="material-kicker">ДЛЯ САМОПРОВЕРКИ</p><h3 id="checklist-title">Чек-лист оформления аккаунта</h3><p class="material-description">20 пунктов, которые помогут посмотреть на профиль и объявления глазами покупателя.</p>
-            <ul class="material-topics"><li>Фото, видео и оформление профиля</li><li>Первое предложение и текст объявления</li><li>Отзывы, прайс и призыв к действию</li></ul>
-            <p class="material-meta">PDF · 1 страница · 1,5 МБ</p>
-            <div class="material-actions"><a class="button button-primary" href="./assets/materials/avito-account-checklist.pdf?v=20261117-vk" target="_blank" rel="noopener noreferrer" aria-label="Открыть чек-лист оформления аккаунта (PDF)">Открыть чек-лист <span aria-hidden="true">↗</span></a><a class="material-download" href="./assets/materials/avito-account-checklist.pdf?v=20261117-vk" download="Чек-лист-Авито-Артур-Гатин.pdf" aria-label="Скачать чек-лист оформления аккаунта в PDF">Скачать PDF <span aria-hidden="true">↓</span></a></div>
-            <p class="material-note">Авторский чек-лист. Рекомендации адаптируйте к своей категории и доступным функциям Авито.</p>
-          </div>
-        </article>
-        <article class="material-card" aria-labelledby="presentation-title">
-          <div class="material-preview"><img src="./assets/materials/company-preview.webp?v=20261117-vk" width="600" height="800" loading="lazy" decoding="async" alt="Обложка документа о сотрудничестве: Артур Гатин, чистый фирменный знак и описание работы на старте и после запуска"></div>
-          <div class="material-content"><p class="material-kicker">ОБ АГЕНТСТВЕ</p><h3 id="presentation-title">Что входит в нашу работу</h3><p class="material-description">Что делаем на старте и после запуска, за что отвечает клиент и какие материалы нужны для совместной работы.</p>
-            <ul class="material-topics"><li>Подготовка, запуск и дальнейшее ведение</li><li>Что делаем мы и что остаётся на вашей стороне</li><li>Материалы от клиента и порядок начала работы</li></ul>
-            <p class="material-meta">PDF · 8 страниц · 1,1 МБ</p>
-            <div class="material-actions"><a class="button button-primary" href="./assets/materials/agency-presentation.pdf?v=20261117-vk" target="_blank" rel="noopener noreferrer" aria-label="Открыть презентацию агентства (PDF)">Открыть презентацию <span aria-hidden="true">↗</span></a><a class="material-download" href="./assets/materials/agency-presentation.pdf?v=20261117-vk" download="Для-отправки-о-компании-Артур-Гатин.pdf" aria-label="Скачать презентацию агентства в PDF">Скачать PDF <span aria-hidden="true">↓</span></a></div>
-            <p class="material-note">Документ о сотрудничестве. Конкретный объём задач и условия фиксируем перед стартом в договоре и смете.</p>
-          </div>
-        </article>
-      </div>
-      <div class="materials-next"><p>Хотите понять, что улучшить в вашем аккаунте? Напишите о бизнесе и задаче — обсудим подходящий формат работы.</p><a class="text-link" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Обсудить мой аккаунт <span aria-hidden="true">↗</span></a></div>
-    </div></section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="container contact-inner"><div><h2 id="contact-title">Что ваш бизнес<br>может получить<br>от Авито?</h2><p>Напишите о задаче. С расчётом или просто с вопросом.</p></div><div class="contact-links"><div class="contact-person"><img src="./assets/people/artur-contact-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="Портрет Артура Гатина"><div><strong>Артур Гатин</strong><p>Собственник агентства<br>по продвижению на Авито</p></div></div><a class="contact-main" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer">Написать ВКонтакте <span aria-hidden="true">↗</span></a><a data-contact="phone" href="tel:+79198693760">+7 919 869-37-60</a><a data-contact="email" href="mailto:creart85@yandex.ru">creart85@yandex.ru</a><a class="contact-qr" data-contact="vk" href="https://vk.ru/creart85" target="_blank" rel="noopener noreferrer" aria-label="Открыть страницу Артура Гатина ВКонтакте"><img src="./assets/brand/vk-qr.png" width="2277" height="2277" loading="lazy" decoding="async" alt="QR-код страницы Артура Гатина ВКонтакте"><span>ВКонтакте по QR-коду <span aria-hidden="true">↗</span></span></a><p>Онлайн по всей России<br>Договор · расчётный счёт · ЭДО</p></div></div></section>
-    <section class="section container payment-section" id="payment" aria-labelledby="payment-title">
-      <div class="section-heading"><h2 id="payment-title">Оплата и документы</h2></div>
+      <section class="info-panel" id="payment" aria-labelledby="payment-title" tabindex="-1">
+        <h2 id="payment-title">Оплата и документы</h2>
       <div class="payment-grid">
         <article class="payment-card">
           <h3>Услуги агентства</h3>
@@ -417,15 +802,12 @@
           </div>
         </article>
       </div>
-      <div class="privacy-note" id="privacy">
-        <h3>Конфиденциальность и файлы cookie</h3>
-        <p>Эта страница сохраняет в браузере отметку о закрытии уведомления на 180 дней. При переходе к оплате действует политика основного сайта.</p>
-        <p><a href="https://disk.yandex.ru/i/C_PdTCj4QozPxA" target="_blank" rel="noopener noreferrer">Политика конфиденциальности aavito1.ru <span aria-hidden="true">↗</span></a></p>
-      </div>
-    </section>
-    <section class="requisites-section" id="requisites" aria-labelledby="requisites-title">
-      <div class="container requisites-layout">
-        <div class="requisites-heading"><h2 id="requisites-title">Реквизиты</h2><p>ИП Гатин Артур Милисович</p><span>Оренбург · Работаю по всей России</span></div>
+        <a class="panel-close" href="#materials">Свернуть</a>
+      </section>
+
+      <section class="info-panel" id="requisites" aria-labelledby="requisites-title" tabindex="-1">
+        <h2 id="requisites-title">Реквизиты</h2>
+        <p>ИП Гатин Артур Милисович</p>
         <dl class="requisites-list">
           <div><dt>Индивидуальный предприниматель</dt><dd>Гатин Артур Милисович</dd></div>
           <div><dt>ИНН</dt><dd>561108359293</dd></div>
@@ -437,18 +819,29 @@
           <div><dt>Корреспондентский счёт</dt><dd>30101810145250000974</dd></div>
           <div class="requisites-address"><dt>Юридический адрес банка</dt><dd>127287, г. Москва, ул. Хуторская 2-я, д. 38А, стр. 26</dd></div>
         </dl>
+        <a class="panel-close" href="#materials">Свернуть</a>
+      </section>
+
+      <section class="info-panel" id="privacy" aria-label="Конфиденциальность и файлы cookie" tabindex="-1">
+      <div class="privacy-note">
+        <h2>Конфиденциальность и файлы cookie</h2>
+        <p>Эта страница сохраняет в браузере отметку о закрытии уведомления на 180 дней. При переходе к оплате действует политика основного сайта.</p>
+        <p><a href="https://disk.yandex.ru/i/C_PdTCj4QozPxA" target="_blank" rel="noopener noreferrer">Политика конфиденциальности aavito1.ru <span aria-hidden="true">↗</span></a></p>
       </div>
-    </section>
-  </main>
-  <footer class="container footer">
-    <p>© 2026 Артур Гатин</p>
-    <nav class="footer-links" aria-label="Документы и материалы">
-      <a href="#materials">Материалы</a>
-      <a href="#payment">Оплата</a>
-      <a href="#requisites">Реквизиты</a>
-      <a href="#privacy">Политика конфиденциальности</a>
-      <button type="button" id="cookie-settings" aria-controls="cookie-notice" aria-expanded="false" hidden>Файлы cookie</button>
-    </nav>
+        <a class="panel-close" href="#materials">Свернуть</a>
+      </section>
+
+      <section class="info-panel" id="creatives" aria-labelledby="creatives-title" tabindex="-1">
+        <h2 id="creatives-title">Креативы моего агентства</h2>
+      <div class="creative-strip" tabindex="0" role="group" aria-label="Четыре рекламных креатива агентства" >
+        <figure class="creative-item"><a href="./assets/creatives/training-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть креатив об обучении продвижению на Авито"><img src="./assets/creatives/training-480.webp" srcset="./assets/creatives/training-480.webp 480w, ./assets/creatives/training-960.webp 960w" sizes="(max-width: 650px) 82vw, (max-width: 950px) 45vw, 390px" width="960" height="960" loading="lazy" decoding="async" alt="Рекламный креатив Артура: обучение продвижению на Авито с практикой"></a><figcaption>Обучение с практикой<span>Как я представляю формат обучения</span></figcaption></figure>
+        <figure class="creative-item"><a href="./assets/creatives/results-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть креатив с результатами отдельных проектов"><img src="./assets/creatives/results-480.webp" srcset="./assets/creatives/results-480.webp 480w, ./assets/creatives/results-960.webp 960w" sizes="(max-width: 650px) 82vw, (max-width: 950px) 45vw, 390px" width="960" height="960" loading="lazy" decoding="async" alt="Креатив с результатами отдельных проектов: спецтехника, мототехника и бухгалтерские услуги"></a><figcaption>Результаты в одном кадре<span>Показатели отдельных проектов из кейсов выше</span></figcaption></figure>
+        <figure class="creative-item"><a href="./assets/creatives/audience-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть креатив о том, кому подходит обучение"><img src="./assets/creatives/audience-480.webp" srcset="./assets/creatives/audience-480.webp 480w, ./assets/creatives/audience-960.webp 960w" sizes="(max-width: 650px) 82vw, (max-width: 950px) 45vw, 390px" width="960" height="960" loading="lazy" decoding="async" alt="Рекламный креатив об обучении для бизнеса, маркетологов и тех, кто осваивает новую профессию"></a><figcaption>Понятно, для кого<span>Предложение с учётом аудитории</span></figcaption></figure>
+        <figure class="creative-item"><a href="./assets/creatives/channel-960.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть креатив со сравнением стоимости лида в отдельном проекте"><img src="./assets/creatives/channel-480.webp" srcset="./assets/creatives/channel-480.webp 480w, ./assets/creatives/channel-960.webp 960w" sizes="(max-width: 650px) 82vw, (max-width: 950px) 45vw, 390px" width="960" height="960" loading="lazy" decoding="async" alt="Креатив со сравнением Авито и Яндекс.Директ по результату отдельного проекта"></a><figcaption>Сравнение каналов<span>Пример рекламного креатива по результату отдельного проекта</span></figcaption></figure>
+      </div>
+        <a class="panel-close" href="#materials">Свернуть</a>
+      </section>
+    </div>
   </footer>
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх страницы" hidden><span class="back-to-top-arrow" aria-hidden="true">↑</span><span class="back-to-top-label">Наверх</span></button>
   <dialog class="case-gallery" id="case-gallery" aria-labelledby="gallery-title" aria-describedby="gallery-caption">

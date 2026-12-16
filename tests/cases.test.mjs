@@ -32,6 +32,26 @@ test('published static stories and screenshot links stay synchronized with the c
   assert.equal(section, renderCasesSection(), 'Run node build-cases.mjs after editing the case catalog');
 });
 
+test('the first three case cards use the approved contact counts and matching evidence', () => {
+  const section = renderCasesSection();
+  const cards = [...section.matchAll(/<article[^>]+data-case-id="([\w-]+)"[\s\S]*?<\/article>/g)];
+  assert.equal(cards.length, caseStudies.length);
+  const highlights = [
+    ['medical-equipment', '38 контактов', '413,6 ₽'],
+    ['bankruptcy-law', '175 контактов', '236,8 ₽'],
+    ['ozon-recruitment', '1 263 контакта', '88,1 ₽'],
+  ];
+  highlights.forEach(([id, value, price], index) => {
+    const [card, renderedId] = cards[index];
+    const study = caseStudies.find(item => item.id === id);
+    const evidence = study.images[study.coverIndex ?? 0];
+    assert.equal(renderedId, id);
+    assert.ok(card.includes(value) && card.includes(price));
+    assert.ok(evidence.caption.includes(value) && evidence.caption.includes(price));
+    assert.ok(card.includes(`src="${evidence.src}"`));
+  });
+});
+
 test('private source references and editorial notes do not enter public case content', () => {
   const publicCopy = JSON.stringify(caseStudies) + renderCasesSection();
   assert.doesNotMatch(publicCopy, /drive\.google|docs\.google|source-\d+|внутренн[а-я]*\s+заметк/iu);
