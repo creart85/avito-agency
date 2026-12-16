@@ -1,4 +1,4 @@
-import { profile, services, packages } from './data.js?v=20261117-vk';
+import { profile, services, packages } from './data.js?v=20261216-prices';
 import { calculateEstimate, buildEstimateText, parseQuantity, formatMoney } from './calculator.js';
 import { initializePageNavigation } from './navigation.js?v=20261209-3';
 import { initializeCaseGalleries } from './gallery.js?v=20261117-cases';
@@ -35,6 +35,7 @@ byId('package-options').innerHTML = [['launch', 'Запуск проекта', '
   </fieldset>`).join('');
 
 const categories = [...new Set(services.map(item => item.category))];
+byId('service-count').textContent = services.length;
 byId('service-options').innerHTML = categories.map((category, index) => `
   <details class="service-group" data-group="${escapeHtml(category)}" ${index === 0 ? 'open' : ''}>
     <summary><span class="group-number">0${index + 1}</span>${escapeHtml(category)}<span class="group-count" aria-label="Количество выбранных услуг" hidden></span></summary>
@@ -116,7 +117,7 @@ function searchServices() {
   if (!query) previousGroupOpen.clear();
   byId('clear-search').hidden = !query;
   byId('no-results').hidden = count > 0;
-  byId('search-status').textContent = query ? `Найдено услуг: ${count}. Выбранные скрытые услуги остаются в смете.` : 'Показаны все 34 услуги.';
+  byId('search-status').textContent = query ? `Найдено услуг: ${count}. Выбранные скрытые услуги остаются в смете.` : `Показаны все услуги (${services.length}).`;
 }
 
 document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));

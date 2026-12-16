@@ -33,10 +33,10 @@ test('individual work totals use rate times quantity and one month', () => {
   assert.equal(result.lines.find(line => line.id === '10').amount, 4000);
 });
 
-test('catalog preparation charges per bundle of 100 cards', () => {
-  const result = calculate({ mode: 'services', quantities: { '13': 2 } });
-  assert.equal(result.oneTime, 17000);
-  assert.equal(result.lines[0].unit, '100 карточек из готовых данных');
+test('creative bundles use the new price per set of ten images', () => {
+  const result = calculate({ mode: 'services', quantities: { '16': 2 } });
+  assert.equal(result.oneTime, 10000);
+  assert.equal(result.lines[0].unit, '10 изображений / 1 продукт');
 });
 
 test('monthly service quantity counts account units in one month', () => {
@@ -74,6 +74,7 @@ test('unknown package or service cannot silently disappear from the quote', () =
   assert.equal(calculate({ mode: 'packages', launchId: 'missing' }).valid, false);
   assert.equal(calculate({ mode: 'packages', launchId: 'monthly-base' }).valid, false);
   assert.equal(calculate({ mode: 'services', quantities: { missing: 1 } }).valid, false);
+  assert.equal(calculate({ mode: 'services', quantities: { '13': 1 } }).valid, false);
 });
 
 test('copied quote includes selected work periods totals and excluded budget', () => {
