@@ -1,4 +1,4 @@
-import { caseStudies } from './cases-data.js?v=20261117-cases';
+import { caseStudies } from './cases-data.js?v=20261230';
 
 export const caseGalleries = Object.fromEntries(caseStudies.map(study => [study.galleryId, { title: study.category, items: study.images }]));
 
@@ -22,6 +22,20 @@ export function initializeCaseGalleries() {
   let activeIndex = 0;
   let opener;
 
+  const frameBox = image.closest('.gallery-image-frame');
+  const zoom = document.createElement('button');
+  zoom.type = 'button';
+  zoom.className = 'zoom-shot';
+  zoom.setAttribute('aria-label', 'Увеличить снимок');
+  frameBox.prepend(zoom);
+  zoom.append(image);
+  function setZoom(on) {
+    frameBox.classList.toggle('enlarged', on);
+    zoom.setAttribute('aria-pressed', String(on));
+    zoom.setAttribute('aria-label', on ? 'Уменьшить снимок' : 'Увеличить снимок');
+    frameBox.scrollTop = frameBox.scrollLeft = 0;
+  }
+  zoom.addEventListener('click', () => setZoom(!frameBox.classList.contains('enlarged')));
   image.addEventListener('load', () => { loading.hidden = true; image.hidden = false; });
   image.addEventListener('error', () => { loading.hidden = true; error.hidden = false; });
 
@@ -29,6 +43,7 @@ export function initializeCaseGalleries() {
     const frame = getGalleryFrame(activeId, index);
     if (!frame) return;
     activeIndex = frame.index;
+    setZoom(false);
     document.getElementById('gallery-title').textContent = frame.title;
     document.getElementById('gallery-caption').textContent = frame.item.caption;
     document.getElementById('gallery-count').textContent = `Снимок ${frame.index + 1} из ${frame.total}`;

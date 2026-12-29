@@ -56,10 +56,22 @@ export function calculateEstimate(state = {}, { services, packages }) {
     if (line.period === 'ежемесячно') monthly += line.amount;
     else oneTime += line.amount;
   }
-  const firstMonth = oneTime + monthly;
+  // Зачёт действует один раз. Тариф следующих месяцев и цена запуска не меняются.
+  const consultationCredit = mode === 'packages' && monthly > 0 && state.consultationPaid === true
+    ? services.find(service => service.id === '01').price
+    : 0;
+  const firstMonth = oneTime + monthly - consultationCredit;
   if (![oneTime, monthly, firstMonth].every(Number.isSafeInteger)) errors.total = 'Сумма слишком велика для точного расчёта.';
   const valid = Object.keys(errors).length === 0;
-  return { mode, valid, errors, lines, oneTime: valid ? oneTime : null, monthly: valid ? monthly : null, firstMonth: valid ? firstMonth : null, from: lines.some(line => line.from), hasSelection: lines.length > 0 };
+  return {
+    mode, valid, errors, lines,
+    oneTime: valid ? oneTime : null,
+    monthly: valid ? monthly : null,
+    consultationCredit: valid ? consultationCredit : null,
+    firstMonth: valid ? firstMonth : null,
+    from: lines.some(line => line.from),
+    hasSelection: lines.length > 0
+  };
 }
 
 export function buildEstimateText(result) {
@@ -72,7 +84,10 @@ export function buildEstimateText(result) {
     '',
     `Разово: ${formatMoney(result.oneTime, result.from)}`,
     `Ежемесячно: ${formatMoney(result.monthly)}`,
-    `Первый месяц: ${formatMoney(result.firstMonth, result.from)}`,
+    ...(result.consultationCredit
+      ? [`Зачёт оплаченной консультации: −${formatMoney(result.consultationCredit)}`,
+         `Остаток за первый месяц: ${formatMoney(result.firstMonth, result.from)}`]
+      : [`Первый месяц: ${formatMoney(result.firstMonth, result.from)}`]),
     '',
     'Рекламный бюджет Авито, платные опции и подписки сторонних сервисов оплачиваются отдельно.',
     'Итоговая стоимость и объём работ согласуются после обсуждения задачи.'

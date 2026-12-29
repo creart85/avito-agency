@@ -5,10 +5,10 @@ import { caseStudies } from '../dist/cases-data.js';
 import { caseGalleries } from '../dist/gallery.js';
 import { renderCasesSection, renderCaseStudy } from '../build-cases.mjs';
 
-test('all seventeen supplied projects have complete stories and their own available evidence', () => {
-  assert.equal(caseStudies.length, 17);
-  assert.equal(new Set(caseStudies.map(study => study.id)).size, 17);
-  assert.equal(new Set(caseStudies.map(study => study.galleryId)).size, 17);
+test('the 17 existing and two new projects have complete stories and their own available evidence', () => {
+  assert.equal(caseStudies.length, 19);
+  assert.equal(new Set(caseStudies.map(study => study.id)).size, 19);
+  assert.equal(new Set(caseStudies.map(study => study.galleryId)).size, 19);
   const frames = caseStudies.flatMap(study => {
     for (const field of ['task', 'work', 'result', 'benefit', 'category', 'summary', 'note']) {
       assert.ok(study[field]?.trim(), `${study.id}: missing ${field}`);
@@ -17,8 +17,8 @@ test('all seventeen supplied projects have complete stories and their own availa
     assert.deepEqual(caseGalleries[study.galleryId].items, study.images);
     return study.images;
   });
-  assert.equal(frames.length, 40);
-  assert.equal(new Set(frames.map(frame => frame.src)).size, 40);
+  assert.equal(frames.length, 46);
+  assert.equal(new Set(frames.map(frame => frame.src)).size, 46);
   for (const frame of frames) {
     assert.match(frame.src, /^\.\/assets\/case-studies\/[a-z0-9-]+\.(png|jpg)$/);
     assert.ok(fs.existsSync(new URL(`../dist/${frame.src}`, import.meta.url)), frame.src);
@@ -32,7 +32,7 @@ test('published static stories and screenshot links stay synchronized with the c
   assert.equal(section, renderCasesSection(), 'Run node build-cases.mjs after editing the case catalog');
 });
 
-test('the first three case cards use the approved contact counts and matching evidence', () => {
+test('previous highlights retain their approved contact counts and evidence after reordering', () => {
   const section = renderCasesSection();
   const cards = [...section.matchAll(/<article[^>]+data-case-id="([\w-]+)"[\s\S]*?<\/article>/g)];
   assert.equal(cards.length, caseStudies.length);
@@ -41,8 +41,8 @@ test('the first three case cards use the approved contact counts and matching ev
     ['bankruptcy-law', '175 контактов', '236,8 ₽'],
     ['ozon-recruitment', '1 263 контакта', '88,1 ₽'],
   ];
-  highlights.forEach(([id, value, price], index) => {
-    const [card, renderedId] = cards[index];
+  highlights.forEach(([id, value, price]) => {
+    const [card, renderedId] = cards.find(([, key]) => key === id);
     const study = caseStudies.find(item => item.id === id);
     const evidence = study.images[study.coverIndex ?? 0];
     assert.equal(renderedId, id);
@@ -62,4 +62,50 @@ test('case prose is escaped before it becomes HTML', () => {
   const rendered = renderCaseStudy(input);
   assert.doesNotMatch(rendered, /<script>/);
   assert.match(rendered, /&lt;script&gt;alert\(&quot;unsafe&quot;\)&lt;\/script&gt; &amp; текст/);
+});
+
+test('the first nine stories are ordered by business result and the old IDs stay reachable', () => {
+  const section = renderCasesSection();
+  const ids = [...section.matchAll(/data-case-id="([\w-]+)"/g)].map(([,id]) => id);
+  const primary = ['semitrailers','retail-recruitment','math-tutor','online-business-lawyer','accounting',
+    'car-alarms','medical-equipment','event-entertainment','motorcycles'];
+  assert.deepEqual(ids.slice(0,9), primary);
+  assert.deepEqual(ids.slice(9).sort(), ['bankruptcy-law','cosmetology','electricians-recruitment','food-production-recruitment',
+    'furniture-novosibirsk','gates-crimea','industrial-equipment','ozon-recruitment','water-drilling','web-seo']);
+  assert.match(section,/data-featured-count="9"/);
+  assert.match(section,/Все 19 кейсов/);
+  assert.equal(section.match(/Посмотреть кейс/g).length, 19);
+  for (const id of primary) {
+    const study = caseStudies.find(item => item.id === id);
+    const card = renderCaseStudy(study);
+    for (const field of ['kind','before','after','action','period','budget','niche','metric','outcome']) {
+      assert.ok(study[field].length > 2);
+      assert.ok(card.includes(study[field].replaceAll('>','&gt;')), id+' '+field);
+    }
+    assert.ok(study.details.length && card.includes('Статистика Авито'));
+    for (const frame of study.images) assert.ok(card.includes(frame.src));
+  }
+  assert.throws(() => renderCasesSection([caseStudies[0],caseStudies[0]]),/Duplicate/);
+});
+
+test('results distinguish money, hiring estimates, orders and historic periods', () => {
+  const html = id => renderCaseStudy(caseStudies.find(item => item.id === id));
+  assert.match(html('semitrailers'), /9 (сделок|продаж)/);
+  assert.match(html('semitrailers'), /второй месяц[^.]*13/i);
+  assert.match(html('retail-recruitment'), /608/);
+  assert.match(html('retail-recruitment'), /оценк|расчёт/);
+  assert.match(html('car-alarms'), /104 657,50/);
+  assert.match(html('event-entertainment'), /64 039,55/);
+  assert.match(html('medical-equipment'), /1 200/);
+  assert.match(html('medical-equipment'), /2025/);
+  assert.match(html('medical-equipment'), /2026/);
+});
+
+test('priority cases use anonymized industry labels', () => {
+  assert.deepEqual(caseStudies.slice(0, 9).map(study => study.niche), [
+    'Спецтехника', 'Найм в сеть магазинов', 'Репетитор по математике',
+    'Юрист для онлайн-бизнеса', 'Бухгалтерские услуги', 'Автосигнализации',
+    'Медицинское оборудование', 'Организация праздников', 'Мототехника',
+  ]);
+  assert.doesNotMatch(renderCasesSection(), /(?:drive|docs)\.google\.com|file:\/\/|\/research\//iu);
 });

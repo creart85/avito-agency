@@ -5,6 +5,7 @@ if (materials) {
 
   materials.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !materials.open) return;
+    event.preventDefault();
     materials.open = false;
     summary.focus();
   });

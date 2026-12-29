@@ -1,8 +1,7 @@
-import { profile, services, packages } from './data.js?v=20261216-packages';
-import { calculateEstimate, buildEstimateText, parseQuantity, formatMoney } from './calculator.js?v=20261216-packages';
-import { initializePageNavigation } from './navigation.js?v=20261216-home';
-import { initializeJourney } from './journey.js?v=20261217';
-import { initializeCaseGalleries } from './gallery.js?v=20261117-cases';
+import { profile, services, packages } from './data.js?v=20261230';
+import { calculateEstimate, buildEstimateText, parseQuantity, formatMoney } from './calculator.js?v=20261230';
+import { initializePageNavigation } from './navigation.js?v=20261230';
+import { initializeCaseGalleries } from './gallery.js?v=20261230';
 
 const catalog = { services, packages };
 const state = { mode: 'packages', launchId: '', monthlyId: '', quantities: {} };
@@ -18,18 +17,9 @@ document.querySelectorAll('[data-contact]').forEach(link => {
   if (type === 'email') link.textContent = profile.email;
 });
 
-const monthlyPackages = packages.filter(item => item.type === 'monthly');
-byId('monthly-rates').innerHTML = monthlyPackages.map(item => `
-  <button type="button" class="rate-row" data-monthly="${item.id}" aria-pressed="false" aria-controls="calculator">
-    <span class="rate-name">${escapeHtml(item.name)}</span>
-    <span class="rate-limit">${escapeHtml(item.limits)}</span>
-    <span class="rate-example">${escapeHtml(item.example)}</span>
-    <span class="rate-price">${formatMoney(item.price)}<span class="sr-only"> в месяц, выбрать для расчёта</span></span>
-  </button>`).join('');
-
 const packageGroups = [
   { type: 'launch', title: 'Разовый запуск', empty: 'Выберите вариант', none: 'Запуск пока не нужен' },
-  { type: 'monthly', title: 'Ежемесячное ведение', empty: 'Выберите один из шести пакетов', none: 'Ведение пока не нужно' }
+  { type: 'monthly', title: 'Ежемесячное ведение', empty: 'Выберите один из трёх пакетов', none: 'Ведение пока не нужно' }
 ];
 
 function renderPackageOption(item) {
@@ -73,7 +63,7 @@ function syncPackageSelection() {
     byId(`${type}-options`).classList.toggle('has-selection', Boolean(item));
   }
   for (const row of byId('monthly-rates').children) {
-    row.setAttribute('aria-pressed', String(row.dataset.monthly === state.monthlyId));
+    row.classList.toggle('selected', row.querySelector('[data-monthly]').dataset.monthly === state.monthlyId);
   }
 }
 
@@ -92,8 +82,13 @@ byId('service-options').innerHTML = categories.map((category, index) => `
 
 function updateEstimate() {
   syncPackageSelection();
+  if (!state.monthlyId) state.consultationPaid = false;
+  byId('credit-choice').hidden = !state.monthlyId;
+  byId('consultation-paid').checked = Boolean(state.consultationPaid);
   currentResult = calculateEstimate(state, catalog);
   const result = currentResult;
+  byId('estimate-credit').hidden = !result.consultationCredit;
+  document.querySelector('.estimate-main span').textContent = result.consultationCredit ? 'Остаток за первый месяц' : 'Первый месяц';
   document.querySelectorAll('[data-quantity]').forEach(input => {
     const id = input.dataset.quantity;
     const error = state.mode === 'services' ? result.errors[id] : '';
@@ -117,6 +112,7 @@ function updateEstimate() {
   byId('total-monthly').textContent = result.valid ? formatMoney(result.monthly) : '—';
   byId('total-first').textContent = result.valid ? formatMoney(result.firstMonth, result.from) : '—';
   byId('estimate-quick').hidden = result.valid && !result.hasSelection;
+  byId('quick-label').textContent = result.consultationCredit ? 'К оплате' : 'Первый месяц';
   byId('total-quick').textContent = byId('total-first').textContent;
   const otherModeHasSelection = state.mode === 'packages'
     ? Object.values(state.quantities).some(value => parseQuantity(value).value > 0)
@@ -179,17 +175,22 @@ function searchServices() {
 document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
 byId('monthly-rates').addEventListener('click', event => {
   const row = event.target.closest('[data-monthly]');
-  if (!row) return;
+  if (!row || event.ctrlKey || event.shiftKey || event.metaKey) return;
   state.monthlyId = row.dataset.monthly;
   document.querySelector(`input[name="monthly"][value="${state.monthlyId}"]`).checked = true;
   setMode('packages');
   byId('monthly-options').open = false;
-  window.location.hash = 'calculator';
+  byId('calculator').open = true;
   byId('calculator-title').focus({ preventScroll: true });
+  byId('calculator').scrollIntoView({block: 'start'});
 });
 
 function followServicesLink() {
-  if (window.location.hash === '#services') setMode('services');
+  if (['#services','#calculator','#estimate'].includes(location.hash)) {
+    byId('calculator').open = true;
+    if (location.hash === '#services') setMode('services');
+    requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({block: 'start'}));
+  }
 }
 window.addEventListener('hashchange', followServicesLink);
 byId('package-options').addEventListener('change', event => {
@@ -244,7 +245,14 @@ byId('reset-estimate').addEventListener('click', () => {
 byId('service-search').addEventListener('input', searchServices);
 byId('clear-search').addEventListener('click', () => { byId('service-search').value = ''; searchServices(); byId('service-search').focus(); });
 document.querySelectorAll('a[href="#services"]').forEach(link => {
-  link.addEventListener('click', () => setMode('services'));
+  link.addEventListener('click', () => {
+    byId('calculator').open = true;
+    setMode('services');
+  });
+});
+byId('consultation-paid').addEventListener('change', event => {
+  state.consultationPaid = event.target.checked;
+  updateEstimate();
 });
 byId('copy-estimate').addEventListener('click', async () => {
   const text = buildEstimateText(currentResult);
@@ -264,4 +272,3 @@ followServicesLink();
 byId('calculator-layout').hidden = false;
 initializePageNavigation();
 initializeCaseGalleries();
-initializeJourney();

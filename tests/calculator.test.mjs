@@ -19,13 +19,18 @@ test('empty selections do not charge a default package', () => {
   assert.equal(result.hasSelection, false);
 });
 
-test('all six monthly rates are fixed, including when combined with a launch', () => {
+test('all three monthly rates are fixed, including when combined with a launch', () => {
   const rates = [
-    ['Локальный', 20000], ['Региональный', 25000], ['Развитие', 30000],
-    ['Широкий ассортимент', 35000], ['Большой объём', 50000], ['Масштаб', 70000]
+    ['monthly-range', 'Базовый', 35000],
+    ['monthly-volume', 'Масштабирование', 50000],
+    ['monthly-scale', 'Интенсивный', 70000]
   ];
   const monthly = packages.filter(item => item.type === 'monthly');
-  assert.deepEqual(monthly.map(item => [item.name, item.price]), rates);
+  assert.deepEqual(monthly.map(item => [item.id, item.name, item.price]), rates);
+  assert.deepEqual(monthly.map(item => item.limits.match(/\d[\d ]*\d/g)), [
+    ['1 000'], ['1 001', '4 000', '100'], ['4 001', '8 000']
+  ]);
+  assert.deepEqual(monthly.filter(item => item.recommended).map(item => item.id), ['monthly-volume']);
   for (const { id, price } of monthly) {
     const solo = calculate({ mode: 'packages', monthlyId: id });
     assert.deepEqual([solo.oneTime, solo.monthly, solo.firstMonth, solo.from], [0, price, price, false]);
@@ -35,6 +40,47 @@ test('all six monthly rates are fixed, including when combined with a launch', (
       assert.deepEqual(result.lines.map(line => line.from), [true, false]);
       assert.ok(api.buildEstimateText(result).includes(`Ежемесячно: ${api.formatMoney(price)}`));
     }
+  }
+});
+
+test('the first paid consultation counts once towards the first month of management', () => {
+  const consultation = services.find(item => item.id === '01');
+  assert.equal(consultation.price, 5000);
+  assert.equal(consultation.unit, '60 минут');
+  assert.equal(services.find(item => item.id === '02').price, 6000);
+  for (const { id, price } of packages.filter(item => item.type === 'monthly')) {
+    const state = { mode: 'packages', monthlyId: id, consultationPaid: true };
+    const estimate = calculate(state);
+    assert.deepEqual([estimate.consultationCredit, estimate.monthly, estimate.firstMonth], [5000, price, price - 5000]);
+    const text = api.buildEstimateText(estimate);
+    assert.ok(text.includes(`Зачёт оплаченной консультации: −${api.formatMoney(5000)}`));
+    assert.ok(text.includes(`Остаток за первый месяц: ${api.formatMoney(price - 5000)}`));
+    const withLaunch = calculate({ ...state, launchId: 'launch-basic' });
+    assert.deepEqual([withLaunch.oneTime, withLaunch.monthly, withLaunch.firstMonth], [25000, price, price + 20000]);
+  }
+});
+
+test('a consultation credit requires explicit confirmation and a monthly package', () => {
+  for (const [state, expected] of [
+    [{ consultationPaid: true }, 0],
+    [{ consultationPaid: true, launchId: 'launch-basic' }, 25000],
+    [{ consultationPaid: 'false', monthlyId: 'monthly-range' }, 35000],
+    [{ monthlyId: 'monthly-range', quantities: { '01': 1 } }, 35000],
+    [{ mode: 'services', consultationPaid: true, monthlyId: 'monthly-range', quantities: { '01': 1, '25': 1 } }, 20000]
+  ]) {
+    const result = calculate(state);
+    assert.equal(result.firstMonth, expected);
+    assert.equal(result.consultationCredit, 0);
+    assert.doesNotMatch(api.buildEstimateText(result), /Зачёт оплаченной/);
+  }
+});
+
+test('retired rates cannot be selected as management packages', () => {
+  for (const monthlyId of ['monthly-local', 'monthly-regional', 'monthly-growth']) {
+    const result = calculate({ monthlyId, consultationPaid: true });
+    assert.equal(result.valid, false);
+    assert.equal(result.firstMonth, null);
+    assert.equal(api.buildEstimateText(result), '');
   }
 });
 
@@ -57,8 +103,8 @@ test('monthly service quantity counts account units in one month', () => {
 });
 
 test('switching modes cannot double-charge saved inactive selections', () => {
-  const state = { launchId: 'launch-basic', monthlyId: 'monthly-growth', quantities: { '01': 1 } };
-  assert.equal(calculate({ ...state, mode: 'packages' }).firstMonth, 55000);
+  const state = { launchId: 'launch-basic', monthlyId: 'monthly-range', quantities: { '01': 1 } };
+  assert.equal(calculate({ ...state, mode: 'packages' }).firstMonth, 60000);
   assert.equal(calculate({ ...state, mode: 'services' }).firstMonth, 5000);
 });
 
