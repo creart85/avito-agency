@@ -45,5 +45,23 @@ test('published price table matches the calculator and the paid consultation is 
   assert.match(page,/Платная консультация<\/dt><dd>5 000 ₽ \/ 60 мин/);
   assert.match(page,/Первичный разбор<\/dt><dd>0 ₽/);
   assert.match(page,/Экспресс-аудит аккаунта<\/dt><dd>6 000 ₽/);
-  assert.doesNotMatch(page,/<del>|<s>|из шести пакетов|0 ₽ вместо/);
+  assert.doesNotMatch(page, /из шести пакетов|0 ₽ вместо/);
+});
+
+test('only the introductory review compares the four list prices with a free session', () => {
+  const section = page.match(/<section id="consultation"[\s\S]*?<\/section>/)[0];
+  assert.match(section, /<h2 id="consult-title">Бесплатный разбор вашего продвижения на Авито<\/h2>/);
+  const ids = ['02', '04', '26', '11'];
+  const prices = ids.map(id => services.find(service => service.id === id).price);
+  const rows = [...section.matchAll(/<li data-service-id="(\d+)">[\s\S]*?<span>([\d ]+) ₽<\/span>/g)];
+  assert.deepEqual(rows.map(row => row[1]), ids);
+  assert.deepEqual(rows.map(row => Number(row[2].replaceAll(' ', ''))), prices);
+  const total = prices.reduce((sum, price) => sum + price, 0);
+  assert.equal(total, 19000);
+  assert.match(section, /Итого по прайсу<\/dt><dd><s>19 000 ₽<\/s>/);
+  assert.match(section, /Для клиента на первичном разборе<\/dt><dd><strong>0 ₽<\/strong>/);
+  assert.doesNotMatch(page.replace('<s>19 000 ₽</s>', ''), /<(?:del|s)\b/i);
+  assert.ok(section.includes('Вы поймёте, что мешает вашим объявлениям привлекать клиентов и какие конкретные шаги помогут это изменить'));
+  assert.ok(section.includes('data-contact="vk" href="' + profile.vk + '"'));
+  assert.match(section, /Записаться на бесплатный разбор/);
 });
