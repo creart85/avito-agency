@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { caseStudies } from './dist/cases-data.js';
-import { renderCaseVisual } from './case-visuals.mjs';
+import { profile } from './dist/data.js';
+import { renderCasePreview, renderCaseVisual } from './case-visuals.mjs';
 import { renderRates } from './offer-rates.mjs';
 export { renderRates };
 
@@ -10,6 +11,17 @@ const icon = name => `<svg width="20" height="20" aria-hidden="true"><use href="
 const text = value => value.split(/\n\n+/).map(line => `<p>${escapeHtml(line)}</p>`).join('');
 const safeId = id => /^[a-z0-9-]+$/.test(id);
 const figures = count => `${count} ${count === 1 ? 'снимок' : count < 5 ? 'снимка' : 'снимков'}`;
+const featured = ['semitrailers', 'retail-recruitment', 'math-tutor'];
+const reviewLink = className => `<a class="action ${className}" data-contact="vk" data-action="review" href="${escapeHtml(profile.vk)}" target="_blank" rel="noopener noreferrer">Получить бесплатный разбор ${icon('diagonal')}</a>`;
+
+function renderCaseHeadingArt(study) {
+  if (study.id !== 'semitrailers') return icon(study.id);
+  const {src, width, height, alt} = study.images[0];
+  return `<a class="case-proof" href="${src}" data-gallery="${study.galleryId}" data-gallery-index="0" aria-haspopup="dialog" aria-label="Открыть отчёт Авито по спецтехнике за апрель 2025 года">
+              <span>Отчёт</span>
+              <img src="${src}" width="${Number(width)}" height="${Number(height)}" loading="lazy" decoding="async" alt="${escapeHtml(alt)}">
+            </a>`;
+}
 
 export function renderCaseStudy(study) {
   if (!safeId(study.id) || !safeId(study.galleryId)) throw Error('Invalid case ID');
@@ -32,16 +44,22 @@ export function renderCaseStudy(study) {
     ? `<p class="project-kind">${escapeHtml(study.kind)} · ${escapeHtml(study.period)}</p>
                 <p class="project-budget">${escapeHtml(study.budget)}</p>`
     : '';
-  return `        <article class="project" id="case-${study.id}" data-case-id="${study.id}" aria-label="${title}">
+  const compact = primary && !featured.includes(study.id);
+  return `        <article class="project" id="case-${study.id}" data-case-id="${study.id}"${compact ? ' data-compact' : ''} aria-label="${title}">
           <div class="project-heading">
-            <h3>${title}</h3>
-            ${icon(study.id)}
+            <a class="project-name" href="#case-${study.id}"><span class="case-badge">КЕЙС</span><h3>${title}</h3></a>
+            ${renderCaseHeadingArt(study)}
           </div>
-          ${renderCaseVisual(study)}
+          ${renderCasePreview(study)}
           <details class="case-story">
             <summary><span>Кейс и статистика</span>${icon('diagonal')}</summary>
             <div class="project-report">
               <div class="project-copy">
+                <div class="detail-intro">
+                  <button class="go-to-shots" type="button" hidden>К снимкам из Авито</button>
+                  ${renderCaseVisual(study)}
+                </div>
+                ${reviewLink('case-booking')}
                 ${meta}
                 <p class="report-result"><strong>${escapeHtml(primary ? study.metric : study.value + study.suffix)}</strong> — ${escapeHtml(study.label)}</p>
                 <dl class="project-steps">${story}</dl>
@@ -70,10 +88,17 @@ export function renderCasesSection(studies = caseStudies) {
   if (new Set(studies.map(item => item.id)).size !== studies.length) throw Error('Duplicate case IDs');
   const primary = studies.filter(item => item.niche);
   const ordered = [...primary, ...studies.filter(item => !item.niche)];
+  const cards = ordered.map(renderCaseStudy);
+  if (cards.length >= featured.length) {
+    cards.splice(featured.length, 0, `        <aside class="cases-invite">
+          <p>Хотите добиться результата в своей нише? <strong>Обсудим ваш проект</strong></p>
+          ${reviewLink('cases-review')}
+        </aside>`);
+  }
   return `    <section class="results" id="cases" aria-labelledby="cases-title">
       <div class="container">
         <div class="results-head">
-          <h2 id="cases-title">Результаты нашей работы</h2>
+          <h2 id="cases-title">Результаты моих клиентов</h2>
           <div id="case-controls" hidden>
             <label class="sr-only" for="case-picker">Фильтр по нише</label>
             <select id="case-picker" aria-controls="cases-track">
@@ -84,7 +109,7 @@ ${ordered.map((item, index) => `              <option value="${index}">${escapeH
           </div>
         </div>
         <div class="projects" id="cases-track" data-featured-count="${primary.length}">
-${ordered.map(renderCaseStudy).join('\n')}
+${cards.join('\n')}
         </div>
         <div class="case-more">
           <button type="button" class="view-all" id="cases-view-more" aria-controls="cases-track" hidden>Все ${ordered.length} кейсов ${icon('down')}</button>
@@ -95,10 +120,34 @@ ${ordered.map(renderCaseStudy).join('\n')}
     </section>`;
 }
 
+// Add only verified quotes with permission for the exact public attribution.
+// Keep source documents and private correspondence outside the public repository.
+const testimonials = [];
+export function renderTestimonials(entries = testimonials) {
+  const fields = ['niche', 'problem', 'result', 'quote', 'attribution'];
+  const approved = entries.filter(entry => entry.verified === true && entry.approved === true &&
+    fields.every(key => typeof entry[key] === 'string' && entry[key].trim())).slice(0, 3);
+  if (!approved.length) return '';
+  return `    <section class="client-reviews section-space" aria-labelledby="reviews-title">
+      <div class="container">
+        <h2 id="reviews-title">Отзывы клиентов</h2>
+        <div class="reviews-grid">
+${approved.map(entry => `          <article>
+            <h3>${escapeHtml(entry.niche)}</h3>
+            <p>${escapeHtml(entry.problem)}</p>
+            <p><strong>${escapeHtml(entry.result)}</strong></p>
+            <figure><blockquote>«${escapeHtml(entry.quote)}»</blockquote>
+              <figcaption>${escapeHtml(entry.attribution)}</figcaption></figure>
+          </article>`).join('\n')}
+        </div>
+      </div>
+    </section>`;
+}
+
 export function buildCasesPage() {
   const page = new URL('./dist/index.html', import.meta.url);
   let html = fs.readFileSync(page, 'utf8');
-  for (const [key, render] of [['CASES', renderCasesSection], ['RATES', renderRates]]) {
+  for (const [key, render] of [['CASES', renderCasesSection], ['REVIEWS', renderTestimonials], ['RATES', renderRates]]) {
     const marker = new RegExp(`<!-- ${key}:START -->[\\s\\S]*?<!-- ${key}:END -->`);
     if (!marker.test(html)) throw Error(key + ' markers are missing');
     html = html.replace(marker, () => `<!-- ${key}:START -->\n${render()}\n    <!-- ${key}:END -->`);

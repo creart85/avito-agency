@@ -120,7 +120,36 @@ test('all case previews show results before the full report and use comparable s
   const bars = index => [...previews[index].matchAll(/--cv-part:([\d.]+)%/g)].map(hit => Number(hit[1]));
   assert.deepEqual(bars(1), [80, 98]);
   assert.deepEqual(bars(6), [100, Number((413.6 / 1682.9 * 100).toFixed(3))]);
-  assert.match(previews[2], /Иллюстрация/);
+  assert.match(previews[2], /Пример учебной недели/);
+  assert.doesNotMatch(previews[2], /Иллюстрация/);
   assert.match(previews[7], /132 контакта[\s\S]*12 заказов/);
-  assert.match(previews[8], /Июль[\s\S]*Август/);
+  assert.match(previews[8], /15 продаж[\s\S]*вместо 10[\s\S]*Рост продаж на 50%/);
+  assert.match(renderCaseStudy(caseStudies[8]).split('<details')[1], /Июль[\s\S]*Август/);
+  for (const preview of previews) {
+    assert.match(preview,/class="case-badge">КЕЙС/);
+    assert.doesNotMatch(preview,/по данным|по словам|со слов|cv-note|\. п\.|января|июня|октября|декабря/);
+  }
+  assert.match(previews[1],/С 80% до 98%[\s\S]*608/);
+  assert.match(previews[5],/225 000 ₽[\s\S]*330 000 ₽[\s\S]*до прочих расходов и налогов/);
+});
+
+test('the first three previews lead to one invitation, then six compact priority cases', () => {
+  const section = renderCasesSection();
+  const [highlights, rest] = section.split('<aside class="cases-invite">');
+  assert.equal(highlights.match(/data-case-id=/g).length, 3);
+  assert.match(rest, /Хотите добиться результата в своей нише\? <strong>Обсудим ваш проект<\/strong>/);
+  assert.match(rest, /class="action cases-review"[^>]+>Получить бесплатный разбор/);
+  const compact = [...rest.matchAll(/data-case-id="([\w-]+)" data-compact/g)];
+  assert.deepEqual(compact.map(([,id]) => id), caseStudies.slice(3, 9).map(item => item.id));
+});
+
+test('the flagship thumbnail opens the original April report and each story offers a direct review', () => {
+  const first = caseStudies[0];
+  const card = renderCaseStudy(first).split('<details')[0];
+  assert.ok(card.includes(`class="case-proof" href="${first.images[0].src}" data-gallery="${first.galleryId}" data-gallery-index="0"`));
+  assert.ok(card.includes(`<img src="${first.images[0].src}"`));
+  for (const study of caseStudies) {
+    const report = renderCaseStudy(study).split('<div class="project-report">')[1];
+    assert.match(report, /class="action case-booking" data-contact="vk" data-action="review" href="https:\/\/vk\.me\/creart85"[^>]+>Получить бесплатный разбор/);
+  }
 });

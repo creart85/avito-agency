@@ -6,7 +6,7 @@ function bars(rows, max = Math.max(...rows.map(([, value]) => value))) {
 }
 
 function metric(value, caption) {
-  return `<div class="cv-metric"><strong>${value}</strong><span>${caption}</span></div>`;
+  return outcome(value, caption);
 }
 
 function flow(first, last) {
@@ -81,10 +81,12 @@ function trailer() {
   </svg>`;
 }
 
-function calendar() {
-  return `<div class="cv-calendar" aria-label="Условное расписание с занятыми местами" role="img">
-    <div aria-hidden="true">${'<i></i>'.repeat(21)}</div>
-    <span>Иллюстрация</span>
+function schedule() {
+  const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'];
+  return `<div class="cv-week" role="img" aria-label="Пример плотного расписания занятий без имён и времени уроков">
+    <div class="week-heading">Пример учебной недели</div>
+    <div class="week-days" aria-hidden="true">${days.map(day =>
+      `<div><b>${day}</b><i></i><i></i><i></i></div>`).join('')}</div>
   </div>`;
 }
 
@@ -95,22 +97,22 @@ const visuals = {
     ${trailer()}
     <div class="cv-deal">
       <div><b>47 000 ₽</b>за сделку с учётом Авито, ведения и менеджера</div>
-      <div><b>65 000 ₽</b>ведение за месяц</div>
+      <div class="cv-details"><b>65 000 ₽</b>ведение за месяц</div>
     </div>
-    <div class="cv-note">Запуск с нуля · Апрель 2025 · По данным Артура</div>`,
+    <div class="cv-note"><span class="cv-details">Запуск с нуля · </span>Апрель 2025 · По данным Артура</div>`,
   'retail-recruitment': () => `
     ${metric('+18 п. п.', 'Укомплектованность по данным HR')}
     ${bars([['Было',80,'80%'],['Стало',98,'98%']],100)}
-    <div>≈608 дополнительно занятых мест по расчёту</div>
-    <div class="cv-note">1 сент. – 10 фев. · Часть данных расчётная<br>≈6 318 контактов · Авито ≈1,25 млн ₽<br>Ведение 50 000 ₽/мес.</div>`,
+    <div>≈608 дополнительно занятых рабочих мест по расчёту</div>
+    <div class="cv-note">1 сент. – 10 фев.<span class="cv-details"> · Часть данных расчётная<br>≈6 318 контактов · Авито ≈1,25 млн ₽<br>Ведение 50 000 ₽/мес.</span></div>`,
   'math-tutor': () => `
     <div class="cv-tutor">
-      <div>${metric('&gt;100 000 ₽', 'Сверх зарплаты в месяц')}
+      <div>${metric('&gt;100 000 ₽', 'Дополнительный доход в месяц')}
         <div>Расписание на год вперёд по данным Артура</div>
       </div>
-      ${calendar()}
+      ${schedule()}
     </div>
-    <div class="cv-note">3 апреля – 3 июня · Авито<br>78 контактов за 63 755 ₽</div>`,
+    <div class="cv-note">3 апреля – 3 июня<span class="cv-details"> · Авито<br>78 контактов за 63 755 ₽</span></div>`,
   'online-business-lawyer': () => `
     ${metric('×1,5', 'Доход к затратам по оценке клиента')}
     ${bars([['Денежные вложения',53637.34,'53,6 тыс. ₽'],['Оценочный доход',80456,'80–81 тыс. ₽']])}
@@ -118,7 +120,7 @@ const visuals = {
   accounting: () => `
     ${metric('69 000 ₽', 'Сумма договоров по данным клиента')}
     ${flow('978 просмотров','199 контактов')}
-    <div>106,1 ₽ за контакт</div>
+    <div class="cv-details">106,1 ₽ за контакт</div>
     <div class="cv-note">Авито · 1–30 апреля</div>`,
   'car-alarms': () => `
     ${metric('≈330 000 ₽', 'Заработок со слов клиента за два месяца')}
@@ -171,4 +173,86 @@ export function renderCaseVisual(study) {
   if (!Object.hasOwn(archive,id)) throw Error('Missing case visual: '+id);
   const [value, caption, chart, period] = archive[id];
   return `<div class="cv-visual">${metric(value,caption)}${chart}<div class="cv-note">${period}</div></div>`;
+}
+
+// The cards highlight the outcome. Exact reporting periods, sources and calculations
+// are rendered separately in the full report, including when JavaScript is unavailable.
+function outcome(number, caption, lead = '') {
+  return `<div class="cv-metric">${lead ? `<span>${lead}</span>` : ''}<strong>${number}</strong><span>${caption}</span></div>`;
+}
+const contactCost = (before, beforeText, after, afterText) =>
+  bars([['Было', before, beforeText], ['Стало', after, afterText]]);
+
+const previews = {
+  semitrailers: () => `
+    ${outcome('<small>Около</small> 36 млн ₽', 'продаж за первый месяц')}
+    <div class="cv-equation">9 сделок × 4 млн ₽ <span>средний чек</span></div>
+    ${trailer()}
+    <div class="cv-deal"><div><b>47 000 ₽</b> за привлечение одной сделки с учётом расходов на Авито, ведение и менеджера</div></div>`,
+  'retail-recruitment': () => `
+    ${outcome('С 80% до 98%', 'укомплектованности штата')}
+    ${bars([['Было',80,'80%'],['Стало',98,'98%']],100)}
+    <div class="cv-positions">Около <b>608</b> дополнительно закрытых рабочих мест</div>`,
+  'math-tutor': () => `
+    ${outcome('<small>Более</small> 100 000 ₽', 'дополнительного дохода в месяц с Авито')}
+    ${schedule()}
+    <div>Расписание занятий на год вперёд</div>`,
+  'online-business-lawyer': () => `
+    ${outcome('в 1,5 раза', 'больше, чем вложила', 'Заработала')}
+    ${bars([['Вложено',53637.34,'53,6 тыс. ₽'],['Заработано',80456,'≈80–81 тыс. ₽']])}`,
+  accounting: () => `
+    ${outcome('69 000 ₽', 'договоры на постоянное ведение')}
+    <div class="cv-flow"><b>199 контактов</b> за первый месяц продвижения</div>`,
+  'car-alarms': () => `
+    ${outcome('<small>Около</small> 225 000 ₽', 'за два месяца после расходов на Авито и ведение')}
+    <div class="cv-split" aria-hidden="true"><i style="width:${104657.5/330000*100}%"></i></div>
+    <div class="cv-key"><span>Расходы</span><span>Остаток</span></div>
+    <div class="cv-gross">≈330 000 ₽ заработано за два месяца</div>
+    <div class="cv-limit">Остаток до прочих расходов и налогов</div>`,
+  'medical-equipment': () => `
+    ${outcome('на 75%', 'в 2025 году', 'Снизил стоимость контакта')}
+    ${contactCost(1682.9,'1 682,9 ₽',413.6,'413,6 ₽')}`,
+  'event-entertainment': () => `
+    ${outcome('123 150 ₽','заказов за 17 дней')}
+    ${flow('132 контакта', '12 заказов')}`,
+  motorcycles: () => `
+    ${outcome('15 продаж', 'вместо 10')}
+    <div class="cv-columns"><div>Было 10<i style="height:32px"></i></div><div>Стало 15<i style="height:48px"></i></div></div>
+    <div class="cv-growth">Рост продаж на 50%</div>`,
+  'gates-crimea': () => `
+    ${outcome('32 контакта', 'за неделю')}
+    ${flow('Цена контакта','124,1 ₽')}`,
+  cosmetology: () => `
+    ${outcome('41 контакт', 'по объявлению о мезотерапии')}
+    ${flow('Расходы на Авито','4 648 ₽')}`,
+  'water-drilling': () => `
+    ${outcome('28 контактов', 'на старте продвижения')}
+    ${flow('Цена контакта','910,5 ₽')}`,
+  'furniture-novosibirsk': () => `
+    ${outcome('608 контактов', 'за два месяца')}
+    ${bars([['Первый месяц',357,'357'],['Второй месяц',251,'251']])}`,
+  'electricians-recruitment': () => `
+    ${outcome('588 контактов', 'по вакансиям электромонтажников')}
+    ${flow('Цена контакта','206,9 ₽')}`,
+  'ozon-recruitment': () => `
+    ${outcome('на 29%', 'по вакансиям на складах', 'Снизил стоимость контакта')}
+    ${contactCost(124.1,'124,1 ₽',88.1,'88,1 ₽')}`,
+  'food-production-recruitment': () => `
+    ${outcome('2 389 контактов', 'по вакансиям на производстве')}
+    ${flow('Цена контакта','76,9 ₽')}`,
+  'industrial-equipment': () => `
+    ${outcome('270 контактов', 'по оборудованию и услугам')}
+    ${flow('Цена контакта','465,3 ₽')}`,
+  'web-seo': () => `
+    ${outcome('в 4,3 раза', 'по всему аккаунту', 'Снизил стоимость контакта')}
+    ${contactCost(5821.7,'5 821,7 ₽',1342.7,'1 342,7 ₽')}`,
+  'bankruptcy-law': () => `
+    ${outcome('175 контактов', 'по услугам банкротства и реструктуризации')}
+    ${flow('Цена контакта','236,8 ₽')}`
+};
+
+export function renderCasePreview({ id }) {
+  if (!Object.hasOwn(previews, id)) throw Error('Missing case preview: ' + id);
+  const theme = id === 'semitrailers' ? ' cv-feature' : id === 'retail-recruitment' ? ' cv-hiring' : '';
+  return `<div class="cv-visual${theme}">${previews[id]()}</div>`;
 }

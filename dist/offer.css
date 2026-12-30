@@ -12,6 +12,14 @@
   background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 40' fill='none' stroke='%238fb4e9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h68M54 3l17 17-17 17'/%3E%3C/svg%3E");
 }
 .offer-intro { margin:auto; max-width:72ch; color:#e4edfb; font-size:17px; text-wrap:balance; }
+.client-reviews { background:var(--pale); }
+.reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:24px; margin-top:32px; }
+.reviews-grid article { background:white; padding:24px; border-radius:14px; }
+.reviews-grid p { margin-top:10px; color:var(--muted); }
+.reviews-grid strong { color:var(--blue); }
+.reviews-grid blockquote { margin:18px 0 8px; padding-top:16px; border-top:1px solid var(--line); font-size:18px; }
+.reviews-grid figcaption { color:var(--muted); }
+.consult-outcome { max-width:68ch; margin:0 auto 24px; font-size:clamp(17px,1.46vw,21px); font-weight:650; line-height:1.45; text-wrap:balance; }
 #consultation .consult-services { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:32px 0; border-block:1px solid #405578; padding-block:24px; }
 #consultation .consult-services li { display:grid; grid-template-columns:1fr; align-content:start; justify-items:start; gap:8px; padding:0 clamp(16px,2vw,32px); text-align:left; border:none; }
 #consultation .consult-services li + li { border-left:1px solid #405578; }
@@ -64,13 +72,9 @@
 /* Keep the legacy branding on the shirt outside the visible frame. */
 .offer-owner { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:6%; }
 .offer-role { font-size:20px; margin-top:12px; }
-.offer-facts { display:grid; grid-template-columns:.94fr 1fr 1.15fr; margin-top:32px; gap:20px; }
-.offer-facts > div { display:grid; gap:8px; align-content:start; }
-.offer-facts dt { font-size:16px; line-height:1.35; text-wrap:balance; }
-.offer-facts dd { grid-row:1; margin:0; line-height:1.1; font-weight:800; letter-spacing:-.04em; font-size:clamp(30px,3.6vw,52px); color:var(--blue); white-space:nowrap; }
 .offer-owner .proof-total { margin:16px 0; }
 .offer-owner .proof-total summary { padding:12px 0; color:var(--blue); font-size:16px; }
-.offer-owner-note { font-size:18px; }
+.offer-owner-note { font-size:18px; margin-block:14px; max-width:58ch; }
 .offer-owner-actions { display:flex; align-items:center; gap:8px 24px; flex-wrap:wrap; margin-top:24px; }
 .offer-owner .speech-photo { aspect-ratio:1.1; }
 .offer-owner .speech-photo img { top:-63%; }
@@ -90,7 +94,6 @@
   .offer-included { display:block; }
   .offer-included ul { margin-top:8px; display:grid; grid-template-columns:1fr 1fr; }
   .offer-owner { grid-template-columns:1.65fr 1fr; gap:4%; }
-  .offer-facts { gap:12px; }
 }
 @media (max-width: 960px) {
   #monthly-rates { grid-template-columns:1fr; gap:16px; }
@@ -131,7 +134,5 @@
   #monthly-rates .offer-calc { margin-top:2px; }
   .offer-included ul { grid-template-columns:1fr; }
   .offer-owner .action { padding-inline:16px; }
-  .offer-facts { grid-template-columns:1fr; margin-top:24px; }
-  .offer-facts > div { grid-template-columns:108px 1fr; align-items:center; }
   .offer-role,.offer-owner-note { font-size:16px; }
 }

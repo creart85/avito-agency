@@ -28,6 +28,7 @@ export function initializePageNavigation() {
   const track = document.getElementById('cases-track');
   if (!track) return;
   const cards = [...track.querySelectorAll('.project')];
+  const invite = track.querySelector('.cases-invite');
   const count = Number(track.dataset.featuredCount);
   const controls = document.getElementById('case-controls');
   const picker = document.getElementById('case-picker');
@@ -49,6 +50,7 @@ export function initializePageNavigation() {
     const filtered = filter !== '';
     const all = limit === cards.length && !filtered;
     cards.forEach((card, i) => { card.hidden = filtered ? i !== Number(filter) : i >= limit; });
+    if (invite) invite.hidden = filtered;
     track.classList.toggle('filtered-project', filtered);
     toggle.setAttribute('aria-expanded', String(all));
     toggle.textContent = all ? 'Свернуть список' : label;
@@ -71,20 +73,6 @@ export function initializePageNavigation() {
     const report = story.querySelector('.project-report');
     active = {story, report, position, opener: opener || story.querySelector('summary')};
     document.getElementById('case-detail-title').textContent = card.querySelector('h3').textContent;
-    const overview = document.createElement('div');
-    overview.className = 'detail-intro';
-    const evidence = document.createElement('button');
-    evidence.className = 'go-to-shots';
-    evidence.type = 'button';
-    evidence.textContent = 'К снимкам из Авито';
-    evidence.addEventListener('click', () => {
-      const firstLink = report.querySelector('.project-shots a');
-      firstLink.scrollIntoView({block:'center',behavior:'instant'});
-      firstLink.focus({preventScroll:true});
-    });
-    overview.append(evidence);
-    overview.append(card.querySelector('.cv-visual').cloneNode(true));
-    report.querySelector('.project-copy').prepend(overview);
     inner.append(report);
     document.documentElement.classList.add('story-open');
     if (!switching) modal.showModal();
@@ -110,6 +98,20 @@ export function initializePageNavigation() {
   });
   if (modal.showModal) cards.forEach(card => {
     const summary = card.querySelector('summary');
+    const title = card.querySelector('.project-name');
+    title.setAttribute('aria-haspopup','dialog');
+    title.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      showCase(card, title);
+    });
+    const evidence = card.querySelector('.go-to-shots');
+    const firstLink = card.querySelector('.project-shots a');
+    evidence.hidden = false;
+    evidence.addEventListener('click', () => {
+      firstLink.scrollIntoView({block:'center',behavior:'instant'});
+      firstLink.focus({preventScroll:true});
+    });
     summary.setAttribute('aria-haspopup','dialog');
     summary.setAttribute('aria-label','Кейс и статистика «' + card.getAttribute('aria-label') + '»');
     summary.addEventListener('click', event => { event.preventDefault(); showCase(card, summary); });
@@ -123,7 +125,6 @@ export function initializePageNavigation() {
   function restoreCase(switching = false) {
     if (!active || (modal.open && !switching)) return;
     const {report, story, opener} = active;
-    report.querySelector('.detail-intro').remove();
     story.append(report);
     active = null;
     if (switching) return;
@@ -139,11 +140,6 @@ export function initializePageNavigation() {
     card.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     showCase(card);
   }
-  document.querySelectorAll('.hero-proof a').forEach(link => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    showCase(document.getElementById(link.hash.slice(1)), link);
-  }));
   controls.hidden = false;
   toggle.addEventListener('click', () => display(!picker.value && visible === cards.length ? count : cards.length));
   more.addEventListener('click', () => {
