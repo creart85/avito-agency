@@ -13,6 +13,11 @@
 !/Открыть черновик.cmd
 !/dist/
 !/dist/**
+
+# Client images and ad creatives must stay outside the published site.
+/dist/assets/case-studies/
+/dist/assets/cases/
+/dist/assets/creatives/
 !/tests/
 !/tests/**
 

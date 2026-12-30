@@ -1,7 +1,6 @@
 import { profile, services, packages } from './data.js?v=leads1';
 import { calculateEstimate, buildEstimateText, parseQuantity, formatMoney } from './calculator.js?v=20261230';
-import { initializePageNavigation } from './navigation.js?v=position1';
-import { initializeCaseGalleries } from './gallery.js?v=20261230';
+import { initializePageNavigation } from './navigation.js?v=anonymous1';
 
 const catalog = { services, packages };
 const state = { mode: 'packages', launchId: '', monthlyId: '', quantities: {} };
@@ -271,4 +270,3 @@ updateEstimate();
 followServicesLink();
 byId('calculator-layout').hidden = false;
 initializePageNavigation();
-initializeCaseGalleries();

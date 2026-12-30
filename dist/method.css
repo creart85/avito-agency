@@ -66,31 +66,11 @@
   content:""; position:absolute; inset:0 0 auto; height:28px; border:2px solid;
   border-top:0; border-radius:0 0 16px 16px;
 }
-.work-samples { margin-top:48px; }
-.work-samples h3 { font-size:clamp(23px,2.1vw,32px); }
-.sample-head { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin-bottom:24px; }
-.sample-head p { margin:8px 0 0; color:var(--muted); line-height:1.45; max-width:52ch; }
-.client-ads { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.5vw,36px); }
-.client-ads figure { display:grid; grid-template-rows:auto 1fr; gap:16px; }
-.client-ads .ad-image { position:relative; display:block; cursor:zoom-in; border-radius:14px; align-self:start; }
-.ad-image img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:inherit; }
-.ad-image svg {
-  position:absolute; right:8px; top:8px; width:36px; height:36px;
-  border-radius:50%; padding:7px; color:#fff; background:var(--ink);
-}
-.ad-image:is(:hover,:focus-visible) svg { background:var(--blue); }
-.client-ads figcaption { display:flex; flex-direction:column; align-items:start; }
-.client-ads h4 { font-size:clamp(19px,1.56vw,22px); line-height:1.32; text-wrap:balance; margin:0 0 12px; }
-.client-ads p { display:flex; flex-wrap:wrap; gap:2px 12px; color:var(--muted); font-size:16px; margin-top:auto; }
-.client-ads strong { color:var(--ink); font-weight:800; }
-.ad-report { display:inline-flex; gap:8px; align-items:center; min-height:44px; color:var(--blue); font-weight:750; }
-.ad-report:hover { text-decoration:underline; }
-
 @media (max-width:70rem) {
   .work-diagnosis { column-gap:4%; }
   .work-diagnosis h2 { font-size:32px; }
   .work-steps li { padding-inline:5px; }
-  .work-method-body { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); column-gap:6%; align-items:center; }
+  .work-method-body { max-width:650px; margin-inline:auto; }
   .work-road { padding:0; }
   .work-steps { position:relative; grid-template-columns:1fr; grid-template-rows:repeat(6,1fr); }
   .work-steps li {
@@ -118,18 +98,6 @@
   .work-steps::after {
     width:14px; height:calc(100% / 3); border:2px solid; border-left:0; border-radius:0 10px 10px 0;
   }
-  .work-samples { margin:0; }
-  .sample-head { grid-template-columns:1fr; gap:14px; margin-bottom:16px; }
-  .sample-head p { margin-top:4px; font-size:16px; }
-  .sample-head h3 { font-size:20px; }
-  .client-ads { grid-template-columns:1fr; gap:0; }
-  .client-ads figure { grid-template-rows:auto; grid-template-columns:min(36%,150px) minmax(0,1fr); align-items:center; gap:16px; border-top:1px solid var(--line); padding-block:16px; }
-  .client-ads figure:last-child { padding-bottom:0; }
-  .client-ads h4 { font-size:17px; margin-bottom:8px; }
-  .ad-image svg { top:4px; right:4px; width:28px; height:28px; padding:5px; }
-  .client-ads p { flex-direction:column; font-size:15px; line-height:1.42; }
-  .client-ads strong { font-size:16px; }
-  .client-ads .ad-image { align-self:center; }
 }
 @media (max-width:58rem) {
   .work-diagnosis { grid-template-columns:1fr; grid-template-areas:"heading" "funnel" "value"; gap:24px; }
@@ -149,7 +117,5 @@
   .work-value p { font-size:16px; margin-top:12px; }
   .work-value .work-goal { font-size:18px; text-wrap:pretty; }
   .work-economics ul { display:flex; flex-direction:column; gap:12px; }
-  .work-method-body { grid-template-columns:minmax(0,1fr); row-gap:28px; }
   .work-audit { width:100%; padding:12px 16px; margin-top:20px; min-height:48px; font-size:16px; line-height:1.32; text-wrap:balance; }
-  .client-ads figure { grid-template-columns:min(37%,165px) minmax(0,1fr); gap:14px; }
 }

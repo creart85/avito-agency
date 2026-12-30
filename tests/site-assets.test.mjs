@@ -1,59 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readFileSync, statSync } from 'node:fs';
-import { caseStudies } from '../dist/cases-data.js';
-import { caseGalleries, getGalleryFrame } from '../dist/gallery.js';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 
 const dist = new URL('../dist/', import.meta.url);
 const html = readFileSync(new URL('index.html', dist), 'utf8');
 
-function imageSize(bytes, src) {
-  if (src.endsWith('.png')) {
-    assert.equal(bytes.toString('hex', 0, 8), '89504e470d0a1a0a', src);
-    assert.equal(bytes.toString('ascii', 12, 16), 'IHDR', src);
-    return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+test('old client files and gallery are neither served nor referenced by the site', () => {
+  for (const path of ['assets/case-studies', 'assets/cases', 'assets/creatives', 'gallery.js']) {
+    assert.equal(existsSync(new URL(path, dist)), false, path);
   }
-  // JPEG stores height before width in the start-of-frame segment.
-  assert.equal(bytes.readUInt16BE(0), 0xffd8, src);
-  let offset = 2;
-  while (offset + 8 < bytes.length && bytes[offset] === 0xff) {
-    while (bytes[offset] === 0xff) offset++;
-    const marker = bytes[offset++];
-    if (marker === 0xda || marker === 0xd9) break;
-    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
-      return [bytes.readUInt16BE(offset + 5), bytes.readUInt16BE(offset + 3)];
-    }
-    const length = bytes.readUInt16BE(offset);
-    assert.ok(length >= 2, src);
-    offset += length;
+  for (const name of readdirSync(dist, { recursive: true })) {
+    if (!/\.(?:js|mjs|css|html|json)$/i.test(name)) continue;
+    const source = readFileSync(new URL(name.replaceAll('\\', '/'), dist), 'utf8');
+    assert.doesNotMatch(source, /(?:assets\/(?:case-studies|cases|creatives)\/|gallery\.js|data-gallery)/i, name);
   }
-  assert.fail(`Missing JPEG frame in ${src}`);
-}
-
-test('every gallery frame has a unique file, accurate dimensions and meaningful Russian labels', () => {
-  const hashes = new Map();
-  const mismatches = [];
-  assert.equal(Object.keys(caseGalleries).length, caseStudies.length);
-  for (const { galleryId, images } of caseStudies) {
-    assert.ok(images.length, galleryId);
-    images.forEach((frame, index) => {
-      const { src, alt, caption, width, height } = frame;
-      assert.deepEqual(getGalleryFrame(galleryId, index)?.item, frame, src);
-      assert.match(src, /^\.\/assets\/case-studies\/[a-z\d-]+\.(?:png|jpe?g)$/);
-      for (const label of [alt, caption]) {
-        assert.match(label, /[а-яё]{3}/iu, src);
-        assert.doesNotMatch(label, /<[^>]+>|https?:\/\/|undefined|\[заполню позже\]/iu, src);
-      }
-      const bytes = readFileSync(new URL(src, dist));
-      const hash = createHash('sha256').update(bytes).digest('hex');
-      assert.ok(!hashes.has(hash), `${src} duplicates ${hashes.get(hash)}`);
-      hashes.set(hash, src);
-      const [w, h] = imageSize(bytes, src);
-      if (w !== width || h !== height) mismatches.push(`${src}: ${width}×${height} → ${w}×${h}`);
-    });
-  }
-  assert.deepEqual(mismatches, [], 'Catalog dimensions must match original files');
 });
 
 test('local src, srcset and href targets resolve and both downloads are PDFs', () => {

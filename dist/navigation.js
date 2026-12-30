@@ -78,7 +78,9 @@ export function initializePageNavigation() {
     if (!switching) modal.showModal();
     else {
       if (location.hash.startsWith('#case-')) history.replaceState(null, '', '#' + card.id);
-      if (document.activeElement.disabled) document.getElementById('detail-close').focus();
+      if (!modal.contains(document.activeElement) || document.activeElement.disabled) {
+        document.getElementById('detail-close').focus({preventScroll:true});
+      }
     }
     modal.scrollTop = 0;
   }
@@ -105,12 +107,12 @@ export function initializePageNavigation() {
       event.preventDefault();
       showCase(card, title);
     });
-    const evidence = card.querySelector('.go-to-shots');
-    const firstLink = card.querySelector('.project-shots a');
+    const evidence = card.querySelector('.go-to-stats');
+    const statsTitle = card.querySelector('.project-stats h4');
     evidence.hidden = false;
     evidence.addEventListener('click', () => {
-      firstLink.scrollIntoView({block:'center',behavior:'instant'});
-      firstLink.focus({preventScroll:true});
+      statsTitle.scrollIntoView({block:'center',behavior:'instant'});
+      statsTitle.focus({preventScroll:true});
     });
     summary.setAttribute('aria-haspopup','dialog');
     summary.setAttribute('aria-label','Кейс и статистика «' + card.getAttribute('aria-label') + '»');

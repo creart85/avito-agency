@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { renderRates, renderTestimonials } from '../build-cases.mjs';
-import { caseGalleries } from '../dist/gallery.js';
 import { profile, services } from '../dist/data.js';
 
 const page = readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
@@ -36,7 +35,7 @@ test('real lead magnet and direct contact links, no form or false delivery', () 
   assert.doesNotMatch(page, /<a [^>]*href="https:\/\/vk\.ru\/creart85"/);
   for (const [,key,href] of page.matchAll(/data-contact="(\w+)"[^>]*? href="([^"]+)"/g))
     assert.equal(href,{vk:profile.vk,phone:'tel:'+profile.phone,email:'mailto:'+profile.email}[key]);
-  for(const id of ['privacy','cookie-notice','payment','requisites','nav-materials','downloads','creatives','start']) assert.ok(page.includes('id="'+id+'"'));
+  for(const id of ['privacy','cookie-notice','payment','requisites','nav-materials','downloads','start']) assert.ok(page.includes('id="'+id+'"'));
   assert.ok(page.includes('https://disk.yandex.ru/i/RMxvPdBpujUudQ') && page.includes('https://aavito1.ru/#pay'));
 });
 
@@ -90,14 +89,9 @@ test('only the introductory review compares the four list prices with a free ses
   assert.match(section, /зачту 5 000 ₽ в оплату первого месяца/);
 });
 
-test('each client creative opens the corresponding project report', () => {
-  const examples = page.slice(page.indexOf('id="approach-examples"'),page.indexOf('class="proof-total work-economics"'));
-  const reports = [...examples.matchAll(/class="ad-report" href="([^"]+)" data-gallery="([^"]+)" data-gallery-index="(\d+)"/g)];
-  assert.equal(reports.length, 3);
-  assert.equal(examples.match(/class="ad-image"/g).length, 3);
-  for (const [,url,key,index] of reports) assert.equal(url,caseGalleries[key].items[Number(index)].src);
-  assert.match(examples,/по проекту за указанный период/);
-  assert.doesNotMatch(examples,/training-/);
+test('home page and navigation no longer include client ad examples or gallery controls', () => {
+  assert.doesNotMatch(page, /work-samples|approach-examples|ad-(?:report|image)|(?:id=["']|#)creatives\b/i);
+  assert.doesNotMatch(page, /data-gallery|gallery-(?:image|dialog)|case-proof|go-to-shots|project-shots/i);
 });
 
 test('empty or unapproved testimonials render no section and approved text is escaped', () => {
