@@ -8,6 +8,8 @@
 !/README.md
 !/package.json
 !/build-cases.mjs
+!/case-visuals.mjs
+!/offer-rates.mjs
 !/Открыть черновик.cmd
 !/dist/
 !/dist/**

@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { caseStudies } from './dist/cases-data.js';
-import { packages } from './dist/data.js';
-import { formatMoney } from './dist/calculator.js';
+import { renderCaseVisual } from './case-visuals.mjs';
+import { renderRates } from './offer-rates.mjs';
+export { renderRates };
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 const icon = name => `<svg width="20" height="20" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
@@ -27,23 +28,24 @@ export function renderCaseStudy(study) {
                     <span>${escapeHtml(caption)} ${icon('zoom')}</span>
                   </a>`;
   }).join('\n                  ');
+  const meta = primary
+    ? `<p class="project-kind">${escapeHtml(study.kind)} · ${escapeHtml(study.period)}</p>
+                <p class="project-budget">${escapeHtml(study.budget)}</p>`
+    : '';
   return `        <article class="project" id="case-${study.id}" data-case-id="${study.id}" aria-label="${title}">
           <div class="project-heading">
             <h3>${title}</h3>
-            ${primary ? icon(study.id) : ''}
+            ${icon(study.id)}
           </div>
-          ${primary ? `<p class="project-kind">${escapeHtml(study.kind)}</p>` : ''}
-          <div class="project-fact">
-            <strong>${escapeHtml(primary ? study.metric : study.value + study.suffix)}</strong>
-            <p>${escapeHtml(study.label)}</p>
-          </div>
-          ${primary ? `<dl class="project-steps">${story}</dl>
-          <div class="project-cost">${escapeHtml(study.period)}<br>${escapeHtml(study.budget)}</div>` : text(study.summary)}
+          ${renderCaseVisual(study)}
           <details class="case-story">
-            <summary><span>Посмотреть кейс</span>${icon('diagonal')}</summary>
+            <summary><span>Кейс и статистика</span>${icon('diagonal')}</summary>
             <div class="project-report">
               <div class="project-copy">
-                ${primary ? text(study.summary) + study.details.map(text).join('') : `<dl class="project-steps">${story}</dl>`}
+                ${meta}
+                <p class="report-result"><strong>${escapeHtml(primary ? study.metric : study.value + study.suffix)}</strong> — ${escapeHtml(study.label)}</p>
+                <dl class="project-steps">${story}</dl>
+                ${text(study.summary)}${primary ? study.details.map(text).join('') : ''}
                 <p class="case-source">${escapeHtml(study.note)}</p>
               </div>
               <div class="project-shots">
@@ -55,6 +57,15 @@ export function renderCaseStudy(study) {
         </article>`.replace(/^ +$/gm, '');
 }
 
+const filters = {
+  'retail-recruitment': 'Найм в магазины', 'math-tutor': 'Репетитор', 'online-business-lawyer': 'Онлайн-юрист',
+  accounting: 'Бухгалтерия', 'medical-equipment': 'Медоборудование', 'event-entertainment': 'Праздники',
+  'gates-crimea': 'Ворота и маркизы', cosmetology: 'Косметология', 'water-drilling': 'Бурение',
+  'furniture-novosibirsk': 'Мебель', 'electricians-recruitment': 'Электромонтажники',
+  'ozon-recruitment': 'Найм на склады', 'food-production-recruitment': 'Найм на производство',
+  'industrial-equipment': 'Станки', 'web-seo': 'Сайты и SEO', 'bankruptcy-law': 'Банкротство'
+};
+
 export function renderCasesSection(studies = caseStudies) {
   if (new Set(studies.map(item => item.id)).size !== studies.length) throw Error('Duplicate case IDs');
   const primary = studies.filter(item => item.niche);
@@ -64,38 +75,24 @@ export function renderCasesSection(studies = caseStudies) {
         <div class="results-head">
           <h2 id="cases-title">Результаты нашей работы</h2>
           <div id="case-controls" hidden>
-            <label class="sr-only" for="case-picker">Перейти к кейсу по нише</label>
+            <label class="sr-only" for="case-picker">Фильтр по нише</label>
             <select id="case-picker" aria-controls="cases-track">
               <option value="">Выбрать нишу</option>
-${ordered.map((item, index) => `              <option value="${index}">${escapeHtml(item.category)}</option>`).join('\n')}
+${ordered.map((item, index) => `              <option value="${index}">${escapeHtml(filters[item.id] ?? item.category)}</option>`).join('\n')}
             </select>
             <button type="button" class="view-all" id="cases-view-toggle" aria-controls="cases-track" aria-expanded="false">Все ${ordered.length} кейсов</button>
           </div>
         </div>
-        <div id="cases-scroll" hidden>
-          <span id="cases-position" aria-live="polite"></span>
-          <input type="range" min="0" max="${primary.length - 1}" value="0" step="1" aria-label="Прокрутить кейсы" aria-controls="cases-track">
-          <button type="button" id="cases-prev" aria-label="Предыдущие кейсы" aria-controls="cases-track">${icon('prev')}</button>
-          <button type="button" id="cases-next" aria-label="Следующие кейсы" aria-controls="cases-track">${icon('next')}</button>
-        </div>
         <div class="projects" id="cases-track" data-featured-count="${primary.length}">
 ${ordered.map(renderCaseStudy).join('\n')}
         </div>
-        <button type="button" class="view-all" id="cases-view-collapse" aria-controls="cases-track" hidden>Свернуть список кейсов</button>
-        <p class="case-note">Результаты отдельных проектов. Итог зависит от ниши, бюджета, спроса и работы с обращениями.</p>
+        <div class="case-more">
+          <button type="button" class="view-all" id="cases-view-more" aria-controls="cases-track" hidden>Все ${ordered.length} кейсов ${icon('down')}</button>
+          <button type="button" class="view-all" id="cases-view-collapse" aria-controls="cases-track" hidden>Свернуть список кейсов ${icon('up')}</button>
+        </div>
+        <p class="case-note">Результаты зависят от ниши, бюджета, спроса и обработки обращений.</p>
       </div>
     </section>`;
-}
-
-export function renderRates() {
-  const rates = packages.filter(plan => plan.type === 'monthly');
-  return rates.map(plan => `          <article class="rate${plan.recommended ? ' recommended' : ''}">
-            <h3>${escapeHtml(plan.name)}</h3>
-            <p class="rate-price">${formatMoney(plan.price)} <span>/ месяц</span></p>
-            <p class="rate-limit">${escapeHtml(plan.limits)}</p>
-            <p>${escapeHtml(plan.description)} ${escapeHtml(plan.included)}</p>
-            <a href="#calculator" data-monthly="${escapeHtml(plan.id)}">Рассчитать бюджет ${icon('next')}</a>
-          </article>`).join('\n');
 }
 
 export function buildCasesPage() {

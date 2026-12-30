@@ -22,7 +22,7 @@ test('hero, cases, diagnostic, audit and rates appear in order', () => {
 
 test('real lead magnet and direct contact links, no form or false delivery', () => {
   const hero = page.slice(page.indexOf('<h1 '),page.indexOf('<!-- CASES:START -->'));
-  assert.match(hero,/avito-account-checklist\.pdf[^>]*download=[^>]+>[\s\S]*Получить чек-лист/);
+  assert.match(hero,/avito-account-checklist\.pdf[^>]*download=[^>]+>[\s\S]*Получить чек-лист бесплатно/);
   assert.match(hero,/20 пунктов/);
   assert.doesNotMatch(page, /<form|type="tel"|отправлю чек-лист|заявка отправлена|t\.me\//iu);
   assert.match(page,/class="quick-checklist"[^>]+download=/);
@@ -43,8 +43,8 @@ test('published price table matches the calculator and the paid consultation is 
   assert.equal(services.find(s=>s.id==='01').price,5000);
   assert.equal(services.find(s=>s.id==='02').price,6000);
   assert.match(page,/Платная консультация<\/dt><dd>5 000 ₽ \/ 60 мин/);
-  assert.match(page,/Первичный разбор<\/dt><dd>0 ₽/);
-  assert.match(page,/Экспресс-аудит аккаунта<\/dt><dd>6 000 ₽/);
+  assert.match(page,/Первичный разбор<\/dt><dd><strong>0 ₽/);
+  assert.match(page,/Экспресс-аудит аккаунта<\/h3><span>6 000 ₽/);
   assert.doesNotMatch(page, /из шести пакетов|0 ₽ вместо/);
 });
 
@@ -58,8 +58,8 @@ test('only the introductory review compares the four list prices with a free ses
   assert.deepEqual(rows.map(row => Number(row[2].replaceAll(' ', ''))), prices);
   const total = prices.reduce((sum, price) => sum + price, 0);
   assert.equal(total, 19000);
-  assert.match(section, /Итого по прайсу<\/dt><dd><s>19 000 ₽<\/s>/);
-  assert.match(section, /Для клиента на первичном разборе<\/dt><dd><strong>0 ₽<\/strong>/);
+  assert.match(section, /Четыре работы по прайсу<\/dt><dd><s>19 000 ₽<\/s>/);
+  assert.match(section, /Первичный разбор<\/dt><dd><strong>0 ₽<\/strong>/);
   assert.doesNotMatch(page.replace('<s>19 000 ₽</s>', ''), /<(?:del|s)\b/i);
   assert.ok(section.includes('Вы поймёте, что мешает вашим объявлениям привлекать клиентов и какие конкретные шаги помогут это изменить'));
   assert.ok(section.includes('data-contact="vk" href="' + profile.vk + '"'));

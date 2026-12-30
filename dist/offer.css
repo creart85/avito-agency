@@ -1,0 +1,137 @@
+/* The prices compare different scopes: ordered work vs initial diagnosis. */
+#consultation { text-align:center; padding-block:clamp(44px,4.2vw,68px); }
+#consult-title { font-size:clamp(30px,3vw,44px); }
+#consultation .consult-prices { display:grid; grid-template-columns:1fr clamp(44px,6vw,80px) 1fr; gap:clamp(12px,2.4vw,36px); align-items:start; margin:24px auto 16px; max-width:650px; }
+#consultation .consult-prices > div { display:grid; gap:8px; align-items:end; justify-items:center; }
+#consultation .consult-prices dt { font-size:16px; }
+#consultation .consult-prices dd { grid-row:1; display:flex; align-items:center; height:clamp(64px,6.6vw,92px); font-size:clamp(40px,4.5vw,62px); }
+#consultation .consult-prices strong { font-size:clamp(66px,7vw,96px); color:var(--orange); }
+#consultation .consult-prices::before {
+  content:""; grid-area:1 / 2; align-self:start;
+  height:clamp(64px,6.6vw,92px);
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 40' fill='none' stroke='%238fb4e9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h68M54 3l17 17-17 17'/%3E%3C/svg%3E");
+}
+.offer-intro { margin:auto; max-width:72ch; color:#e4edfb; font-size:17px; text-wrap:balance; }
+#consultation .consult-services { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:32px 0; border-block:1px solid #405578; padding-block:24px; }
+#consultation .consult-services li { display:grid; grid-template-columns:1fr; align-content:start; justify-items:start; gap:8px; padding:0 clamp(16px,2vw,32px); text-align:left; border:none; }
+#consultation .consult-services li + li { border-left:1px solid #405578; }
+#consultation .consult-services svg { width:68px; height:50px; stroke:#aed0ff; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round; fill:none; margin-bottom:4px; }
+#consultation .consult-services h3 { font-size:clamp(18px,1.4vw,20px); line-height:1.28; min-height:2.56em; text-wrap:balance; }
+#consultation .consult-services span { font-size:24px; order:3; align-self:end; }
+#consultation .consult-services p { font-size:16px; color:#c8d8f2; line-height:1.35; min-height:2.7em; }
+#consultation .consult-booking { display:flex; align-items:center; justify-content:center; gap:20px; }
+#consultation .vk-help { font-size:16px; color:#dae6fc; max-width:28ch; text-align:left; line-height:1.4; }
+.offer-faq { margin:6px auto 0; max-width:70ch; color:#dae6fc; }
+.offer-faq summary,.offer-terms summary { width:fit-content; padding-block:10px; min-height:44px; font-size:16px; font-weight:700; }
+.offer-faq summary { margin:auto; }
+.offer-faq p,.offer-terms p { font-size:16px; text-align:left; margin-bottom:12px; }
+#consultation .consult-choices { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:4px 20px; color:#dae6fc; padding:16px 0 0; border-top:1px solid #405578; margin-top:12px; background:none; border-radius:0; }
+#consultation .consult-choices dl { margin:0; }
+#consultation .consult-choices dl > div { padding:0; border:0; gap:4px 10px; justify-content:center; }
+#consultation .consult-choices p { font-size:16px; }
+
+/* Aligned monthly plans and the shared scope of management. */
+#packages .section-description { max-width:none; font-size:17px; }
+#monthly-rates { margin:28px 0 18px; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+#monthly-rates .rate { display:flex; flex-direction:column; gap:0; padding:clamp(18px,2vw,30px) clamp(18px,2vw,30px) 14px; align-items:stretch; }
+#monthly-rates .rate-price { font-size:clamp(31px,3.2vw,46px); margin:0 0 16px; line-height:1.1; }
+#monthly-rates .rate-price span { white-space:nowrap; }
+#monthly-rates h3 { font-size:clamp(20px,1.65vw,24px); }
+#monthly-rates .offer-for { margin:6px 0 14px; font-size:16px; line-height:1.4; min-height:2.8em; }
+#monthly-rates .rate-limit { border-top:1px solid #cfdbed; padding-top:14px; margin:0; line-height:1.4; min-height:calc(2.8em + 15px); }
+#monthly-rates .offer-diff { margin:12px 0 24px; display:grid; gap:6px; padding:0; list-style:none; font-size:16px; line-height:1.4; }
+.offer-diff li,.offer-included li { display:flex; align-items:baseline; gap:10px; }
+.offer-diff li::before,.offer-included li::before { content:""; flex:none; width:12px; height:7px; color:var(--blue); border:solid currentColor; border-width:0 0 2px 2px; transform:translateY(-3px) rotate(-45deg); }
+#monthly-rates a { padding:10px; min-height:46px; gap:8px; justify-content:center; border:none; font-size:16px; }
+#monthly-rates .offer-chat { color:#fff; background:var(--blue); border-radius:9px; margin-top:auto; }
+#monthly-rates .offer-chat:hover { background:#173e80; }
+#monthly-rates .offer-calc { margin:4px 0 0; }
+#monthly-rates .recommended { background:var(--ink); border-color:var(--ink); color:#fff; }
+#monthly-rates .recommended :is(.rate-price,.offer-calc) { color:#fff; }
+#monthly-rates .recommended :is(.rate-price span,.offer-for) { color:#d5e4ff; }
+#monthly-rates .recommended .rate-limit { color:#c0d8ff; border-color:#425c80; }
+#monthly-rates .recommended li::before { color:#9cc1ff; }
+#monthly-rates .recommended .offer-chat { color:var(--ink); background:var(--orange); }
+#monthly-rates .recommended .offer-chat:hover { background:#ffb36b; }
+#monthly-rates .offer-calc:hover { text-decoration:underline; }
+.offer-included { background:var(--pale); border-radius:12px; display:flex; align-items:baseline; padding:18px 24px; gap:16px 40px; }
+.offer-included strong { white-space:nowrap; }
+.offer-included ul { display:flex; flex:1; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; margin:0; padding:0; list-style:none; }
+.offer-terms summary { color:var(--blue); }
+#packages .offer-terms a { min-height:0; display:inline; }
+#packages .estimate-options { align-items:flex-start; }
+
+/* Keep the legacy branding on the shirt outside the visible frame. */
+.offer-owner { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:6%; }
+.offer-role { font-size:20px; margin-top:12px; }
+.offer-facts { display:grid; grid-template-columns:.94fr 1fr 1.15fr; margin-top:32px; gap:20px; }
+.offer-facts > div { display:grid; gap:8px; align-content:start; }
+.offer-facts dt { font-size:16px; line-height:1.35; text-wrap:balance; }
+.offer-facts dd { grid-row:1; margin:0; line-height:1.1; font-weight:800; letter-spacing:-.04em; font-size:clamp(30px,3.6vw,52px); color:var(--blue); white-space:nowrap; }
+.offer-owner .proof-total { margin:16px 0; }
+.offer-owner .proof-total summary { padding:12px 0; color:var(--blue); font-size:16px; }
+.offer-owner-note { font-size:18px; }
+.offer-owner-actions { display:flex; align-items:center; gap:8px 24px; flex-wrap:wrap; margin-top:24px; }
+.offer-owner .speech-photo { aspect-ratio:1.1; }
+.offer-owner .speech-photo img { top:-63%; }
+.offer-owner figcaption { margin-top:10px; font-size:16px; color:var(--muted); }
+
+@media (max-width: 1080px) {
+  #consultation .consult-services { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; padding:0; }
+  #consultation .consult-services li { padding:20px 24px; grid-template-columns:68px minmax(0,1fr); align-content:center; align-items:center; gap:6px 16px; }
+  #consultation .consult-services li:nth-child(3) { border-left:0; }
+  #consultation .consult-services li:nth-child(n+3) { border-top:1px solid #405578; }
+  #consultation .consult-services svg { grid-area:1 / 1 / 4 / 2; }
+  #consultation .consult-services h3,#consultation .consult-services p { grid-column:2; min-height:0; }
+  #consultation .consult-services span { grid-column:2; font-size:20px; }
+  #monthly-rates { gap:12px; }
+  #monthly-rates .rate { padding:20px 16px 12px; }
+  #monthly-rates .rate-price span { display:block; font-size:16px; margin-top:6px; }
+  .offer-included { display:block; }
+  .offer-included ul { margin-top:8px; display:grid; grid-template-columns:1fr 1fr; }
+  .offer-owner { grid-template-columns:1.65fr 1fr; gap:4%; }
+  .offer-facts { gap:12px; }
+}
+@media (max-width: 960px) {
+  #monthly-rates { grid-template-columns:1fr; gap:16px; }
+  #monthly-rates .rate { display:grid; grid-template-columns:1fr 1fr; gap:8px 24px; padding:24px; }
+  #monthly-rates .rate-price { grid-area:1/1; margin:0; }
+  #monthly-rates .rate-price span { display:inline; }
+  #monthly-rates h3 { grid-area:2/1; }
+  #monthly-rates .offer-for { grid-area:3/1; min-height:0; margin:0; }
+  #monthly-rates .rate-limit { grid-area:1/2; min-height:0; padding:0; border:0; }
+  #monthly-rates .offer-diff { grid-area:2/2/4/3; margin:0; align-content:start; }
+  #monthly-rates .offer-chat,#monthly-rates .offer-calc { margin:8px 0 0; grid-column:auto; }
+  .offer-owner { grid-template-columns:1fr; gap:20px; }
+  .offer-owner figure { max-width:440px; justify-self:center; width:100%; }
+}
+@media (max-width: 700px) {
+  #consult-title { font-size:clamp(26px,7.1vw,34px); }
+  #consultation .consult-prices { grid-template-columns:1.15fr 34px 1fr; gap:8px; }
+  #consultation .consult-prices dd { font-size:clamp(27px,8.6vw,40px); height:58px; }
+  #consultation .consult-prices strong { font-size:54px; }
+  #consultation .consult-prices::before { height:58px; }
+  .offer-intro { font-size:16px; }
+  #consultation .consult-services { grid-template-columns:1fr; margin:22px 0; }
+  #consultation .consult-services li { padding:16px 0; gap:4px 10px; grid-template-columns:42px minmax(0,1fr) auto; align-items:start; }
+  #consultation .consult-services li + li { border-left:none; border-top:1px solid #405578; }
+  #consultation .consult-services svg { width:42px; height:34px; grid-area:1 / 1 / 3 / 2; }
+  #consultation .consult-services h3 { font-size:16px; text-wrap:pretty; }
+  #consultation .consult-services p { grid-column:2/-1; }
+  #consultation .consult-services span { grid-area:1 / 3; align-self:start; font-size:16px; }
+  #consultation .consult-booking { flex-direction:column; gap:10px; }
+  #consultation .consult-booking .action { width:100%; text-wrap:balance; font-size:16px; padding:12px; }
+  #consultation .vk-help { max-width:100%; text-align:center; }
+  #monthly-rates .rate { display:flex; padding:20px 20px 12px; gap:0; }
+  #monthly-rates .rate-price { margin-bottom:12px; font-size:32px; }
+  #monthly-rates .offer-for { margin:6px 0 12px; }
+  #monthly-rates .rate-limit { border-top:1px solid #cfdbed; padding-top:14px; }
+  #monthly-rates .offer-diff { margin-top:10px; }
+  #monthly-rates .offer-chat { margin-top:18px; }
+  #monthly-rates .offer-calc { margin-top:2px; }
+  .offer-included ul { grid-template-columns:1fr; }
+  .offer-owner .action { padding-inline:16px; }
+  .offer-facts { grid-template-columns:1fr; margin-top:24px; }
+  .offer-facts > div { grid-template-columns:108px 1fr; align-items:center; }
+  .offer-role,.offer-owner-note { font-size:16px; }
+}

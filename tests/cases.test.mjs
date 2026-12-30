@@ -74,7 +74,7 @@ test('the first nine stories are ordered by business result and the old IDs stay
     'furniture-novosibirsk','gates-crimea','industrial-equipment','ozon-recruitment','water-drilling','web-seo']);
   assert.match(section,/data-featured-count="9"/);
   assert.match(section,/Все 19 кейсов/);
-  assert.equal(section.match(/Посмотреть кейс/g).length, 19);
+  assert.equal(section.match(/Кейс и статистика/g).length, 19);
   for (const id of primary) {
     const study = caseStudies.find(item => item.id === id);
     const card = renderCaseStudy(study);
@@ -108,4 +108,19 @@ test('priority cases use anonymized industry labels', () => {
     'Медицинское оборудование', 'Организация праздников', 'Мототехника',
   ]);
   assert.doesNotMatch(renderCasesSection(), /(?:drive|docs)\.google\.com|file:\/\/|\/research\//iu);
+});
+
+test('all case previews show results before the full report and use comparable scales', () => {
+  const previews = caseStudies.map(study => renderCaseStudy(study).split('<details')[0]);
+  for (const preview of previews) {
+    assert.match(preview, /class="cv-visual/);
+    assert.match(preview, /class="cv-metric"/);
+    assert.doesNotMatch(preview, /class="project-report"/);
+  }
+  const bars = index => [...previews[index].matchAll(/--cv-part:([\d.]+)%/g)].map(hit => Number(hit[1]));
+  assert.deepEqual(bars(1), [80, 98]);
+  assert.deepEqual(bars(6), [100, Number((413.6 / 1682.9 * 100).toFixed(3))]);
+  assert.match(previews[2], /Иллюстрация/);
+  assert.match(previews[7], /132 контакта[\s\S]*12 заказов/);
+  assert.match(previews[8], /Июль[\s\S]*Август/);
 });

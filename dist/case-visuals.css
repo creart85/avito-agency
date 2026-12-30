@@ -1,0 +1,73 @@
+.cv-visual {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.cv-metric { display: grid; gap: 4px; }
+.cv-metric strong {
+  color: var(--blue);
+  font-size: clamp(29px, 11cqw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 800;
+}
+.cv-metric span { font-weight: 650; }
+.cv-note { color: #485e7b; font-size: 16px; }
+.cv-feature { color: #fff; flex: 1; }
+.cv-feature .cv-metric strong { font-size: clamp(39px, 12cqw, 76px); color: #fff; }
+.cv-feature .cv-metric span { font-size: clamp(17px, 4cqw, 22px); }
+.cv-feature .cv-note { color: #cadbf5; }
+.cv-equation { font-size: clamp(18px, 4.5cqw, 24px); color: #ffac68; font-weight: 750; }
+.cv-equation span { color: #d7e5ff; font-size: 16px; font-weight: 550; white-space: nowrap; }
+.cv-truck { width: 100%; height: auto; max-width: 720px; margin: auto; display: block; }
+.cv-deal { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6%; padding-top: 20px; border-top: 1px solid #485e7b; color: #d7e5ff; }
+.cv-deal b { display: block; font-size: clamp(23px, 6cqw, 34px); letter-spacing: -.025em; color: #fff; }
+.cv-bars { display: grid; gap: 10px; }
+.cv-bars > div,.cv-cost { display: flex; justify-content: space-between; gap: 4px 12px; align-items: baseline; flex-wrap: wrap; }
+.cv-bars b,.cv-cost b { white-space: nowrap; color: var(--blue); }
+.cv-bars i { width: 100%; background: #e9eff7; height: 10px; border-radius: 2px; overflow: hidden; }
+.cv-bars i::before { content: ''; display: block; width: var(--cv-part); height: 100%; background: #8caee0; }
+.cv-bars > div:last-child i::before { background: var(--blue); }
+.cv-hiring { gap: 10px; }
+.cv-hiring .cv-bars > div { display: grid; grid-template-columns: 3.5em minmax(0,1fr) 2.6em; align-items: center; }
+.cv-hiring .cv-bars i { grid-column: 2; grid-row: 1; height: 14px; }
+.cv-hiring .cv-bars b { text-align: right; }
+.cv-tutor { display: grid; grid-template-columns: minmax(0,1fr) min(33%, 160px); gap: 16px; align-items: center; }
+.cv-tutor .cv-metric { margin-bottom: 10px; }
+.cv-calendar { text-align: center; color: #42587a; }
+.cv-calendar > div { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; border: 1px solid #cbdbf0; border-top: 16px solid var(--blue); border-radius: 9px; position: relative; padding: 9px; margin: 10px auto 6px; background: #f3f7ff; }
+.cv-calendar > div::before,.cv-calendar > div::after { position: absolute; content: ''; left: 18%; width: 5px; height: 14px; background: var(--ink); border-radius: 4px; top: -22px; }
+.cv-calendar > div::after { left: 78%; }
+.cv-calendar i { background: #5586d0; aspect-ratio: 1 / 1.25; border-radius: 2px; }
+.cv-calendar i:nth-child(3n) { background: var(--blue); }
+.cv-flow { display: flex; gap: 10px; align-items: center; justify-content: space-around; background: #edf4ff; color: var(--blue); padding: 14px 8px; border-radius: 8px; }
+.cv-flow span { text-align: center; font-weight: 750; max-width: 11ch; }
+.cv-flow svg { flex: 0 0 24px; }
+.cv-split { background: var(--blue); height: 16px; border-radius: 3px; overflow: hidden; }
+.cv-split i { background: #8caee0; display: block; height: 100%; }
+.cv-cost { flex-wrap: nowrap; }
+.cv-cost span::before { content: ''; display: inline-block; width: 10px; height: 10px; background: var(--blue); margin-right: 6px; }
+.cv-split + .cv-cost span::before { background: #8caee0; }
+.cv-funnel { text-align: center; color: var(--blue); font-weight: 650; }
+.cv-funnel svg { display: block; width: 100%; height: 54px; margin-block: 6px; }
+.cv-columns { display: flex; justify-content: center; align-items: flex-end; gap: 14%; }
+.cv-columns > div { display: grid; text-align: center; gap: 3px; width: 30%; }
+.cv-columns b { font-size: 20px; }
+.cv-columns i { background: var(--blue); border-radius: 3px 3px 0 0; }
+.cv-columns > div:first-child i { background: #8caee0; }
+@container (max-width: 405px) {
+  .cv-tutor { grid-template-columns: 1fr; gap: 8px; }
+  .cv-calendar { display: flex; align-items: center; gap: 16px; }
+  .cv-calendar > div { width: 124px; margin: 8px 0 0; padding: 6px; gap: 3px; }
+  .cv-calendar i { aspect-ratio: 1.5; }
+  .cv-cost { flex-wrap: wrap; }
+  .cv-deal { gap: 14px; grid-template-columns: 1fr; }
+  .cv-deal b { font-size: 25px; }
+}

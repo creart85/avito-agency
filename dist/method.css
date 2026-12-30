@@ -1,0 +1,149 @@
+/* Где теряются клиенты */
+.work-problems { background:var(--pale); }
+.work-economics { margin-top:28px; }
+.work-economics summary { font-size:clamp(16px,1.3vw,18px); }
+.work-economics p { max-width:76ch; font-size:16px; padding-right:0; }
+.work-diagnosis {
+  display:grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.74fr);
+  grid-template-areas:"heading matrix" "funnel matrix" "audit matrix";
+  grid-template-rows:auto 1fr auto; gap:28px 6%; align-items:center;
+}
+.work-diagnosis h2 { grid-area:heading; font-size:clamp(34px,3.3vw,48px); }
+.work-funnel { grid-area:funnel; display:grid; gap:4px; padding:0; margin:0; list-style:none; }
+.work-funnel li {
+  --rim: 4%;
+  display:grid; place-items:center; min-height:42px; margin-inline:var(--inset,0%);
+  clip-path:polygon(0 0,100% 0,calc(100% - var(--rim)) 100%,var(--rim) 100%);
+  font-weight:750; font-size:16px; text-align:center; text-wrap:balance;
+  line-height:1.25; padding:6px 7%; color:var(--ink); background:#d8e6fa;
+}
+.work-funnel li:nth-child(2) { --inset:4%; --rim:4.35%; background:#abc9f1; }
+.work-funnel li:nth-child(3) { --inset:8%; --rim:4.76%; background:#73a3e6; }
+.work-funnel li:nth-child(4) { --inset:12%; --rim:5.26%; background:var(--blue); color:white; }
+.work-funnel li:last-child { --inset:16%; --rim:5.88%; background:var(--ink); color:white; }
+.work-audit { grid-area:audit; }
+.work-matrix { grid-area:matrix; align-self:stretch; display:grid; grid-template-rows:repeat(6,1fr); }
+.work-matrix div {
+  display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items:center; gap:20px; border-top:1px solid #ccd9ec; padding-block:15px;
+  scroll-margin-block-start:12px;
+}
+.work-matrix div:last-child { border-bottom:1px solid #ccd9ec; }
+.work-matrix div:target { background:#e2ecfe; box-shadow:0 0 0 8px #e2ecfe; }
+.work-matrix dt,.work-matrix dd {
+  display:flex; align-items:center; gap:16px; line-height:1.4; margin:0;
+  text-wrap:pretty; font-weight:700; font-size:clamp(16px,1.3vw,19px);
+}
+.work-matrix dd { color:var(--blue); font-size:clamp(16px,1.2vw,18px); font-weight:650; }
+.work-matrix dt svg,.work-steps svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.work-matrix dt svg { width:32px; height:32px; color:var(--muted); }
+.work-matrix dd svg { width:24px; height:24px; }
+
+/* Маршрут из шести шагов с обратной связью между аналитикой и объявлениями. */
+.work-method-body { margin-top:clamp(32px,3vw,48px); }
+.work-road { position:relative; padding-bottom:84px; }
+.work-steps { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
+.work-steps li { position:relative; padding-inline:8px; text-align:center; }
+.work-steps li:not(:last-child)::before, .work-steps li:not(:last-child)::after, .work-feedback::before {
+  content:""; position:absolute; color:#638ac8;
+}
+.work-steps li:not(:last-child)::before { top:29px; left:calc(50% + 42px); width:calc(100% - 84px); border-top:2px solid; }
+.work-steps li:not(:last-child)::after,.work-feedback::before {
+  width:9px; height:9px; border-top:2px solid; border-right:2px solid; transform:rotate(45deg);
+}
+.work-steps li:not(:last-child)::after { left:calc(150% - 51px); top:25px; }
+.work-steps svg { width:60px; height:60px; color:var(--blue); stroke-width:2.4; }
+.work-steps h3 { margin:16px 0 6px; font-size:clamp(17px,1.34vw,20px); text-wrap:balance; }
+.work-steps p { font-size:16px; color:var(--muted); line-height:1.42; text-wrap:balance; }
+.work-feedback {
+  position:absolute; bottom:-6px; left:calc(100% * 2.5/6); width:calc(100% / 3);
+  height:76px; padding-top:38px; color:var(--blue); text-align:center; text-wrap:balance;
+  font-size:16px; font-weight:700; line-height:1.3;
+}
+.work-feedback::before { top:0; left:-3.5px; transform:rotate(-45deg); color:var(--blue); }
+.work-feedback::after {
+  content:""; position:absolute; inset:0 0 auto; height:28px; border:2px solid;
+  border-top:0; border-radius:0 0 16px 16px;
+}
+.work-samples {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.26fr);
+  margin-top:44px; column-gap:clamp(18px,3vw,44px);
+}
+.work-samples figure {
+  --image:clamp(180px,16vw,238px);
+  display:grid; grid-template-columns:var(--image) minmax(0,1fr); align-items:center;
+  gap:20px; padding:18px; border-radius:16px; background:var(--pale);
+}
+.work-samples figure:last-child { grid-template-columns:calc(var(--image) * 1.5733) minmax(0,1fr); }
+.work-samples figcaption { grid-column:2; }
+.work-samples h3 { font-size:clamp(20px,1.6vw,24px); text-wrap:balance; }
+.work-samples p { margin-top:10px; color:var(--muted); line-height:1.4; font-size:16px; }
+.work-samples strong { font-weight:800; color:var(--blue); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.work-samples a { display:block; position:relative; grid-area:1 / 1; cursor:zoom-in; border-radius:10px; }
+.work-samples img { display:block; width:100%; height:auto; border-radius:inherit; }
+.work-samples a svg {
+  position:absolute; right:6px; top:6px; width:36px; height:36px;
+  border-radius:50%; padding:7px; color:#fff; background:var(--ink);
+}
+.work-samples a:is(:hover,:focus-visible) svg { background:var(--blue); }
+
+@media (max-width:70rem) {
+  .work-diagnosis { column-gap:4%; }
+  .work-matrix div { gap:12px; }
+  .work-matrix dt,.work-matrix dd { gap:10px; }
+  .work-diagnosis h2 { font-size:32px; }
+  .work-steps li { padding-inline:5px; }
+  .work-method-body { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); column-gap:6%; align-items:center; }
+  .work-road { padding:0; }
+  .work-steps { position:relative; grid-template-columns:1fr; grid-template-rows:repeat(6,1fr); }
+  .work-steps li {
+    display:grid; grid-template-columns:48px minmax(0,1fr); column-gap:18px;
+    align-content:center; text-align:left; padding:12px 26px 12px 0;
+  }
+  .work-steps svg { grid-area:1 / 1 / span 2; align-self:center; width:48px; height:48px; }
+  .work-steps h3 { font-size:19px; margin:0 0 4px; }
+  .work-steps p { text-wrap:pretty; }
+  .work-steps li:not(:last-child)::before {
+    left:23px; top:calc(50% + 30px); width:0; height:calc(100% - 60px); border-top:0; border-left:2px solid;
+  }
+  .work-steps li:not(:last-child)::after { left:19.5px; top:calc(150% - 39px); transform:rotate(135deg); }
+  .work-feedback {
+    position:static; width:auto; height:auto; text-align:left; margin:8px 0 0 66px; padding:0; border:0;
+  }
+  .work-feedback::before,.work-feedback::after { display:none; }
+  .work-steps::before,.work-steps::after {
+    content:""; position:absolute; color:var(--blue); top:calc(100% * 2.5 / 6); right:0;
+  }
+  .work-steps::before {
+    height:9px; width:9px; right:6px; border-top:2px solid; border-left:2px solid;
+    transform:translateY(-3.5px) rotate(-45deg);
+  }
+  .work-steps::after {
+    width:14px; height:calc(100% / 3); border:2px solid; border-left:0; border-radius:0 10px 10px 0;
+  }
+  .work-samples { margin-top:0; grid-template-columns:minmax(0,1fr); gap:16px; }
+  .work-samples figure,.work-samples figure:last-child { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .work-samples figcaption { grid-area:1 / 1; }
+  .work-samples a { grid-area:2 / 1; justify-self:center; }
+  .work-samples figure:first-child a { max-width:225px; }
+  .work-samples p { margin-top:5px; }
+  .work-samples br { display:none; }
+  .work-samples br + strong { margin-left:12px; }
+}
+@media (max-width:58rem) {
+  .work-diagnosis { grid-template-columns:1fr; grid-template-areas:"heading" "funnel" "matrix" "audit"; gap:24px; }
+  .work-funnel { width:min(100%,416px); margin:auto; }
+  .work-funnel li { min-height:36px; }
+  .work-matrix { grid-template-rows:none; }
+  .work-steps h3 { font-size:17px; }
+}
+@media (max-width:44rem) {
+  .work-diagnosis h2 { font-size:clamp(28px,7vw,34px); }
+  .work-matrix div { grid-template-columns:1fr; gap:8px; padding-block:16px; }
+  .work-matrix dt { font-size:17px; }
+  .work-matrix dt svg { width:24px; height:24px; }
+  .work-matrix dd { align-items:flex-start; }
+  .work-method-body { grid-template-columns:minmax(0,1fr); row-gap:28px; }
+  .work-audit { width:100%; }
+  .work-samples figure:first-child a { max-width:288px; }
+}
