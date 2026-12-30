@@ -13,11 +13,88 @@ function flow(first, last) {
   return `<div class="cv-flow"><span>${first}</span><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 9h23m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>${last}</span></div>`;
 }
 
+function wheel(x, y, size) {
+  return `<g transform="translate(${x} ${y}) scale(${size})">
+    <ellipse cx="-8" rx="33" ry="37" fill="#060f21"/>
+    <ellipse rx="29" ry="37" fill="#182944" stroke="#384863" stroke-width="3"/>
+    <ellipse rx="19" ry="25" fill="#bed0e6"/>
+    <ellipse rx="14" ry="19" fill="#586e8b" stroke="#eff8ff" stroke-width="3"/>
+    <ellipse rx="10" ry="14" fill="none" stroke="#11233f" stroke-width="5" stroke-dasharray="4 5"/>
+    <ellipse rx="6" ry="8" fill="#d9e8ff"/>
+  </g>`;
+}
+
+// Original vector illustration, not a photograph of the client's fleet.
+function trailer() {
+  return `<svg class="cv-truck" viewBox="0 0 960 306" role="img" aria-label="Иллюстрация тягача с полуприцепом" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 250 706 176l251 21-694 109z" fill="#081529"/>
+    <path d="m94 243 778-64 75 13-702 99z" fill="#050f22"/>
+    <path d="m130 182 804-41v50l-716 76z" fill="#091122"/>
+    <path d="M220 41 355 8l582 37-606 13z" fill="#b9d1f6"/>
+    <path d="m220 41 111 17v139l-111-6z" fill="#597eb8"/>
+    <path d="m331 58 606-13v121l-606 40z" fill="#b6cbeb"/>
+    <path d="m335 60 598-13v109l-598 38z" fill="#e1edfc"/>
+    <path d="M335 194 476 57l36-1-141 136zm49-3L523 56l410-9v109z" fill="#c5dbf6"/>
+    <path d="M598 178 729 51l204-4v109z" fill="#aecdf5"/>
+    <path d="M766 167 890 48l43-1v109z" fill="#8fb5e5"/>
+    <path d="M335 63 933 50M335 181l598-36" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+    ${Array.from({length: 17},(_,i) => {
+      const t=i/(20-i*.2), x=342+t*585;
+      return `<path d="M${x.toFixed(1)} ${(64-13*t).toFixed(1)}v${(121-24*t).toFixed(1)}" stroke="#42638f" opacity=".23" stroke-width="2"/>`;
+    }).join('')}
+    <path d="M331 198l605-39v11l-605 41z" fill="#4a6387"/>
+    <path d="m339 201 592-39" fill="none" stroke="#fb9b4f" stroke-width="4" stroke-dasharray="28 6"/>
+    <path d="m450 208 246-17v19l-246 20zm-3 27 238-20v6l-238 21z" fill="#8ba6ca"/>
+    <path d="m465 212 205-15v5l-205 16z" fill="#dcecff"/>
+    <path d="m692 211 11-27 145-10 10 21z" fill="#1c2d45" stroke="#839cc1" stroke-width="4"/>
+    ${wheel(728,212,.81)}${wheel(780,207,.78)}${wheel(830,201,.76)}
+    <path d="m881 174 52-5v21l-52 4z" fill="#91abcb"/>
+    <path d="m925 172 9-1v12l-9 1z" fill="#ff9944"/>
+    <path d="m230 217 201-13 12 35-213 24z" fill="#415372"/>
+    ${wheel(333,251,1)}${wheel(398,244,.98)}
+    <path d="m295 253 12-36 110-10 18 28" stroke="#849bbd" stroke-width="6" fill="none"/>
+    <path d="M52 133 65 57Q68 29 99 24L193 9q28-3 47 15l41 37 2 154-65 25-32 31-139-20z" fill="#3377cf"/>
+    <path d="M52 133 65 57Q68 29 99 24l103 8-17 116z" fill="#5397eb"/>
+    <path d="m191 31 48-7 39 36-87 5z" fill="#2460b6"/>
+    <path d="m185 141 11-74 82-6 2 155-36 7-22-12-34 9z" fill="#174685"/>
+    <path d="m264 66 8 147m-74-79 54-3v75h-52z" stroke="#4678b9" stroke-width="2" fill="none"/>
+    <path d="m64 62 126 7-6 8-122-8z" fill="#adcfff"/>
+    <path d="m64 74 119 7-8 56-121-9z" fill="#0c2442"/>
+    <path d="m71 79 66 5-49 42-29-2zm79 6 25 2-36 44-31-3z" fill="#31547a"/>
+    <path d="m206 77 43-2v50l-50 9z" fill="#09223f" stroke="#4c83c9" stroke-width="3"/>
+    <path d="m209 80 38-2-42 41z" fill="#446993"/>
+    <path d="m242 139 8-1v6h-8zM53 136l127 10-1 6-124-9z" fill="#9ccaff"/>
+    <path d="m53 149 130 10 1 98-135-12z" fill="#2056a9"/>
+    <path d="m63 160 105 8-5 72-99-9z" fill="#0c1e39"/>
+    <path d="m67 169 99 8m-99 4 98 8m-98 5 97 8m-96 5 94 8m-94 4 93 9" stroke="#547294" stroke-width="4"/>
+    <path d="m45 225 145 13-1 33-145-15z" fill="#2c6bc6"/>
+    <path d="m73 234 88 8-4 18-82-9z" fill="#101d32"/>
+    <path d="m45 230 19 2 4 11-23-3zm124 11 20 1v11l-22-2z" fill="#f3f8ff"/>
+    <path d="m46 245 18 2m108 9 14 2" stroke="#ff9d4c" stroke-width="4"/>
+    <path d="m51 101-16-2v23m146-20 16 2-2 23" stroke="#09213a" stroke-width="5" fill="none"/>
+    <path d="M30 105h10v22H30zm160 2h13v23h-13z" fill="#17355d"/>
+    <path d="m116 44 12 1m13 1 12 1m12 1 12 1" stroke="#fff5c9" stroke-width="4"/>
+    ${wheel(232,258,1.08)}
+    <path d="M190 263q4-56 44-58 34-2 45 43l9-1v-12q-26-57-71-38l-27 15z" fill="#2e65b6"/>
+    <path d="M191 258q7-51 41-53 34-1 47 42" stroke="#80aeeb" stroke-width="4" fill="none"/>
+    <path d="m254 170 12-1v10l-12 1z" fill="#ff9944"/>
+  </svg>`;
+}
+
+function schedule() {
+  const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'];
+  return `<div class="cv-week" role="img" aria-label="Пример плотного расписания занятий без имён и времени уроков">
+    <div class="week-heading">Пример учебной недели</div>
+    <div class="week-days" aria-hidden="true">${days.map(day =>
+      `<div><b>${day}</b><i></i><i></i><i></i></div>`).join('')}</div>
+  </div>`;
+}
+
 const visuals = {
   semitrailers: () => `
     ${metric('≈36 млн ₽', 'Расчётный оборот за первый месяц')}
     <div class="cv-equation">9 сделок × 4 млн ₽ <span>средний чек</span></div>
-    ${flow('58 контактов', '9 сделок')}
+    ${trailer()}
     <div class="cv-deal">
       <div><b>47 000 ₽</b>за сделку с учётом Авито, ведения и менеджера</div>
       <div class="cv-details"><b>65 000 ₽</b>ведение за месяц</div>
@@ -33,9 +110,9 @@ const visuals = {
       <div>${metric('&gt;100 000 ₽', 'Дополнительный доход в месяц')}
         <div>Расписание на год вперёд по данным Артура</div>
       </div>
-      <div class="cv-flow"><b>78 контактов за 2 месяца</b></div>
+      ${schedule()}
     </div>
-    <div class="cv-note">3 апреля – 3 июня<span class="cv-details"> · Расходы на Авито 63 755 ₽</span></div>`,
+    <div class="cv-note">3 апреля – 3 июня<span class="cv-details"> · Авито<br>78 контактов за 63 755 ₽</span></div>`,
   'online-business-lawyer': () => `
     ${metric('×1,5', 'Доход к затратам по оценке клиента')}
     ${bars([['Денежные вложения',53637.34,'53,6 тыс. ₽'],['Оценочный доход',80456,'80–81 тыс. ₽']])}
@@ -110,7 +187,7 @@ const previews = {
   semitrailers: () => `
     ${outcome('<small>Около</small> 36 млн ₽', 'продаж за первый месяц')}
     <div class="cv-equation">9 сделок × 4 млн ₽ <span>средний чек</span></div>
-    ${flow('58 контактов', '9 сделок')}
+    ${trailer()}
     <div class="cv-deal"><div><b>47 000 ₽</b> за привлечение одной сделки с учётом расходов на Авито, ведение и менеджера</div></div>`,
   'retail-recruitment': () => `
     ${outcome('С 80% до 98%', 'укомплектованности штата')}
@@ -118,7 +195,7 @@ const previews = {
     <div class="cv-positions">Около <b>608</b> дополнительно закрытых рабочих мест</div>`,
   'math-tutor': () => `
     ${outcome('<small>Более</small> 100 000 ₽', 'дополнительного дохода в месяц с Авито')}
-    <div class="cv-flow"><b>78 контактов за 2 месяца</b></div>
+    ${schedule()}
     <div>Расписание занятий на год вперёд</div>`,
   'online-business-lawyer': () => `
     ${outcome('в 1,5 раза', 'больше, чем вложила', 'Заработала')}

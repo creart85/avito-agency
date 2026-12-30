@@ -20,13 +20,13 @@
 }
 .cv-metric span { font-weight: 650; text-wrap: balance; }
 .cv-note { color: #485e7b; font-size: 16px; }
-.cv-feature .cv-flow { background:#29436c; color:white; }
 .cv-feature { color: #fff; flex: 1; }
 .cv-feature .cv-metric strong { font-size: clamp(39px, 12cqw, 76px); color: #fff; }
 .cv-feature .cv-metric span { font-size: clamp(17px, 4cqw, 22px); }
 .cv-feature .cv-note { color: #cadbf5; }
 .cv-equation { font-size: clamp(18px, 4.5cqw, 24px); color: #ffac68; font-weight: 750; }
 .cv-equation span { color: #d7e5ff; font-size: 16px; font-weight: 550; white-space: nowrap; }
+.cv-truck { width: 100%; height: auto; max-width: 720px; margin: auto; display: block; }
 .cv-deal { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6%; padding-top: 20px; border-top: 1px solid #485e7b; color: #d7e5ff; }
 .cv-deal b { display: block; font-size: clamp(23px, 6cqw, 34px); letter-spacing: -.025em; color: #fff; }
 .cv-bars { display: grid; gap: 10px; }
@@ -81,6 +81,13 @@
 #case-retail-recruitment .cv-bars { margin-block:auto; }
 #case-retail-recruitment .cv-positions b { color:var(--blue); }
 #case-retail-recruitment .cv-positions, #case-math-tutor > .cv-visual > div:last-child { font-weight:650; }
+.cv-week { margin-block:auto; padding:12px; background:var(--pale); border-radius:10px; }
+.week-heading { font-size:15px; font-weight:700; text-align:center; }
+.week-days { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin-top:6px; }
+.week-days > div { display:grid; gap:4px; text-align:center; color:#37567e; font-size:14px; }
+.week-days i { display:grid; place-items:center; background:var(--blue); height:20px; border-radius:4px; }
+.week-days i::before { content:''; width:9px; height:5px; border:solid white; border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg); }
+.week-days :nth-child(even) i { background:#4174be; }
 .cv-limit { font-size:15px; color:var(--muted); }
 .cv-key { display:flex; justify-content:space-between; color:var(--muted); font-size:15px; }
 .cv-key span::before { content:''; display:inline-block; width:10px; height:10px; background:var(--blue); margin-right:6px; }
@@ -109,10 +116,24 @@
 }
 #case-semitrailers { grid-row: auto; }
 #case-semitrailers .cv-feature { gap: 10px; }
+#case-semitrailers .cv-truck { width: min(94%, 335px); }
 #case-semitrailers .cv-deal { display: block; padding-top: 10px; }
 #case-semitrailers .cv-deal b { display: inline; margin-right: 8px; font-size: 22px; }
 #case-semitrailers .cv-equation { font-size: 18px; }
 #case-semitrailers .cv-metric span { font-size: 17px; }
+.case-proof {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-underline-offset: 4px;
+}
+.case-proof img { display: block; width: 72px; height: auto; border-radius: 4px; }
+.case-proof:hover span, .case-proof:focus-visible span { text-decoration: underline; }
 #case-retail-recruitment .cv-hiring { gap: 18px; }
 
 .cases-invite {
@@ -144,7 +165,7 @@
   #case-semitrailers { grid-column: 1 / -1; }
   #case-semitrailers .cv-feature { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: center; }
   #case-semitrailers > .cv-visual .cv-metric strong { font-size:clamp(33px,4.6vw,48px); }
-  #case-semitrailers .cv-flow { grid-area: 1/2/4/3; }
+  #case-semitrailers .cv-truck { grid-area: 1/2/4/3; width: 96%; max-width: 475px; }
   #case-semitrailers .cv-deal { grid-column:1; }
 }
 @media (max-width: 800px) {
@@ -153,5 +174,13 @@
   .cases-invite strong { display: block; }
 }
 @media (max-width: 720px) {
+  #case-semitrailers .cv-truck { width: min(86%, 290px); }
   #case-semitrailers .cv-feature { gap: 9px; }
+}
+@media (max-width: 370px) {
+  .case-proof { gap: 6px; }
+  .case-proof img { width: 61px; }
+}
+@media (max-width: 345px) {
+  .case-proof span { display: none; }
 }

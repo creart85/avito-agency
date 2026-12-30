@@ -35,7 +35,7 @@ test('real lead magnet and direct contact links, no form or false delivery', () 
   assert.doesNotMatch(page, /<a [^>]*href="https:\/\/vk\.ru\/creart85"/);
   for (const [,key,href] of page.matchAll(/data-contact="(\w+)"[^>]*? href="([^"]+)"/g))
     assert.equal(href,{vk:profile.vk,phone:'tel:'+profile.phone,email:'mailto:'+profile.email}[key]);
-  for(const id of ['privacy','cookie-notice','payment','requisites','nav-materials','downloads','start']) assert.ok(page.includes('id="'+id+'"'));
+  for(const id of ['privacy','cookie-notice','payment','requisites','nav-materials','downloads','creatives','start']) assert.ok(page.includes('id="'+id+'"'));
   assert.ok(page.includes('https://disk.yandex.ru/i/RMxvPdBpujUudQ') && page.includes('https://aavito1.ru/#pay'));
 });
 
@@ -89,9 +89,11 @@ test('only the introductory review compares the four list prices with a free ses
   assert.match(section, /зачту 5 000 ₽ в оплату первого месяца/);
 });
 
-test('home page and navigation no longer include client ad examples or gallery controls', () => {
-  assert.doesNotMatch(page, /work-samples|approach-examples|ad-(?:report|image)|(?:id=["']|#)creatives\b/i);
-  assert.doesNotMatch(page, /data-gallery|gallery-(?:image|dialog)|case-proof|go-to-shots|project-shots/i);
+test('the approach section has no customer ad showcase or client cover links', () => {
+  assert.doesNotMatch(page, /approach-examples|work-samples|client-ads|ad-image|ad-report|Что видит (покупатель|заказчик)/i);
+  assert.match(page, /class="proof-total work-economics"/);
+  assert.equal(page.match(/class="project-shots"/g).length, 19);
+  assert.match(page, /id="case-gallery"/);
 });
 
 test('empty or unapproved testimonials render no section and approved text is escaped', () => {

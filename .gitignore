@@ -14,10 +14,13 @@
 !/dist/
 !/dist/**
 
-# Client images and ad creatives must stay outside the published site.
-/dist/assets/case-studies/
+# Client ad covers and unused archive copies stay outside the published site.
 /dist/assets/cases/
-/dist/assets/creatives/
+/dist/assets/creatives/*
+!/dist/assets/creatives/training-*.webp
+!/dist/assets/creatives/results-*.webp
+!/dist/assets/creatives/audience-*.webp
+!/dist/assets/creatives/channel-*.webp
 !/tests/
 !/tests/**
 

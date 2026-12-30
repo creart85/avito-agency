@@ -107,12 +107,12 @@ export function initializePageNavigation() {
       event.preventDefault();
       showCase(card, title);
     });
-    const evidence = card.querySelector('.go-to-stats');
-    const statsTitle = card.querySelector('.project-stats h4');
+    const evidence = card.querySelector('.go-to-shots');
+    const firstLink = card.querySelector('.project-shots a');
     evidence.hidden = false;
     evidence.addEventListener('click', () => {
-      statsTitle.scrollIntoView({block:'center',behavior:'instant'});
-      statsTitle.focus({preventScroll:true});
+      firstLink.scrollIntoView({block:'center',behavior:'instant'});
+      firstLink.focus({preventScroll:true});
     });
     summary.setAttribute('aria-haspopup','dialog');
     summary.setAttribute('aria-label','Кейс и статистика «' + card.getAttribute('aria-label') + '»');
